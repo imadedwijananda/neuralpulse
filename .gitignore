@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+
+# Local tooling
+.playwright-cli/
+node_modules/
+*.log
+
+# Agent workspace data
+.workbuddy-ai/

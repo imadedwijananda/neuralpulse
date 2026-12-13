@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neural Pulse — Portal Berita AI</title>
+<meta name="description" content="Neural Pulse — sumber berita AI tercepat dan paling tepercaya. Pantau OpenAI, Anthropic, Google DeepMind, DeepSeek, Moonshot AI, dan lainnya dalam satu tempat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-mark"></span>
+      <span>Neural&nbsp;Pulse</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#terbaru">Terbaru</a>
+      <a href="#sumber">Sumber</a>
+      <a href="#sains">Sains</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#berlangganan" class="nav-cta">Berlangganan</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu">&#9776;</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Portal Berita AI &middot; Update Harian</div>
+      <h1 class="mega">Dunia AI bergerak<br><span class="grad">lebih cepat dari<br>yang kira-kira.</span></h1>
+      <p class="hero-lead">Kami merangkum setiap rilis model, riset, dan terobosan dari laboratorium AI terbesar di dunia &mdash; ditulis sederhana supaya orang awam ikut paham.</p>
+      <div class="hero-cta-row">
+        <a href="#terbaru" class="btn btn-primary">Baca Berita Terbaru</a>
+        <a href="#sumber" class="btn btn-ghost">Lihat Sumber</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Laboratorium AI</div></div>
+        <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Monitoring</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Sumber Resmi</div></div>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="glass hero-note">
+        <div class="hn-label">Sorotan Hari Ini</div>
+        <div class="hn-title">OpenAI Luncurkan GPT-6.3 Astra</div>
+        <div class="hn-desc">Model flagship baru dengan pemahaman audio dan video secara native.</div>
+        <div class="hn-time">12 Desember 2026 &middot; 14 jam lalu</div>
+      </div>
+      <div class="glass hero-note">
+        <div class="hn-label">Riset Terbesar</div>
+        <div class="hn-title">Claude Buktikan Konjecture Matematika</div>
+        <div class="hn-desc">Anthropic mempublikasikan paper Lean 4 formal yang ditinjau matematikawan.</div>
+        <div class="hn-time">3 Desember 2026 &middot; 4 hari lalu</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker-wrap">
+  <div class="ticker-label">TERBAIK</div>
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+</div>
+
+<section class="section" id="terbaru">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Pilihan Redaksi</div>
+        <h2 class="giant">Sorotan Utama</h2>
+      </div>
+      <a href="#semua" class="read-more">Lihat semua berita &rarr;</a>
+    </div>
+    <div class="featured-grid">
+      <article class="glass featured-main hover-lift">
+        <div class="featured-tag">Headline</div>
+        <h3>OpenAI Luncurkan GPT-6.3 Astra, Beralih ke Pemahaman Audio &amp; Video Native</h3>
+        <p>Flagship baru OpenAI membawa kemampuan multimodal secara native &mdash; memahami suara dan video langsung, bukan lewat pipeline bertingkat. Rilis hanya berselang sebulan dari GPT-6.2 Astra, menandakan iterasi yang sangat agresif di tengah Asus recovering market share.</p>
+        <div class="meta">
+          <span class="src-badge"><i style="--dot:#10a37f"></i>OpenAI</span>
+          <span class="meta-item">12 Des 2026</span>
+          <span class="meta-item">&middot;</span>
+          <span class="meta-item">4 menit baca</span>
+        </div>
+      </article>
+      <div class="side-stack">
+        <article class="glass side-card hover-lift">
+          <div>
+            <div class="src-badge"><i style="--dot:#d97757"></i>Anthropic</div>
+            <h3>OpenAI &amp; Anthropic Khasilkan Statement Bersama soal Kriptografi</h3>
+            <p>Kedua perusahaan mengonfirmasi model yang belum dipublikasikan menemukan kelemahan matematis pada sebagian teknik enkripsi internet. Resmi dinyatakan tidak menjadi ancaman langsung dan tidak memengaruhi standar post-quantum NIST.</p>
+          </div>
+          <div class="meta"><span class="meta-item">05 Des 2026</span><span class="meta-item">&middot;</span><span class="meta-item">3 menit baca</span></div>
+        </article>
+        <article class="glass side-card hover-lift">
+          <div>
+            <div class="src-badge"><i style="--dot:#4285f4"></i>Google DeepMind</div>
+            <h3>Gemini Transcribe 1 Dukung Audio hingga 8 Jam</h3>
+            <p>Dua model suara baru: Transcribe 1 untuk batch hingga 8 jam dengan 1.000 kosakata kustom, dan Live 1 untuk streaming dengan tingkat kesalahan kata 2,58% di 88 bahasa.</p>
+          </div>
+          <div class="meta"><span class="meta-item">10 Des 2026</span><span class="meta-item">&middot;</span><span class="meta-item">2 menit baca</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="semua" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Semua Pembaruan</div>
+        <h2 class="giant">Berita AI Terbaru</h2>
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="model">Model</button>
+        <button class="filter-btn" data-filter="riset">Riset</button>
+        <button class="filter-btn" data-filter="produk">Produk</button>
+        <button class="filter-btn" data-filter="policy">Policy</button>
+      </div>
+    </div>
+    <div class="news-grid" id="newsGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="sumber" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Jejak Sumber</div>
+        <h2 class="giant">Dari Laboratorium Mana?</h2>
+      </div>
+      <p class="small" style="max-width:340px">Setiap berita ditelusuri kembali ke kanal resmi laboratorium &mdash; tanpa perfilter, tanpa clickbait.</p>
+    </div>
+    <div class="source-grid" id="sourceGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="sains" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Terjemahkan Teknologi</div>
+        <h2 class="giant">Apa Artinya Buat Kamu?</h2>
+      </div>
+    </div>
+    <div class="explain-grid">
+      <div class="glass explain-card hover-lift">
+        <div class="cat-pill new">Belajar Dulu</div>
+        <h3 style="margin-top:12px">Apa Itu Model Bahasa (LLM)?</h3>
+        <p>Singkatnya, begini cara kerjanya:</p>
+        <ul>
+          <li><b>Menyerap teks</b> &mdash; triliunan kata dipelajari sebagai pola dan hubungan antarkata.</li>
+          <li><b>Menebak kata berikutnya</b> &mdash; seperti autocompletion super pintar yang terus menebak.</li>
+          <li><b>Berpikir bertahap</b> &mdash; model baru bisa memecah soal rumit jadi langkah-langkah kecil.</li>
+          <li><b>Memakai alat</b> &mdash; memanggil browser, kalkulator, terminal, atau menulis kode program.</li>
+        </ul>
+      </div>
+      <div class="glass explain-card hover-lift">
+        <div class="cat-pill tech">Praktis</div>
+        <h3 style="margin-top:12px">6 Peran AI yang Sudah Mempengaruhi Kerjamu</h3>
+        <p>Sering kita tidak sadar AI sudah ada di belakang layar:</p>
+        <ul>
+          <li><b>Email &amp; dokumen</b> &mdash; merangkum email panjang dan menyusun draf.</li>
+          <li><b>Kode &amp; aplikasi</b> &mdash; Claude Code, Cursor, GitHub Copilot jadi partner ngoding.</li>
+          <li><b>Foto &amp; video</b> &mdash; Nano Banana 3, Sora, Veo bring editing profesional ke publik.</li>
+          <li><b>Transkripsi</b> &mdash; Gemini Transcribe 1, Whisper, dan OtterMeeting.</li>
+          <li><b>Riset ilmiah</b> &mdash; AlphaFold Kinome memetakan wiring internal sel.</li>
+          <li><b>Keamanan siber</b> &mdash; AI menemukan kelemahan enkripsi yang sulit dibaca manusia.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="timeline" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Kronologi</div>
+        <h2 class="giant">Yang Terjadi Belakangan Ini</h2>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">12 Des 2026</div>
+        <div class="tl-title">OpenAI Luncurkan GPT-6.3 Astra</div>
+        <div class="tl-desc">Flagship multimodal native. OpenAI merayakan 11 tahun berdirinya dengan reset kuota sekaligus.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">10 Des 2026</div>
+        <div class="tl-title">Google DeepMind Rilis Gemini Transcribe 1 &amp; Live 1</div>
+        <div class="tl-desc">Transkripsi audio hingga 8 jam, streaming dengan tingkat kesalahan kata 2,58% di 88 bahasa.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">05 Des 2026</div>
+        <div class="tl-title">OpenAI &amp; Anthropic Terbitkan Statement Bersama soal Kriptografi</div>
+        <div class="tl-desc">Model yang belum dipublikasikan menemukan kelemahan matematis pada sebagian teknik enkripsi internet.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">04 Des 2026</div>
+        <div class="tl-title">Anthropic Membuka Kurva Loss Prapelatihan Claude</div>
+        <div class="tl-desc">Kaplan menyorot bahwa pre-training loss saja belum cukup untuk mengendalikan frontier risk.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">03 Des 2026</div>
+        <div class="tl-title">DeepSeek Terbitkan Kebijakan Risiko Sistemik AI</div>
+        <div class="tl-desc">Dokumen 12 halaman dengan sistem tier L1, L2, L3 yang menentukan model mana yang boleh bobotnya dibuka.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">02 Des 2026</div>
+        <div class="tl-title">DeepSeek Rilis DeepInfer untuk Chip Huawei Ascend</div>
+        <div class="tl-desc">Mesin inferensi open source dengan lisensi Apache 2.0, langkah untuk mengurangi ketergantungan pada CUDA.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">09 Nov 2026</div>
+        <div class="tl-title">Anthropic Luncurkan Claude Fable 5.2 &amp; Mythos 5.2</div>
+        <div class="tl-desc">Output 30% lebih cepat. Fable 5.2 membangun sistem operasi dari nol dengan 1.000+ sub-agent selama 8 hari.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="berlangganan" style="padding-top:0">
+  <div class="wrap">
+    <div class="sub-card">
+      <div>
+        <div class="eyebrow">Ringkasan Harian</div>
+        <h2 class="big">Dapatkan berita AI dalam 5 menit baca.</h2>
+        <p>Setiap pagi kami kirim rangkuman despertar dari OpenAI, Anthropic, Google DeepMind, DeepSeek, Moonshot, Meta, xAI, dan Mistral &mdash; ditulis untuk orang yang bukan analis.</p>
+      </div>
+      <form class="sub-form" id="subForm">
+        <input type="email" placeholder="email@kamu.com" required aria-label="Alamat email">
+        <button type="submit" class="btn btn-primary">Berlangganan</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="tentang">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark"></span>Neural Pulse</div>
+        <p class="footer-note">Portal berita AI untuk siapa saja yang ingin memahami perkembangan teknologi tanpa perlu jadi data scientist.</p>
+      </div>
+      <div>
+        <div class="col-title">Kanal</div>
+        <a href="#terbaru" class="col-link">Terbaru</a>
+        <a href="#semua" class="col-link">Model</a>
+        <a href="#semua" class="col-link">Riset</a>
+        <a href="#semua" class="col-link">Produk</a>
+        <a href="#semua" class="col-link">Policy</a>
+      </div>
+      <div>
+        <div class="col-title">Sumber</div>
+        <a href="#sumber" class="col-link">OpenAI</a>
+        <a href="#sumber" class="col-link">Anthropic</a>
+        <a href="#sumber" class="col-link">Google DeepMind</a>
+        <a href="#sumber" class="col-link">DeepSeek</a>
+        <a href="#sumber" class="col-link">Moonshot AI</a>
+      </div>
+      <div>
+        <div class="col-title">Tentang</div>
+        <a href="#tentang" class="col-link">Tentang Kami</a>
+        <a href="#tentang" class="col-link">Redaksi</a>
+        <a href="#tentang" class="col-link">Koreksi</a>
+        <a href="#berlangganan" class="col-link">Newsletter</a>
+        <a href="#berlangganan" class="col-link">Karier</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Neural Pulse. Semua hak cipta dilindungi.</span>
+      <span>Berita dirangkum dari kanal resmi masing-masing laboratorium AI.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
