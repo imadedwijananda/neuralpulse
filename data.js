@@ -17,7 +17,7 @@ const SOURCES = {
 };
 
 const TICKER = [
-  { src: 'openai',    text: '<b>GPT-6.3 Astra</b> resmi luncurkan dengan pemahaman audio &amp; video native' },
+  { src: 'openai',    text: '<b>GPT-6.3 Astra</b> resmi diluncurkan dengan pemahaman audio &amp; video native' },
   { src: 'anthropic', text: 'OpenAI &amp; <b>Anthropic</b> terbitkan statement bersama soal keamanan kriptografi' },
   { src: 'deepmind',  text: 'Gemini 4 Live &amp; <b>Live Translate</b> kini tersedia untuk publik' },
   { src: 'deepseek',  text: '<b>DeepInfer</b> open source untuk chip Huawei Ascend, lisensi Apache 2.0' },
@@ -58,7 +58,7 @@ const NEWS = [
   {
     src: 'anthropic', cat: 'riset', tag: 'Riset', time: '11 hari lalu', date: '2026-12-04',
     title: 'Anthropic Membuka Kurva Loss Prapelatihan Claude ke Publik',
-    sum: 'Kaplan meresponsdebatan tentang pre-training loss sebagai batas keamanan. Ia Simone.edu bahwa reinforcement learning besar bisa meningkatkan kemampuan tanpa mengubah loss prapelatihan.',
+    sum: 'Kaplan merespons perdebatan tentang pre-training loss sebagai batas keamanan. Ia Simone.edu bahwa reinforcement learning besar bisa meningkatkan kemampuan tanpa mengubah loss prapelatihan.',
     hot: true
   },
   {
@@ -93,7 +93,7 @@ const NEWS = [
   },
   {
     src: 'deepmind', cat: 'produk', tag: 'Produk', time: '7 hari lalu', date: '2026-12-07',
-    title: 'Gemini 4 Live &amp; Gemini 4 Live Translate Resmi Luncurkan',
+    title: 'Gemini 4 Live &amp; Gemini 4 Live Translate Resmi Diluncurkan',
     sum: 'Model Gemini 4 Live untuk interaksi suara real-time, ditambah varian Translate untuk percakapan lintas bahasa secara langsung.',
     hot: false
   },
@@ -112,7 +112,7 @@ const NEWS = [
   {
     src: 'deepmind', cat: 'riset', tag: 'Sains', time: '9 hari lalu', date: '2026-12-05',
     title: 'CellGemma: Memprediksi Respons Sel untuk Mempercepat Riset Kanker',
-    sum: 'Model khusus yang dilatih untuk memperkirakan bagaimana sel merespons berbagai perlakuan, hopes untuk memangkas waktu riset laboratorium.'
+    sum: 'Model khusus yang dilatih untuk memperkirakan bagaimana sel merespons berbagai perlakuan, dengan harapan dapat memangkas waktu riset laboratorium.'
   },
   {
     src: 'deepmind', cat: 'produk', tag: 'Produk', time: '10 hari lalu', date: '2026-12-04',
@@ -122,7 +122,7 @@ const NEWS = [
   {
     src: 'nvidia', cat: 'policy', tag: 'Infrastruktur', time: '5 hari lalu', date: '2026-12-09',
     title: 'Ekosistem AI Infra Hadapi Tekanan Utang, GPU Center Rampungkan Proyek Miliar Dolar',
-    sum: 'Investor menilai pusat data AI menanggung beban financing berat, sementara Musk menyebut "krisis utang sudah datang" untuk perusahaan tanpa arus kas stabil.'
+    sum: 'Investor menilai pusat data AI menanggung beban pembiayaan yang berat, sementara Musk menyebut "krisis utang sudah datang" untuk perusahaan tanpa arus kas stabil.'
   },
   {
     src: 'deepmind', cat: 'model', tag: 'Model', time: '1 bulan lalu', date: '2026-11-18',
