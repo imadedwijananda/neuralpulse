@@ -11,7 +11,7 @@
 
    ATURAN UMUM
    - Semua teks ditulis polos (plain text). Jangan pakai tag HTML dan
-     jangan tulis &amp; — tulis saja "&". app.js yang meng-escape.
+     jangan tulis & — tulis saja "&". app.js yang meng-escape.
      Satu-satunya markup: di TICKER.text, **tebal** dan ^^hijau^^.
    - date = waktu terbit artikel di sumbernya, ISO lengkap dengan zona
      WITA, contoh '2026-12-14T06:00:00+08:00'. Ambil dari halaman sumber
@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = '2026-12-14T10:15:00+08:00';
+const LAST_UPDATED = '2026-12-15T06:45:00+08:00';
 
 const SOURCES = {
   openai:    { name: 'OpenAI',          dot: '#10a37f', url: 'https://openai.com/news/' },
@@ -100,6 +100,8 @@ const HERO_STATS = [
 ];
 
 const TICKER = [
+  { src: 'openai',    date: '2026-12-15T03:34:00+08:00', url: 'https://openai.com/index/meet-skydive/', text: 'OpenAI **Skydive** jalankan komputer lewat suara, ^^10x^^ lebih cepat dari computer use lama' },
+  { src: 'deepmind',  date: '2026-12-15T01:00:00+08:00', url: 'https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/', text: 'Google luncurkan **Gemini agent** proaktif di tab Agent' },
   { src: 'openai',    date: '2026-12-12T03:00:00+08:00', url: 'https://openai.com/index/introducing-gpt-6-3-astra/', text: '**GPT-6.3 Astra** kini memahami audio dan video secara langsung' },
   { src: 'deepmind',  date: '2026-12-11T23:00:00+08:00', url: 'https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/', text: 'DeepMind: **CANOS** redakan kemacetan jaringan listrik dalam milidetik' },
   { src: 'deepmind',  date: '2026-12-11T01:00:00+08:00', url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/', text: '**Gemini Transcribe 1** memproses rekaman audio hingga 8 jam' },
@@ -108,33 +110,44 @@ const TICKER = [
   { src: 'deepmind',  date: '2026-12-09T01:00:00+08:00', url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/', text: '**Nano Banana 3** bisa memecah gambar jadi layer yang bisa diedit' },
   { src: 'meta',      date: '2026-12-08T00:00:00+08:00', url: 'https://research.meta.ai/blog/muse-ember-1-1', text: 'Meta: **Muse Ember 1.1** dengan biaya per tugas sekitar separuhnya' },
   { src: 'openai',    date: '2026-12-05T00:00:00+08:00', url: 'https://openai.com/index/joint-statement-recent-advances-cryptography/', text: 'OpenAI & **Anthropic** umumkan temuan kelemahan pada sebagian kriptografi internet' },
-  { src: 'anthropic', date: '2026-12-04T00:00:00+08:00', url: 'https://www.anthropic.com/research/measuring-capabilities-pacing-frontier', text: 'Anthropic bagikan **kurva loss** prapelatihan Claude' },
-  { src: 'deepseek',  date: '2026-12-03T00:00:00+08:00', url: 'https://www.investing.com/news/economy-news/chinas-deepseek-sets-limits-on-opensource-models-as-global-ai-safety-fears-mount-5064966', text: 'DeepSeek tetapkan syarat **menahan model** dari unduhan publik' },
-  { src: 'deepseek',  date: '2026-12-02T14:26:00+08:00', url: 'https://www.caixinglobal.com/2026-12-02/deepseek-opens-a-way-to-run-its-ai-models-on-huawei-chips-102510945.html', text: '**DeepInfer** open source untuk chip Huawei Ascend' }
+  { src: 'anthropic', date: '2026-12-04T00:00:00+08:00', url: 'https://www.anthropic.com/research/measuring-capabilities-pacing-frontier', text: 'Anthropic bagikan **kurva loss** prapelatihan Claude' }
 ];
 
 const FEATURED = [
   {
-    src: 'openai', tag: 'Headline', date: '2026-12-12T03:00:00+08:00',
+    src: 'openai', tag: 'Headline', date: '2026-12-15T03:34:00+08:00',
+    url: 'https://openai.com/index/meet-skydive/',
+    title: 'OpenAI Luncurkan Skydive, Antarmuka yang Menjalankan Komputer Lewat Suara dan Teks',
+    sum: 'Skydive terbuka lewat aplikasi desktop ChatGPT untuk macOS dan, menurut OpenAI, lebih dari 10 kali lebih cepat dari fitur computer use ChatGPT sebelumnya. Tersedia untuk pengguna Pro di luar EEA, Inggris, dan Swiss, serta semua pengguna Business Premium.'
+  },
+  {
+    src: 'deepmind', date: '2026-12-15T01:00:00+08:00', outlet: 'Google',
+    url: 'https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/',
+    title: 'Google Perkenalkan Gemini Agent yang Proaktif dalam Satu Percakapan Berkelanjutan',
+    sum: 'Gemini agent mengatur jadwal di Google Calendar, menyusun balasan Gmail, membandingkan harga, dan menelepon bisnis. Mulai hari ini di AS, Kanada, Australia, dan Korea Selatan, sementara kemampuan agentik baru Gemini Live hadir global.'
+  },
+  {
+    src: 'openai', date: '2026-12-12T03:00:00+08:00',
     url: 'https://openai.com/index/introducing-gpt-6-3-astra/',
     title: 'OpenAI Luncurkan GPT-6.3 Astra, Model Flagship yang Memahami Audio dan Video Secara Langsung',
     sum: 'OpenAI menyebut Astra kini bisa menangkap gerak dan suara secara langsung, tanpa lebih dulu memecahnya menjadi gambar diam dan transkrip. Di Terminal-Bench 4.1, skornya mengungguli Gemini 4 Neon dan Claude Fable 5.2.'
-  },
-  {
-    src: 'anthropic', date: '2026-12-10T00:00:00+08:00',
-    url: 'https://claude.com/changelog/claude-duet-out-of-research-preview',
-    title: 'Claude Duet Keluar dari Riset Pratinjau, Tanpa Daftar Tunggu',
-    sum: 'Duet adalah agen proaktif yang memeriksa email dan kalender yang terhubung, lalu mengambil tugas tanpa diminta. Tersedia untuk pelanggan Pro, Max, Ultra, dan Team, kecuali di EEA, Inggris, dan Swiss.'
-  },
-  {
-    src: 'openai', date: '2026-12-05T00:00:00+08:00', outlet: 'OpenAI & Anthropic',
-    url: 'https://openai.com/index/joint-statement-recent-advances-cryptography/',
-    title: 'OpenAI dan Anthropic Umumkan Temuan Kelemahan pada Sebagian Kriptografi Internet',
-    sum: 'Peneliti kedua lab menemukan kelemahan di matematika dasar sebagian kriptografi saat menguji model yang belum dirilis. Keduanya menyatakan temuan ini tidak memengaruhi standar post-quantum NIST dan bukan ancaman langsung bagi publik.'
   }
 ];
 
 const NEWS = [
+  {
+    src: 'openai', cat: 'produk', tag: 'Baru', date: '2026-12-15T03:34:00+08:00',
+    url: 'https://openai.com/index/meet-skydive/',
+    title: 'OpenAI Luncurkan Skydive, Antarmuka yang Menjalankan Komputer Lewat Suara dan Teks',
+    sum: 'Skydive terbuka lewat aplikasi desktop ChatGPT untuk macOS dan, menurut OpenAI, lebih dari 10 kali lebih cepat dari fitur computer use ChatGPT sebelumnya. Tersedia untuk pengguna Pro di luar EEA, Inggris, dan Swiss, serta semua pengguna Business Premium.',
+    hot: true
+  },
+  {
+    src: 'deepmind', cat: 'produk', tag: 'Produk', date: '2026-12-15T01:00:00+08:00', outlet: 'Google',
+    url: 'https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/',
+    title: 'Google Perkenalkan Gemini Agent yang Proaktif dalam Satu Percakapan Berkelanjutan',
+    sum: 'Gemini agent mengatur jadwal di Google Calendar, menyusun balasan Gmail, membandingkan harga, dan menelepon bisnis. Mulai hari ini di AS, Kanada, Australia, dan Korea Selatan, sementara kemampuan agentik baru Gemini Live hadir global.'
+  },
   {
     src: 'openai', cat: 'model', tag: 'Baru', date: '2026-12-12T03:00:00+08:00',
     url: 'https://openai.com/index/introducing-gpt-6-3-astra/',
@@ -276,6 +289,18 @@ const NEWS = [
 
 const TIMELINE = [
   {
+    date: '2026-12-15T03:34:00+08:00', outlet: 'OpenAI',
+    url: 'https://openai.com/index/meet-skydive/',
+    title: 'OpenAI Luncurkan Skydive',
+    desc: 'Antarmuka yang menjalankan komputer lewat suara atau teks, tersedia di aplikasi ChatGPT untuk macOS.'
+  },
+  {
+    date: '2026-12-15T01:00:00+08:00', outlet: 'Google',
+    url: 'https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/',
+    title: 'Google Perkenalkan Gemini Agent',
+    desc: 'Asisten proaktif dalam satu percakapan berkelanjutan, mulai di AS, Kanada, Australia, dan Korea Selatan.'
+  },
+  {
     date: '2026-12-12T03:00:00+08:00', outlet: 'OpenAI',
     url: 'https://openai.com/index/introducing-gpt-6-3-astra/',
     title: 'OpenAI Luncurkan GPT-6.3 Astra',
@@ -304,17 +329,5 @@ const TIMELINE = [
     url: 'https://research.meta.ai/blog/muse-ember-1-1',
     title: 'Meta Rilis Muse Ember 1.1',
     desc: 'Model efisien untuk agen, coding, dan tugas multimodal dengan biaya per tugas sekitar separuhnya.'
-  },
-  {
-    date: '2026-12-05T00:00:00+08:00', outlet: 'OpenAI & Anthropic',
-    url: 'https://openai.com/index/joint-statement-recent-advances-cryptography/',
-    title: 'OpenAI dan Anthropic Umumkan Temuan Kelemahan Kriptografi',
-    desc: 'Temuan dari pengujian model yang belum dirilis; tidak memengaruhi standar post-quantum NIST.'
-  },
-  {
-    date: '2026-12-03T00:00:00+08:00', outlet: 'Reuters',
-    url: 'https://www.investing.com/news/economy-news/chinas-deepseek-sets-limits-on-opensource-models-as-global-ai-safety-fears-mount-5064966',
-    title: 'DeepSeek Umumkan Kebijakan Risiko untuk Rilis Model',
-    desc: 'Tiga tingkat risiko menentukan kapan model tercanggih ditahan dari unduhan publik.'
   }
 ];
