@@ -23,7 +23,7 @@ const err = (where, msg) => errors.push(where + ': ' + msg);
 const warn = (where, msg) => warns.push(where + ': ' + msg);
 
 /* ---------- muat data.js di sandbox ---------- */
-const NAMES = ['LAST_UPDATED', 'SOURCES', 'HERO_STATS', 'HERO', 'TICKER', 'FEATURED', 'NEWS', 'TIMELINE', 'SOURCE_LATEST'];
+const NAMES = ['LAST_UPDATED', 'SOURCES', 'HERO_STATS', 'HERO', 'TICKER', 'FEATURED', 'NEWS', 'TIMELINE', 'SOURCE_LATEST'];  // HERO / SOURCE_LATEST hanya untuk memberi peringatan
 let code;
 try { code = fs.readFileSync(file, 'utf8'); } catch (e) { console.error('Tidak bisa membaca ' + file + ': ' + e.message); process.exit(2); }
 const ctx = vm.createContext({});
@@ -51,11 +51,27 @@ const str = (where, o, k, { max = 400, required = true } = {}) => {
   if (/&(amp|lt|gt|quot|#\d+|nbsp);/i.test(v)) err(where + '.' + k, 'jangan pakai entity HTML (tulis "&" langsung)');
   if (/\b(\d+ (jam|hari|minggu|bulan) lalu|kemarin|baru saja)\b/i.test(v) && k !== 'text') warn(where + '.' + k, 'jangan menulis waktu relatif; dihitung otomatis dari date');
 };
-const url = (where, o, k, required) => {
+// level: 'article' (NEWS/FEATURED) = url wajib; kosong = ERROR di --strict, WARN di mode biasa.
+//        'extra' (TICKER/TIMELINE)  = url kosong selalu WARN (item tampil sebagai non-link).
+// URL yang bukan https://, mengandung spasi/karakter kontrol/backslash, tidak bisa di-parse, memuat user:password@,
+// atau menunjuk ke beranda/indeks lab selalu ERROR (semua mode).
+const idxUrls = () => new Set(Object.values(isObj(D.SOURCES) ? D.SOURCES : {}).map(s => String(isObj(s) ? s.url : '').replace(/\/+$/, '').toLowerCase()));
+const url = (where, o, k, level) => {
   const v = o[k];
-  if (v === undefined || v === null || v === '') { if (required) err(where + '.' + k, 'wajib diisi'); return; }
-  if (typeof v !== 'string' || !/^https:\/\/[^\s/]+\.[^\s/]+/i.test(v)) { err(where + '.' + k, 'harus URL https:// yang valid (ditemukan ' + JSON.stringify(v) + ')'); return; }
-  try { new URL(v); } catch (e) { err(where + '.' + k, 'URL tidak valid'); }
+  if (v === undefined || v === null || v === '') {
+    const msg = 'url artikel sumber belum diisi; item tampil sebagai non-link (Neural Pulse adalah kurator, setiap berita harus menaut ke artikel aslinya)';
+    if (level === true) err(where + '.' + k, 'wajib diisi');
+    else if (level === 'article' && strict) err(where + '.' + k, msg); else warn(where + '.' + k, msg);
+    return;
+  }
+  if (typeof v !== 'string' || !/^https:\/\//i.test(v)) { err(where + '.' + k, 'harus URL https:// yang valid (ditemukan ' + JSON.stringify(v) + ')'); return; }
+  // Parsing ketat: spasi, karakter kontrol, dan backslash ditolak apa adanya (new URL() diam-diam membuang atau mengubahnya).
+  if (/[\s\u0000-\u001f\u007f-\u009f\u00a0\u2028\u2029\ufeff\\]/.test(v)) { err(where + '.' + k, 'URL tidak boleh mengandung spasi, karakter kontrol, atau backslash (tulis %20 untuk spasi): ' + JSON.stringify(v)); return; }
+  let u;
+  try { u = new URL(v); } catch (e) { err(where + '.' + k, 'URL tidak valid (tidak bisa di-parse): ' + JSON.stringify(v)); return; }
+  if (u.protocol !== 'https:' || !u.hostname.includes('.') || u.hostname.startsWith('.') || u.hostname.endsWith('.')) { err(where + '.' + k, 'URL harus https:// dengan nama host lengkap: ' + JSON.stringify(v)); return; }
+  if (u.username || u.password) { err(where + '.' + k, 'URL tidak boleh memuat user:password@: ' + JSON.stringify(v)); return; }
+  if ((level === 'article' || level === 'extra') && (u.pathname.replace(/\/+$/, '') === '' || idxUrls().has(v.replace(/\/+$/, '').toLowerCase()))) err(where + '.' + k, 'harus artikel spesifik, bukan beranda/indeks lab: ' + v);
 };
 const iso = (where, o, k, { required = true, allowFuture = false } = {}) => {
   const v = o[k];
@@ -96,7 +112,7 @@ else {
 
 /* ---------- SOURCES ---------- */
 const srcKeys = [];
-if (!isObj(D.SOURCES)) err('SOURCES', 'harus objek { id: {name, dot, url, count} }');
+if (!isObj(D.SOURCES)) err('SOURCES', 'harus objek { id: {name, dot, url} }');
 else {
   Object.keys(D.SOURCES).forEach(k => {
     const s = D.SOURCES[k], w = 'SOURCES.' + k;
@@ -106,7 +122,7 @@ else {
     str(w, s, 'name', { max: 40 });
     if (typeof s.dot !== 'string' || !HEX.test(s.dot)) err(w + '.dot', 'harus warna hex #rgb atau #rrggbb, ditemukan ' + JSON.stringify(s.dot));
     url(w, s, 'url', true);
-    if (!Number.isInteger(s.count) || s.count < 0) err(w + '.count', 'harus bilangan bulat >= 0');
+    if (s.count !== undefined) warn(w + '.count', 'tidak dipakai lagi; jumlah berita per lab dihitung otomatis dari NEWS. Hapus field ini');
     known(w, s, ['name', 'dot', 'url', 'count']);
   });
   if (srcKeys.length === 0) err('SOURCES', 'kosong');
@@ -116,43 +132,38 @@ const srcOk = (where, o) => {
   if (!srcKeys.includes(o.src)) err(where + '.src', 'kunci "' + o.src + '" tidak ada di SOURCES (' + srcKeys.join(', ') + ')');
 };
 
-/* ---------- SOURCE_LATEST ---------- */
-if (!isObj(D.SOURCE_LATEST)) err('SOURCE_LATEST', 'harus objek { id_lab: "teks" }');
-else {
-  Object.keys(D.SOURCE_LATEST).forEach(k => {
-    if (!srcKeys.includes(k)) err('SOURCE_LATEST.' + k, 'kunci tidak ada di SOURCES');
-    str('SOURCE_LATEST', D.SOURCE_LATEST, k, { max: 200 });
-  });
-  srcKeys.forEach(k => { if (!(k in D.SOURCE_LATEST)) warn('SOURCE_LATEST.' + k, 'belum ada baris terbaru untuk lab ini'); });
-}
+/* ---------- SOURCE_LATEST (dihapus) ---------- */
+if (D.SOURCE_LATEST !== undefined) warn('SOURCE_LATEST', 'tidak dipakai lagi; berita terbaru per lab diambil otomatis dari NEWS. Hapus blok ini dari data.js');
 
-/* ---------- HERO_STATS / HERO ---------- */
-arr('HERO_STATS', { exact: 3 }).forEach((s, i) => { const w = 'HERO_STATS[' + i + ']'; str(w, s, 'num', { max: 12 }); str(w, s, 'label', { max: 40 }); known(w, s, ['num', 'label']); });
-arr('HERO', { exact: 2 }).forEach((h, i) => {
-  const w = 'HERO[' + i + ']';
-  str(w, h, 'label', { max: 30 }); str(w, h, 'title', { max: 90 }); str(w, h, 'desc', { max: 160 });
-  iso(w, h, 'date'); url(w, h, 'url', false);
-  if (/hari ini/i.test(h.label || '')) warn(w + '.label', 'label terikat waktu ("Hari Ini") akan basi; pakai label netral');
-  known(w, h, ['label', 'title', 'desc', 'date', 'url']);
+/* ---------- HERO_STATS ---------- */
+const heroStats = arr('HERO_STATS', { exact: 3 });
+heroStats.forEach((s, i) => { const w = 'HERO_STATS[' + i + ']'; str(w, s, 'num', { max: 12 }); str(w, s, 'label', { max: 40 }); known(w, s, ['num', 'label']); });
+// Angka di hero tidak boleh klaim yang tidak bisa dibuktikan dari data.js sendiri.
+if (heroStats[0] && srcKeys.length && String(heroStats[0].num) !== String(srcKeys.length)) err('HERO_STATS[0].num', 'harus sama dengan jumlah lab di SOURCES (' + srcKeys.length + '), ditemukan ' + JSON.stringify(heroStats[0].num));
+heroStats.forEach((s, i) => {
+  if (/100\s*%/.test(String(s.num)) && /sumber|tautan|menaut/i.test(String(s.label)) &&
+      [].concat(D.NEWS || [], D.FEATURED || [], D.TICKER || [], D.TIMELINE || []).some(x => !isObj(x) || typeof x.url !== 'string' || !/^https:\/\//i.test(x.url)))
+    err('HERO_STATS[' + i + ']', 'klaim "100% menaut ke sumber" tapi ada item tanpa url https');
 });
+if (D.HERO !== undefined) warn('HERO', 'tidak dipakai lagi; hero dibuat otomatis dari NEWS + FEATURED. Hapus blok HERO dari data.js');
 
 /* ---------- TICKER ---------- */
 arr('TICKER', { min: 1, max: 12 }).forEach((t, i) => {
   const w = 'TICKER[' + i + ']';
-  srcOk(w, t); str(w, t, 'text', { max: 160 }); iso(w, t, 'date');
+  srcOk(w, t); str(w, t, 'text', { max: 160 }); iso(w, t, 'date'); url(w, t, 'url', 'extra'); str(w, t, 'outlet', { max: 40, required: false });
   if ((String(t.text).match(/\*\*/g) || []).length % 2) err(w + '.text', 'penanda ** tidak berpasangan');
   if ((String(t.text).match(/\^\^/g) || []).length % 2) err(w + '.text', 'penanda ^^ tidak berpasangan');
-  known(w, t, ['src', 'date', 'text']);
+  known(w, t, ['src', 'date', 'text', 'url', 'outlet']);
 });
 
 /* ---------- FEATURED ---------- */
 arr('FEATURED', { exact: 3 }).forEach((f, i) => {
   const w = 'FEATURED[' + i + ']';
   srcOk(w, f); str(w, f, 'title', { max: 140 }); str(w, f, 'sum', { max: 340 });
-  iso(w, f, 'date'); url(w, f, 'url', false);
-  if (!Number.isInteger(f.read) || f.read < 1 || f.read > 30) err(w + '.read', 'menit baca harus bilangan bulat 1-30');
+  iso(w, f, 'date'); url(w, f, 'url', 'article'); str(w, f, 'outlet', { max: 40, required: false });
+  if (f.read !== undefined && (!Number.isInteger(f.read) || f.read < 1 || f.read > 30)) err(w + '.read', 'opsional; kalau diisi harus bilangan bulat 1-30 (hanya jika benar-benar diukur dari artikel sumber)');
   if (f.tag !== undefined) str(w, f, 'tag', { max: 20, required: false });
-  known(w, f, ['src', 'tag', 'date', 'read', 'title', 'sum', 'url']);
+  known(w, f, ['src', 'tag', 'date', 'read', 'title', 'sum', 'url', 'outlet']);
 });
 
 /* ---------- NEWS ---------- */
@@ -163,20 +174,56 @@ newsItems.forEach((n, i) => {
   if (!ALLOWED_CAT.includes(n.cat)) err(w + '.cat', 'harus salah satu: ' + ALLOWED_CAT.join(', ') + '; ditemukan ' + JSON.stringify(n.cat));
   str(w, n, 'tag', { max: 20, required: false });
   str(w, n, 'title', { max: 140 }); str(w, n, 'sum', { max: 340 });
-  iso(w, n, 'date'); url(w, n, 'url', false);
+  iso(w, n, 'date'); url(w, n, 'url', 'article'); str(w, n, 'outlet', { max: 40, required: false });
   if (n.hot !== undefined && typeof n.hot !== 'boolean') err(w + '.hot', 'harus true atau false');
-  known(w, n, ['src', 'cat', 'tag', 'date', 'title', 'sum', 'url', 'hot']);
+  known(w, n, ['src', 'cat', 'tag', 'date', 'title', 'sum', 'url', 'hot', 'outlet']);
 });
 if (Array.isArray(D.NEWS) && D.NEWS.length < 18) warn('NEWS', 'hanya ' + D.NEWS.length + ' item; simpan 18-24 terbaru');
 const seen = new Map();
 newsItems.forEach((n, i) => { const k = String(n.title || '').trim().toLowerCase(); if (!k) return; if (seen.has(k)) warn('NEWS[' + i + '].title', 'judul sama dengan NEWS[' + seen.get(k) + ']'); else seen.set(k, i); });
 
+/* ---------- Hero otomatis (NEWS + FEATURED) ---------- */
+// Logika yang sama dengan heroItems() di app.js: gabung, urut date terbaru, buang duplikat, maks 6.
+{
+  const wset = t => new Set(String(t || '').toLowerCase().split(/[^a-z0-9\u00c0-\uffff]+/).filter(Boolean));
+  const same = (a, b) => {
+    if (a.url && b.url && a.url === b.url) return true;
+    if (a.title.trim().toLowerCase() === b.title.trim().toLowerCase()) return true;
+    if (a.src !== b.src) return false;
+    if (isFinite(a.ms) && isFinite(b.ms) && Math.abs(a.ms - b.ms) > 36 * 3600000) return false;
+    const wa = wset(a.title), wb = wset(b.title);
+    if (!wa.size || !wb.size) return false;
+    let i = 0; wa.forEach(w => { if (wb.has(w)) i++; });
+    return i / (wa.size + wb.size - i) >= 0.5;
+  };
+  const pool = [];
+  [].concat(Array.isArray(D.NEWS) ? D.NEWS : [], Array.isArray(D.FEATURED) ? D.FEATURED : []).forEach((r, i) => {
+    if (!isObj(r) || typeof r.title !== 'string' || !r.title.trim()) return;
+    const ms = ISO_TZ.test(r.date || '') ? Date.parse(r.date) : -Infinity;
+    pool.push({ i, src: r.src, title: r.title, ms: isNaN(ms) ? -Infinity : ms, url: typeof r.url === 'string' && /^https:\/\//i.test(r.url) ? r.url : '' });
+  });
+  pool.sort((a, b) => (a.ms === b.ms ? a.i - b.i : (b.ms > a.ms ? 1 : -1)));
+  const kept = [];
+  pool.forEach(it => {
+    const d = kept.find(k => same(k, it));
+    if (d) { if (!d.url && it.url) d.url = it.url; } else if (kept.length < 6) kept.push(it);
+  });
+  if (kept.length > 1 && kept.length % 2) kept.pop();
+  if (kept.length < 4) warn('HERO(otomatis)', 'hanya ' + kept.length + ' headline unik dari NEWS + FEATURED; target 4-6 supaya hero bisa berputar');
+  kept.forEach((k, n) => { if (!k.url) warn('HERO(otomatis)[' + n + ']', 'headline "' + k.title.slice(0, 50) + '" tidak punya url artikel; kartu hero tampil sebagai non-link. Isi url di NEWS/FEATURED'); });
+  if (kept.length && kept[0].ms > -Infinity) {
+    const ageH = (now - kept[0].ms) / 3600000;
+    if (ageH > 72) warn('HERO(otomatis)', 'headline terbaru sudah ' + (ageH / 24).toFixed(1) + ' hari; hero tampak basi, cek apakah ada berita baru');
+  }
+}
+
 /* ---------- TIMELINE ---------- */
 arr('TIMELINE', { min: 1, max: 7 }).forEach((t, i) => {
   const w = 'TIMELINE[' + i + ']';
   str(w, t, 'title', { max: 140 }); str(w, t, 'desc', { max: 220 });
-  iso(w, t, 'date'); url(w, t, 'url', false);
-  known(w, t, ['date', 'title', 'desc', 'url']);
+  iso(w, t, 'date'); url(w, t, 'url', 'extra'); str(w, t, 'outlet', { max: 40, required: false });
+  if (t.src !== undefined) srcOk(w, t);
+  known(w, t, ['date', 'title', 'desc', 'url', 'outlet', 'src']);
 });
 if (Array.isArray(D.TIMELINE) && D.TIMELINE.length < 7) warn('TIMELINE', 'hanya ' + D.TIMELINE.length + ' item; simpan 7 terbaru');
 

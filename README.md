@@ -10,17 +10,18 @@ Rilis model baru datang hampir tiap minggu dari lab yang berbeda-beda. Bagi oran
 
 Neural Pulse merapikan itu jadi tiga lapis:
 
-1. **Apa yang terjadi** — berita ringkas dengan sumber dan kategori.
+1. **Apa yang terjadi** — berita ringkas dengan sumber dan kategori. Neural Pulse adalah kurator: setiap kartu menaut langsung ke artikel aslinya di situs sumber.
 2. **Kenapa penting** — konteks singkat di tiap kartu.
 3. **Apa artinya buat kamu** — penjelasan awam, bebas jargon.
 
 ## Fitur
 
-- **Hero glassmorphism** dengan kartu sorotan dan statistik ringkas.
+- **Hero glassmorphism** yang berputar otomatis dari berita terbaru, tiap kartu menaut ke artikel sumber.
+- **Kurasi dengan atribusi** — tiap kartu, item ticker, dan entri timeline membuka artikel aslinya di tab baru dan menampilkan "Sumber: <penerbit> ↗".
 - **Ticker berjalan** untuk headline terbaru, berhenti saat kursor diarahkan.
 - **Sorotan utama** — satu berita besar plus dua pendamping.
 - **Grid berita** dengan filter kategori (Model, Riset, Produk, Policy).
-- **Dari laboratorium** — 9 kartu sumber dengan warna khas tiap lab dan artikel terbarunya.
+- **Dari laboratorium** — 9 kartu sumber dengan warna khas tiap lab; jumlah berita dan judul terbaru dihitung dari NEWS.
 - **Explainer awam** — dua blok "apa artinya buat kamu".
 - **Timeline** kronologi kejadian terbaru.
 - **Newsletter** dan footer empat kolom.
@@ -36,7 +37,7 @@ OpenAI · Anthropic · Google DeepMind · DeepSeek · Moonshot AI · Meta AI · 
 .
 ├── index.html            # Kerangka halaman (kontainer kosong) + explainer statis
 ├── styles.css            # Design tokens, glassmorphism, layout, media queries
-├── data.js               # Semua data berita: HERO, FEATURED, NEWS, TICKER, TIMELINE, SOURCES
+├── data.js               # Semua data berita (hero otomatis dari NEWS + FEATURED): FEATURED, NEWS, TICKER, TIMELINE, SOURCES
 ├── app.js                # Render dari data.js, waktu relatif, filter, nav mobile, daftar service worker
 ├── scripts/
 │   └── validate-data.js  # Validator data.js (node, tanpa dependensi)
@@ -67,11 +68,12 @@ Untuk menambah berita, tambahkan objek ke array `NEWS` di `data.js`:
   date: '2026-12-14T06:00:00+08:00',
   title: 'Judul berita',
   sum: 'Ringkasan satu sampai dua kalimat.',
-  url: 'https://openai.com/...'
+  url: 'https://openai.com/...',   // wajib: artikel spesifik di situs sumber
+  outlet: 'Reuters'                 // opsional: nama penerbit di label "Sumber"; kosong = nama lab
 }
 ```
 
-`src` harus cocok dengan key di `SOURCES`. Skema semua array ada di komentar atas `data.js` dan di [DATA-UPDATE.md](DATA-UPDATE.md). Sebelum push, jalankan `node scripts/validate-data.js`.
+`src` harus cocok dengan key di `SOURCES`. Skema semua array ada di komentar atas `data.js` dan di [DATA-UPDATE.md](DATA-UPDATE.md). `url` wajib diisi dengan artikel spesifik yang sudah dibuka dan dicocokkan, bukan beranda lab. Sebelum push, jalankan `node scripts/validate-data.js --strict`; di mode ini `url` kosong atau bukan https di NEWS/FEATURED adalah ERROR.
 
 ## Menjalankan lokal
 
@@ -92,7 +94,7 @@ Lalu buka <http://127.0.0.1:8899>.
 
 ## Catatan
 
-Konten berita di `data.js` adalah kurasi manual dari kanal resmi masing-masing lab. Untuk produksi, bagian ini sebaiknya diganti feed otomatis (RSS atau API) agar tetap segar.
+Konten berita di `data.js` adalah kurasi manual: ringkasan ditulis sendiri dalam bahasa Indonesia, dan setiap item menaut ke artikel asli di situs lab atau media yang memberitakannya. Untuk produksi, bagian ini sebaiknya diganti feed otomatis (RSS atau API) agar tetap segar.
 
 ## Lisensi
 

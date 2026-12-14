@@ -24,11 +24,6 @@
   const read = fn => { try { return fn(); } catch (e) { return undefined; } };
   const D = {
     SOURCES: dict(read(() => (typeof SOURCES !== 'undefined' ? SOURCES : window.SOURCES))),
-    SOURCE_LATEST: (() => {
-      const v = read(() => (typeof SOURCE_LATEST !== 'undefined' ? SOURCE_LATEST : window.SOURCE_LATEST));
-      return isPlain(v) ? v : {};
-    })(),
-    HERO: list(read(() => (typeof HERO !== 'undefined' ? HERO : window.HERO))),
     HERO_STATS: list(read(() => (typeof HERO_STATS !== 'undefined' ? HERO_STATS : window.HERO_STATS))),
     TICKER: list(read(() => (typeof TICKER !== 'undefined' ? TICKER : window.TICKER))),
     FEATURED: list(read(() => (typeof FEATURED !== 'undefined' ? FEATURED : window.FEATURED))),
@@ -37,6 +32,7 @@
     LAST_UPDATED: read(() => (typeof LAST_UPDATED !== 'undefined' ? LAST_UPDATED : window.LAST_UPDATED))
   };
   const MAX = { news: 24, ticker: 12, timeline: 7 };
+  const CAT_LABEL = { model: 'Model', riset: 'Riset', produk: 'Produk', policy: 'Policy' };
 
   /* ---------- Helper: escape, warna, tanggal, waktu relatif ---------- */
   // Teks di data.js ditulis polos; di-escape di sini sebelum masuk HTML.
@@ -124,8 +120,18 @@
   const srcOf = key => (typeof key === 'string' && Object.prototype.hasOwnProperty.call(D.SOURCES, key)) ? D.SOURCES[key] : FALLBACK_SRC;
   const linkWrap = (url, html) => {
     const u = safeUrl(url);
-    return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + html + '</a>' : html;
+    return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + html + '</a>' : html;
   };
+  // Nama penerbit untuk "Sumber: ...": outlet > nama lab > nama host dari url.
+  const outletOf = it => {
+    if (typeof it.outlet === 'string' && it.outlet.trim()) return it.outlet.trim();
+    const n = srcOf(it.src).name;
+    if (n) return n;
+    try { return new URL(safeUrl(it.url)).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+  };
+  const srcLine = it => { const n = outletOf(it); return n ? 'Sumber: ' + n : 'Sumber'; };
+  const srcAttr = it => safeUrl(it.url)
+    ? '<span class="meta-item src-line">' + esc(srcLine(it)) + ' <span aria-hidden="true">&#8599;</span></span>' : '';
   const empty = msg => '<p class="small empty-state">' + esc(msg) + '</p>';
 
   // Render satu bagian. Error atau data kosong -> pesan kecil, bagian lain tetap jalan.
@@ -157,15 +163,160 @@
     );
   }
 
-  /* ---------- Hero: kartu sorotan + statistik ---------- */
-  section('hero', $('#heroSide'), 'Sorotan belum tersedia.', () =>
-    D.HERO.slice(0, 2).map(h => `
-      <div class="glass hero-note">
-        <div class="hn-label">${esc(h.label)}</div>
-        <div class="hn-title">${linkWrap(h.url, esc(h.title))}</div>
-        <div class="hn-desc">${esc(h.desc)}</div>
-        <div class="hn-time">${esc(fmtDate(h.date, 'long'))} &middot; ${esc(relTime(h.date))}</div>
-      </div>`).join(''));
+  /* ---------- Hero: headline AI terbaru (otomatis dari NEWS + FEATURED) ----------
+     Tidak ada daftar hero tulisan tangan. Item terbaru dari NEWS dan FEATURED
+     digabung, duplikat dibuang, lalu ditampilkan 2 kartu sekaligus dan berganti
+     otomatis. Tiap kartu menaut ke artikel sumbernya. */
+  const HERO_MAX = 6;          // jumlah headline yang diputar
+  const HERO_PER_PAGE = 2;     // kartu per tampilan
+  const HERO_INTERVAL = 6500;  // ms antar pergantian
+  const HERO_FADE = 320;       // ms fade keluar sebelum isi diganti
+  const HERO_SAME_WINDOW = 36 * 3600000;
+
+  const wordSet = t => new Set(String(t || '').toLowerCase().split(/[^a-z0-9\u00c0-\uffff]+/).filter(Boolean));
+  function sameStory(a, b) {
+    if (a.url && b.url && a.url === b.url) return true;
+    const ta = a.title.trim().toLowerCase();
+    if (ta === b.title.trim().toLowerCase()) return true;
+    if (a.src !== b.src) return false;
+    if (isFinite(a.ms) && isFinite(b.ms) && Math.abs(a.ms - b.ms) > HERO_SAME_WINDOW) return false;
+    const wa = wordSet(a.title), wb = wordSet(b.title);
+    if (!wa.size || !wb.size) return false;
+    let inter = 0;
+    wa.forEach(w => { if (wb.has(w)) inter++; });
+    return inter / (wa.size + wb.size - inter) >= 0.5;
+  }
+  function heroItems() {
+    const pool = [];
+    D.NEWS.concat(D.FEATURED).forEach((raw, i) => {
+      if (typeof raw.title !== 'string' || !raw.title.trim()) return;
+      const p = parseISO(raw.date);
+      pool.push({
+        i, src: raw.src, title: raw.title, sum: raw.sum, date: raw.date,
+        ms: p ? p.ms : -Infinity, url: safeUrl(raw.url), cat: raw.cat, tag: raw.tag, outlet: raw.outlet
+      });
+    });
+    pool.sort((a, b) => (a.ms === b.ms ? a.i - b.i : (b.ms > a.ms ? 1 : -1)));
+    const kept = [];
+    pool.forEach(it => {
+      const dup = kept.find(k => sameStory(k, it));
+      if (dup) {
+        if (!dup.url && it.url) dup.url = it.url;
+        if (!dup.cat && it.cat) dup.cat = it.cat;
+        if (!dup.sum && it.sum) dup.sum = it.sum;
+      } else if (kept.length < HERO_MAX) {
+        kept.push(it);
+      }
+    });
+    // Halaman penuh berisi 2 kartu; ganjil (>1) dibuang satu supaya tidak ada halaman setengah kosong.
+    if (kept.length > 1 && kept.length % HERO_PER_PAGE) kept.pop();
+    return kept;
+  }
+
+  function heroLabel(it, idx) {
+    if (idx === 0) return 'Headline Terbaru';
+    if (CAT_LABEL[it.cat]) return CAT_LABEL[it.cat];
+    if (typeof it.tag === 'string' && it.tag && it.tag !== 'Headline') return it.tag;
+    return 'Sorotan';
+  }
+  function heroCard(it, idx) {
+    const href = it.url;
+    const when = [fmtDate(it.date, 'long'), relTime(it.date)].filter(Boolean).join(' \u00b7 ');
+    const body =
+      '<div class="hn-label">' + esc(heroLabel(it, idx)) + '</div>' +
+      '<div class="hn-title">' + esc(it.title) + '</div>' +
+      (it.sum ? '<div class="hn-desc">' + esc(it.sum) + '</div>' : '') +
+      '<div class="hn-foot"><span class="hn-time">' + esc(when) + '</span>' +
+      (href ? '<span class="hn-hint">' + esc(srcLine(it)) + ' <span aria-hidden="true">&#8599;</span></span>' : '') +
+      '</div>';
+    if (!href) return '<div class="glass hero-note hero-card">' + body + '</div>';
+    const aria = it.title + ' \u2014 ' + srcLine(it).toLowerCase() + ', terbuka di tab baru';
+    return '<a class="glass hero-note hero-card hover-lift" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"' +
+      ' aria-label="' + esc(aria) + '">' + body + '</a>';
+  }
+
+  function initHeroCarousel(root, items) {
+    const stage = $('.hero-stage', root);
+    const dotsEl = $('.hero-dots', root);
+    const pages = [];
+    for (let i = 0; i < items.length; i += HERO_PER_PAGE) pages.push(items.slice(i, i + HERO_PER_PAGE));
+    if (!stage || !dotsEl || pages.length < 2) return;
+
+    const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const reduced = () => !!(mq && mq.matches);
+    const dots = $$('button', dotsEl);
+    let cur = 0, timer = 0, swapTimer = 0, hovering = false, focusing = false;
+
+    const paint = n => {
+      stage.innerHTML = pages[n].map((it, k) => heroCard(it, n * HERO_PER_PAGE + k)).join('');
+      stage.classList.remove('is-out');
+    };
+    const mark = n => dots.forEach((d, k) => {
+      if (k === n) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+    function show(n, animate) {
+      clearTimeout(swapTimer);
+      cur = n;
+      mark(n);
+      if (!animate || reduced()) { paint(n); return; }
+      stage.classList.add('is-out');
+      swapTimer = setTimeout(() => paint(n), HERO_FADE);
+    }
+    function stop() { clearTimeout(timer); timer = 0; }
+    function schedule() {
+      stop();
+      if (hovering || focusing || reduced() || document.hidden) return;
+      timer = setTimeout(() => {
+        stage.setAttribute('aria-live', 'off');
+        show((cur + 1) % pages.length, true);
+        schedule();
+      }, HERO_INTERVAL);
+    }
+
+    dots.forEach((d, k) => d.addEventListener('click', () => {
+      stage.setAttribute('aria-live', 'polite');
+      show(k, true);
+      schedule();
+    }));
+    const mouseLike = e => e.pointerType === 'mouse' || e.pointerType === 'pen';
+    root.addEventListener('pointerenter', e => { if (mouseLike(e)) { hovering = true; stop(); } });
+    root.addEventListener('pointerleave', e => { if (mouseLike(e)) { hovering = false; schedule(); } });
+    root.addEventListener('focusin', () => { focusing = true; stop(); });
+    root.addEventListener('focusout', e => {
+      if (e.relatedTarget && root.contains(e.relatedTarget)) return;
+      focusing = false; schedule();
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else schedule(); });
+    if (mq) {
+      const onMq = () => { if (reduced()) stop(); else schedule(); };
+      if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+    }
+    mark(0);
+    schedule();
+  }
+
+  let heroList = [];
+  section('hero', $('#heroSide'), 'Headline belum tersedia.', () => {
+    heroList = heroItems();
+    if (!heroList.length) return '';
+    const first = heroList.slice(0, HERO_PER_PAGE).map((it, k) => heroCard(it, k)).join('');
+    const pageCount = Math.ceil(heroList.length / HERO_PER_PAGE);
+    let dots = '';
+    if (pageCount > 1) {
+      dots = '<div class="hero-dots" role="group" aria-label="Pilih headline">';
+      for (let n = 0; n < pageCount; n++) {
+        const from = n * HERO_PER_PAGE + 1, to = Math.min((n + 1) * HERO_PER_PAGE, heroList.length);
+        dots += '<button type="button" aria-label="Tampilkan headline ' + from + (to > from ? ' dan ' + to : '') + ' dari ' + heroList.length + '"></button>';
+      }
+      dots += '</div>';
+    }
+    return '<div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Headline AI terbaru">' +
+      '<div class="hero-stage" aria-live="off">' + first + '</div>' + dots + '</div>';
+  });
+  if (heroList.length > HERO_PER_PAGE) {
+    try { initHeroCarousel($('#heroSide .hero-carousel'), heroList); }
+    catch (e) { try { console.warn('[Neural Pulse] carousel hero gagal dijalankan:', e); } catch (_) {} }
+  }
 
   section('stats', $('#heroStats'), 'Statistik belum tersedia.', () =>
     D.HERO_STATS.slice(0, 3).map(s =>
@@ -174,18 +325,24 @@
 
   /* ---------- Ticker ---------- */
   section('ticker', $('#tickerTrack'), 'Berita terbaru belum tersedia.', () => {
-    const html = byDateDesc(D.TICKER).slice(0, MAX.ticker).map(t => {
+    const items = byDateDesc(D.TICKER).slice(0, MAX.ticker);
+    const build = copy => items.map(t => {
       const dot = safeDot(srcOf(t.src).dot);
-      return `<div class="tick-item"><span class="tick-dot" style="background:${dot};box-shadow:0 0 8px ${dot}"></span><span>${inline(t.text)}</span></div>`;
+      const u = safeUrl(t.url);
+      const inner = '<span class="tick-dot" style="background:' + dot + ';box-shadow:0 0 8px ' + dot + '"></span><span>' + inline(t.text) + '</span>';
+      const hide = copy ? ' aria-hidden="true"' : '';
+      return u
+        ? '<a class="tick-item tick-link" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" title="' + esc(srcLine(t)) + '"' + (copy ? ' tabindex="-1"' : '') + hide + '>' + inner + '</a>'
+        : '<div class="tick-item"' + hide + '>' + inner + '</div>';
     }).join('');
-    // duplikasi untuk loop seamless
-    return html ? html + html : '';
+    // duplikasi untuk loop seamless (salinan kedua disembunyikan dari pembaca layar)
+    return items.length ? build(false) + build(true) : '';
   });
 
   /* ---------- Sorotan Utama: [0] headline, [1..2] kartu samping ---------- */
   section('featured', $('#featuredGrid'), 'Sorotan utama belum tersedia.', () => {
     const [main, ...side] = D.FEATURED.slice(0, 3);
-    const readMeta = f => (typeof f.read === 'number' || typeof f.read === 'string') && f.read !== ''
+    const readMeta = f => (typeof f.read === 'number' || (typeof f.read === 'string' && f.read.trim() !== ''))
       ? `<span class="meta-item">&middot;</span><span class="meta-item">${esc(f.read)} menit baca</span>`
       : '';
     let html = '';
@@ -200,6 +357,7 @@
           <span class="src-badge"><i style="--dot:${safeDot(s.dot)}"></i>${esc(s.name)}</span>
           <span class="meta-item">${esc(fmtDate(main.date, 'short'))}</span>
           ${readMeta(main)}
+          ${srcAttr(main)}
         </div>
       </article>`;
     }
@@ -213,7 +371,7 @@
             <h3>${linkWrap(f.url, esc(f.title))}</h3>
             <p>${esc(f.sum)}</p>
           </div>
-          <div class="meta"><span class="meta-item">${esc(fmtDate(f.date, 'short'))}</span>${readMeta(f)}</div>
+          <div class="meta"><span class="meta-item">${esc(fmtDate(f.date, 'short'))}</span>${readMeta(f)}${srcAttr(f)}</div>
         </article>`;
       }).join('') + '</div>';
     }
@@ -222,7 +380,6 @@
 
   /* ---------- News grid ---------- */
   const grid = $('#newsGrid');
-  const CAT_LABEL = { model: 'Model', riset: 'Riset', produk: 'Produk', policy: 'Policy' };
 
   function catPill(cat, tag, hot) {
     let cls = 'cat-pill';
@@ -239,18 +396,18 @@
     section('news', grid, all.length ? 'Tidak ada berita pada kategori ini.' : 'Berita belum tersedia.', () =>
       items.map(n => {
         const s = srcOf(n.src);
-        const url = safeUrl(n.url) || safeUrl(s.url) || '#';
+        const url = safeUrl(n.url);
         return `
       <article class="glass news-card hover-lift">
         <div class="nc-top">
           <span class="src-badge"><i style="--dot:${safeDot(s.dot)}"></i>${esc(s.name)}</span>
           ${catPill(n.cat, n.tag, n.hot)}
         </div>
-        <h4 class="nc-title"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(n.title)}</a></h4>
+        <h4 class="nc-title">${linkWrap(url, esc(n.title))}</h4>
         <p class="nc-sum">${esc(n.sum)}</p>
         <div class="nc-foot">
           <span class="nc-time">${esc(relTime(n.date))}</span>
-          <a href="${esc(url)}" target="_blank" rel="noopener" class="read-more">Sumber &rarr;</a>
+          ${url ? '<span class="read-more src-line">' + esc(srcLine(n)) + ' <span aria-hidden="true">&#8599;</span></span>' : ''}
         </div>
       </article>`;
       }).join(''));
@@ -273,15 +430,17 @@
   section('sources', $('#sourceGrid'), 'Daftar sumber belum tersedia.', () =>
     Object.keys(D.SOURCES).map(key => {
       const s = D.SOURCES[key];
+      const mine = byDateDesc(D.NEWS.filter(n => n.src === key));
+      const chipUrl = safeUrl(s.url);
       return `
-      <a class="source-chip" href="${esc(safeUrl(s.url) || '#')}" target="_blank" rel="noopener" style="--dot:${safeDot(s.dot)}">
+      <${chipUrl ? 'a href="' + esc(chipUrl) + '" target="_blank" rel="noopener noreferrer"' : 'div'} class="source-chip" style="--dot:${safeDot(s.dot)}">
         <div class="sc-head">
           <span class="sc-dot"></span>
           <span class="sc-name">${esc(s.name)}</span>
         </div>
-        <div class="sc-meta">${esc(s.count)} artikel dipantau</div>
-        <div class="sc-latest">${esc(D.SOURCE_LATEST[key] || '')}</div>
-      </a>`;
+        <div class="sc-meta">${mine.length ? mine.length + ' berita di sini' : 'Belum ada berita di sini'}</div>
+        <div class="sc-latest">${esc(mine.length ? mine[0].title : '')}</div>
+      </${chipUrl ? 'a' : 'div'}>`;
     }).join(''));
 
   /* ---------- Kronologi ---------- */
@@ -291,6 +450,7 @@
         <div class="tl-date">${esc(fmtDate(t.date, 'short'))}</div>
         <div class="tl-title">${linkWrap(t.url, esc(t.title))}</div>
         <div class="tl-desc">${esc(t.desc)}</div>
+        ${safeUrl(t.url) ? '<div class="tl-src">' + esc(srcLine(t)) + ' <span aria-hidden="true">&#8599;</span></div>' : ''}
       </div>`).join(''));
 
   /* ---------- Footer: terakhir diperbarui ---------- */

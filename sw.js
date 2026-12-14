@@ -2,9 +2,9 @@
    Konten (halaman, data.js, app.js, styles.css): network-first, jadi update harian langsung tampil.
    Cache hanya dipakai kalau offline atau jaringan terlalu lambat.
    Ikon, gambar, dan font: cache-first, jadi kalau ikon atau isi /assets diganti,
-   naikkan VERSION di bawah (v2 -> v3) supaya cache lama dibuang.
+   naikkan VERSION di bawah (v3 -> v4) supaya cache lama dibuang.
    Kunci cache tidak memakai query string. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'neuralpulse-' + VERSION;
 const NETWORK_TIMEOUT_MS = 6000;
 
