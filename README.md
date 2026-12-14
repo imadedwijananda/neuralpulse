@@ -34,30 +34,44 @@ OpenAI · Anthropic · Google DeepMind · DeepSeek · Moonshot AI · Meta AI · 
 
 ```
 .
-├── index.html      # Markup + konten statis (hero, featured, explainer, timeline)
-├── styles.css      # Design tokens, glassmorphism, layout, media queries
-├── data.js         # SOURCES, NEWS, TICKER — semua data berita
-├── app.js          # Render grid, filter, ticker, nav mobile
+├── index.html            # Kerangka halaman (kontainer kosong) + explainer statis
+├── styles.css            # Design tokens, glassmorphism, layout, media queries
+├── data.js               # Semua data berita: HERO, FEATURED, NEWS, TICKER, TIMELINE, SOURCES
+├── app.js                # Render dari data.js, waktu relatif, filter, nav mobile, daftar service worker
+├── scripts/
+│   └── validate-data.js  # Validator data.js (node, tanpa dependensi)
+├── sw.js                 # Service worker (PWA, offline)
+├── manifest.webmanifest  # Manifest PWA
+├── favicon.ico           # Favicon di root
+├── icons/                # Ikon PWA dan favicon; logo.svg = sumber desain ikon, tidak dirujuk halaman
+├── vercel.json           # Header Cache-Control, sw.js, dan manifest
+├── DATA-UPDATE.md        # Panduan update harian
 ├── assets/
 │   └── hero-orb.png
-└── shots/          # Screenshot verifikasi
+└── shots/                # Screenshot verifikasi
 ```
 
-Data sengaja dipisah dari tampilan. Untuk menambah berita, cukup tambahkan objek ke array `NEWS` di `data.js`:
+## PWA
+
+Situs bisa dipasang ke layar utama dan halaman tetap terbuka saat offline. `sw.js` memakai network-first untuk halaman, `data.js`, `app.js`, `styles.css`, dan manifest, jadi update data harian langsung tampil tanpa menunggu cache. Ikon dan `/assets` memakai cache-first: kalau salah satunya diganti, naikkan `VERSION` di `sw.js`. Detail ada di [DATA-UPDATE.md](DATA-UPDATE.md).
+
+Data sengaja dipisah dari tampilan. Hero, ticker, sorotan utama, grid berita, kartu lab, kronologi, dan teks "Diperbarui" di footer semuanya di-render dari `data.js`. Label waktu seperti "2 hari lalu" dihitung di browser dari tanggal ISO tiap item, jadi tidak pernah basi.
+
+Untuk menambah berita, tambahkan objek ke array `NEWS` di `data.js`:
 
 ```js
 {
-  id: 19,
   src: 'openai',
   cat: 'model',
+  tag: 'Baru',
+  date: '2026-12-14T06:00:00+08:00',
   title: 'Judul berita',
   sum: 'Ringkasan satu sampai dua kalimat.',
-  date: '2026-12-14',
-  read: 4
+  url: 'https://openai.com/...'
 }
 ```
 
-`src` harus cocok dengan key di `SOURCES` supaya badge warna dan nama lab muncul benar.
+`src` harus cocok dengan key di `SOURCES`. Skema semua array ada di komentar atas `data.js` dan di [DATA-UPDATE.md](DATA-UPDATE.md). Sebelum push, jalankan `node scripts/validate-data.js`.
 
 ## Menjalankan lokal
 

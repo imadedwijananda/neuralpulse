@@ -370,6 +370,12 @@ p{color:var(--text-dim);}
 .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
   padding-top:26px;border-top:1px solid rgba(255,255,255,.07);font-size:.8rem;color:var(--text-mute);}
 
+.empty-state{grid-column:1/-1;color:var(--text-mute);padding:8px 0;}
+.footer-updated{display:block;margin-top:14px;font-size:.72rem;color:var(--text-mute);opacity:.7;}
+.footer-updated[hidden]{display:none;}
+.featured-main h3 a,.side-card h3 a,.hn-title a{color:inherit;text-decoration:none;transition:color .25s;}
+.featured-main h3 a:hover,.side-card h3 a:hover,.hn-title a:hover,.tl-title a:hover{color:#7ab8ff;}
+
 /* ====== RESPONSIVE ====== */
 @media (max-width:1040px){
   .nav-links{
