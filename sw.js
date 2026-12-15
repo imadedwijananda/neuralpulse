@@ -4,7 +4,7 @@
    Ikon, gambar, dan font: cache-first, jadi kalau ikon atau isi /assets diganti,
    naikkan VERSION di bawah (v3 -> v4) supaya cache lama dibuang.
    Kunci cache tidak memakai query string. */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'neuralpulse-' + VERSION;
 const NETWORK_TIMEOUT_MS = 6000;
 

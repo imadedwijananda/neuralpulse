@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/newsletter-feed.js": {
+      "includeFiles": "data.js"
+    }
+  },
   "headers": [
     {
       "source": "/",
