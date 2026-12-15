@@ -465,28 +465,6 @@
     }
   } catch (e) { /* footer opsional */ }
 
-  /* ---------- Newsletter form ---------- */
-  const form = $('#subForm');
-  if (form) {
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const input = form.querySelector('input');
-      const btn = form.querySelector('button');
-      if (!input.value.trim()) return;
-      btn.textContent = 'Terima kasih!';
-      btn.style.background = '#30d158';
-      btn.disabled = true;
-      input.value = '';
-      input.placeholder = 'Email tercatat — cek inbox kamu';
-      setTimeout(() => {
-        btn.textContent = 'Berlangganan';
-        btn.style.background = '';
-        btn.disabled = false;
-        input.placeholder = 'email@kamu.com';
-      }, 3200);
-    });
-  }
-
   /* ---------- Scroll reveal ---------- */
   const revealTargets = $$('.news-card, .source-chip, .tl-item, .side-card');
   if ('IntersectionObserver' in window && revealTargets.length) {
