@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = '2026-12-15T06:45:00+08:00';
+const LAST_UPDATED = '2026-12-16T06:31:24+08:00';
 
 const SOURCES = {
   openai:    { name: 'OpenAI',          dot: '#10a37f', url: 'https://openai.com/news/' },
@@ -102,35 +102,65 @@ const HERO_STATS = [
 const TICKER = [
   { src: 'openai',    date: '2026-12-15T03:34:00+08:00', url: 'https://openai.com/index/meet-skydive/', text: 'OpenAI **Skydive** jalankan komputer lewat suara, ^^10x^^ lebih cepat dari computer use lama' },
   { src: 'deepmind',  date: '2026-12-15T01:00:00+08:00', url: 'https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/', text: 'Google luncurkan **Gemini agent** proaktif di tab Agent' },
+  {
+    src: "anthropic",
+    date: "2026-12-15T00:00:00+08:00",
+    url: "https://www.anthropic.com/institute/scaling-agents",
+    text: "Anthropic ukur pengaruh ukuran tim agen terhadap kecepatan riset."
+  },
+  {
+    src: "meta",
+    date: "2026-12-15T00:00:00+08:00",
+    url: "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/",
+    text: "Meta siapkan pembayaran KakaoPay di Muse Korea Selatan."
+  },
+  {
+    src: "openai",
+    date: "2026-12-15T00:00:00+08:00",
+    url: "https://openai.com/index/enterprise-ai-in-2027/",
+    text: "OpenAI laporkan penggunaan AI perusahaan median naik lebih dari dua kali lipat."
+  },
+  {
+    src: "deepseek",
+    date: "2026-12-14T00:00:00+08:00",
+    url: "https://api-docs.deepseek.com/news/news261214/",
+    text: "DeepSeek V4.1 Flash diperbarui untuk tugas bertahap dan penggunaan alat paralel."
+  },
+  {
+    src: "nvidia",
+    date: "2026-12-14T00:00:00+08:00",
+    url: "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
+    text: "NVIDIA soroti evaluasi model AI berdasarkan pekerjaan nyata."
+  },
   { src: 'openai',    date: '2026-12-12T03:00:00+08:00', url: 'https://openai.com/index/introducing-gpt-6-3-astra/', text: '**GPT-6.3 Astra** kini memahami audio dan video secara langsung' },
   { src: 'deepmind',  date: '2026-12-11T23:00:00+08:00', url: 'https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/', text: 'DeepMind: **CANOS** redakan kemacetan jaringan listrik dalam milidetik' },
   { src: 'deepmind',  date: '2026-12-11T01:00:00+08:00', url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/', text: '**Gemini Transcribe 1** memproses rekaman audio hingga 8 jam' },
   { src: 'deepmind',  date: '2026-12-10T22:00:00+08:00', url: 'https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/', text: 'AlphaFold Kinome rilis ^^150 juta^^ prediksi sinyal kinase' },
-  { src: 'anthropic', date: '2026-12-10T00:00:00+08:00', url: 'https://claude.com/changelog/claude-duet-out-of-research-preview', text: '**Claude Duet** keluar dari riset pratinjau, tanpa daftar tunggu' },
-  { src: 'deepmind',  date: '2026-12-09T01:00:00+08:00', url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/', text: '**Nano Banana 3** bisa memecah gambar jadi layer yang bisa diedit' },
-  { src: 'meta',      date: '2026-12-08T00:00:00+08:00', url: 'https://research.meta.ai/blog/muse-ember-1-1', text: 'Meta: **Muse Ember 1.1** dengan biaya per tugas sekitar separuhnya' },
-  { src: 'openai',    date: '2026-12-05T00:00:00+08:00', url: 'https://openai.com/index/joint-statement-recent-advances-cryptography/', text: 'OpenAI & **Anthropic** umumkan temuan kelemahan pada sebagian kriptografi internet' },
-  { src: 'anthropic', date: '2026-12-04T00:00:00+08:00', url: 'https://www.anthropic.com/research/measuring-capabilities-pacing-frontier', text: 'Anthropic bagikan **kurva loss** prapelatihan Claude' }
+  { src: 'anthropic', date: '2026-12-10T00:00:00+08:00', url: 'https://claude.com/changelog/claude-duet-out-of-research-preview', text: '**Claude Duet** keluar dari riset pratinjau, tanpa daftar tunggu' }
 ];
 
 const FEATURED = [
   {
-    src: 'openai', tag: 'Headline', date: '2026-12-15T03:34:00+08:00',
-    url: 'https://openai.com/index/meet-skydive/',
-    title: 'OpenAI Luncurkan Skydive, Antarmuka yang Menjalankan Komputer Lewat Suara dan Teks',
-    sum: 'Skydive terbuka lewat aplikasi desktop ChatGPT untuk macOS dan, menurut OpenAI, lebih dari 10 kali lebih cepat dari fitur computer use ChatGPT sebelumnya. Tersedia untuk pengguna Pro di luar EEA, Inggris, dan Swiss, serta semua pengguna Business Premium.'
+    src: "anthropic",
+    date: "2026-12-15T00:00:00+08:00",
+    url: "https://www.anthropic.com/institute/scaling-agents",
+    title: "Anthropic Uji Cara Tim Agen Claude Mempercepat Riset",
+    sum: "Dalam eksperimen internal, tim agen yang lebih besar mencapai tingkat hasil yang sama lebih cepat daripada tim kecil. Anthropic mencatat bahwa tim kecil dapat menyamai hasilnya jika diberi lebih banyak waktu.",
+    tag: "Headline"
   },
   {
-    src: 'deepmind', date: '2026-12-15T01:00:00+08:00', outlet: 'Google',
-    url: 'https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/',
-    title: 'Google Perkenalkan Gemini Agent yang Proaktif dalam Satu Percakapan Berkelanjutan',
-    sum: 'Gemini agent mengatur jadwal di Google Calendar, menyusun balasan Gmail, membandingkan harga, dan menelepon bisnis. Mulai hari ini di AS, Kanada, Australia, dan Korea Selatan, sementara kemampuan agentik baru Gemini Live hadir global.'
+    src: "meta",
+    date: "2026-12-15T00:00:00+08:00",
+    url: "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/",
+    title: "Meta Siapkan Integrasi KakaoPay untuk Agen AI Muse di Korea Selatan",
+    sum: "Integrasi ini akan memungkinkan pengguna membayar di merchant KakaoPay setelah menemukan produk lewat Muse. Meta mengatakan pengguna tetap harus memeriksa pesanan dan mengotorisasi pembayaran sendiri."
   },
   {
-    src: 'openai', date: '2026-12-12T03:00:00+08:00',
-    url: 'https://openai.com/index/introducing-gpt-6-3-astra/',
-    title: 'OpenAI Luncurkan GPT-6.3 Astra, Model Flagship yang Memahami Audio dan Video Secara Langsung',
-    sum: 'OpenAI menyebut Astra kini bisa menangkap gerak dan suara secara langsung, tanpa lebih dulu memecahnya menjadi gambar diam dan transkrip. Di Terminal-Bench 4.1, skornya mengungguli Gemini 4 Neon dan Claude Fable 5.2.'
+    src: "deepseek",
+    date: "2026-12-14T00:00:00+08:00",
+    url: "https://api-docs.deepseek.com/news/news261214/",
+    title: "DeepSeek Perbarui V4.1 Flash untuk Tugas AI Bertahap",
+    sum: "DeepSeek mengatakan versi 1214 bisa menjalankan beberapa panggilan alat sekaligus dan lebih baik menangani tugas panjang. Versi baru tersedia lewat web, aplikasi, dan API, dengan bobot model yang juga bisa diunduh."
   }
 ];
 
@@ -147,6 +177,54 @@ const NEWS = [
     url: 'https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/',
     title: 'Google Perkenalkan Gemini Agent yang Proaktif dalam Satu Percakapan Berkelanjutan',
     sum: 'Gemini agent mengatur jadwal di Google Calendar, menyusun balasan Gmail, membandingkan harga, dan menelepon bisnis. Mulai hari ini di AS, Kanada, Australia, dan Korea Selatan, sementara kemampuan agentik baru Gemini Live hadir global.'
+  },
+  {
+    src: "anthropic",
+    cat: "riset",
+    tag: "Riset",
+    date: "2026-12-15T00:00:00+08:00",
+    title: "Anthropic Uji Cara Tim Agen Claude Mempercepat Riset",
+    sum: "Dalam eksperimen internal, tim agen yang lebih besar mencapai tingkat hasil yang sama lebih cepat daripada tim kecil. Anthropic mencatat bahwa tim kecil dapat menyamai hasilnya jika diberi lebih banyak waktu.",
+    url: "https://www.anthropic.com/institute/scaling-agents",
+    hot: true
+  },
+  {
+    src: "meta",
+    cat: "produk",
+    tag: "Produk",
+    date: "2026-12-15T00:00:00+08:00",
+    title: "Meta Siapkan Integrasi KakaoPay untuk Agen AI Muse di Korea Selatan",
+    sum: "Integrasi ini akan memungkinkan pengguna membayar di merchant KakaoPay setelah menemukan produk lewat Muse. Meta mengatakan pengguna tetap harus memeriksa pesanan dan mengotorisasi pembayaran sendiri.",
+    url: "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/"
+  },
+  {
+    src: "openai",
+    cat: "riset",
+    tag: "Adopsi",
+    date: "2026-12-15T00:00:00+08:00",
+    title: "OpenAI Laporkan Kesenjangan Pemakaian AI Antarperusahaan Melebar",
+    sum: "Dalam data pelanggan enterprise OpenAI, penggunaan AI perusahaan median naik lebih dari dua kali lipat dalam setahun. Namun, jarak pemakaian antara 10% perusahaan teratas dan perusahaan median tumbuh dari 4,9 kali pada Mei menjadi 8,1 kali pada November.",
+    url: "https://openai.com/index/enterprise-ai-in-2027/"
+  },
+  {
+    src: "deepseek",
+    cat: "model",
+    tag: "Pembaruan",
+    date: "2026-12-14T00:00:00+08:00",
+    title: "DeepSeek Perbarui V4.1 Flash untuk Tugas AI Bertahap",
+    sum: "DeepSeek mengatakan versi 1214 bisa menjalankan beberapa panggilan alat sekaligus dan lebih baik menangani tugas panjang. Versi baru tersedia lewat web, aplikasi, dan API, dengan bobot model yang juga bisa diunduh.",
+    url: "https://api-docs.deepseek.com/news/news261214/",
+    hot: true
+  },
+  {
+    src: "nvidia",
+    cat: "riset",
+    tag: "Analisis",
+    date: "2026-12-14T00:00:00+08:00",
+    title: "NVIDIA Dorong Perusahaan Menguji Model AI dengan Tugas Kerja Nyata",
+    sum: "Dalam tulisan Nemotron Labs, NVIDIA menyarankan tim memulai dari satu pekerjaan berulang, mengukur hasilnya, lalu menguji apakah model terbuka yang disesuaikan memberi kualitas atau biaya yang lebih baik.",
+    url: "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
+    outlet: "NVIDIA Blog"
   },
   {
     src: 'openai', cat: 'model', tag: 'Baru', date: '2026-12-12T03:00:00+08:00',
@@ -214,18 +292,18 @@ const NEWS = [
     sum: 'Paper lima halaman itu disertai bukti Lean 4 di repositori GitHub Anthropic. Menurut MACCUS, per 4 Desember belum ada verifikasi independen yang dipublikasikan, jadi hasilnya masih berstatus klaim.'
   },
   {
-    src: 'deepseek', cat: 'policy', tag: 'Policy', date: '2026-12-03T00:00:00+08:00', outlet: 'Reuters',
-    url: 'https://www.investing.com/news/economy-news/chinas-deepseek-sets-limits-on-opensource-models-as-global-ai-safety-fears-mount-5064966',
-    title: 'DeepSeek Tetapkan Syarat untuk Menahan Model Tercanggihnya dari Unduhan Publik',
-    sum: 'Kebijakan baru ini memuat tiga tingkat risiko dengan syarat keamanan yang makin ketat. Untuk model yang setara atau melampaui sistem terdepan di salah satu dari empat area risiko, unduhan publik hanya jalan jika penilaian risiko menyimpulkan ada margin keamanan yang terdokumentasi.',
-    hot: true
-  },
-  {
     src: 'deepmind', cat: 'produk', tag: 'Produk', date: '2026-12-03T01:00:00+08:00',
     url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/',
     title: 'Google Luncurkan Gemini 4 Live dan Gemini 4 Live Translate',
     sum: 'Gemini 4 Live memangkas latensi audio lebih dari tiga kali lipat. Live Translate mempercepat terjemahan suara langsung di lebih dari 70 bahasa. Keduanya bergulir ke aplikasi Gemini, Google Translate, dan Google AI Studio.',
     outlet: 'Google'
+  },
+  {
+    src: 'deepseek', cat: 'policy', tag: 'Policy', date: '2026-12-03T00:00:00+08:00', outlet: 'Reuters',
+    url: 'https://www.investing.com/news/economy-news/chinas-deepseek-sets-limits-on-opensource-models-as-global-ai-safety-fears-mount-5064966',
+    title: 'DeepSeek Tetapkan Syarat untuk Menahan Model Tercanggihnya dari Unduhan Publik',
+    sum: 'Kebijakan baru ini memuat tiga tingkat risiko dengan syarat keamanan yang makin ketat. Untuk model yang setara atau melampaui sistem terdepan di salah satu dari empat area risiko, unduhan publik hanya jalan jika penilaian risiko menyimpulkan ada margin keamanan yang terdokumentasi.',
+    hot: true
   },
   {
     src: 'mistral', cat: 'produk', tag: 'Produk', date: '2026-12-03T00:00:00+08:00',
@@ -258,32 +336,6 @@ const NEWS = [
     url: 'https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries',
     title: 'NVIDIA Perkenalkan Keluarga Model Terbuka Nemotron 4',
     sum: 'Nemotron 4 Super diklaim menghasilkan token 5 kali lebih cepat dengan akurasi frontier untuk tugas agen seperti coding. NVIDIA juga memperkenalkan Nemotron 3.5 Decision dan Model Risk Bench.'
-  },
-  {
-    src: 'xai', cat: 'produk', tag: 'Produk', date: '2026-11-30T00:00:00+08:00',
-    url: 'https://grok.com/news/cursor-is-now-grok-build',
-    title: 'Cursor Resmi Berganti Nama Menjadi Grok Build',
-    sum: 'Produk coding AI SpaceXSI dan Cursor disatukan di bawah nama Grok Build. Cursor menjadi aplikasi desktop Grok Build, sementara TUI-nya menjadi produk terminal pendamping.',
-    outlet: 'Grok'
-  },
-  {
-    src: 'deepmind', cat: 'model', tag: 'Model', date: '2026-11-19T05:00:00+08:00',
-    url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/',
-    title: 'Google Luncurkan Gemini 4 Neon, Model Frontier yang Cepat Menyelesaikan Tugas',
-    sum: 'Neon menempati peringkat 3 di Artificial Analysis Intelligence Index dengan skor 61 pada tingkat berpikir xhigh. Harganya 3 dolar per juta token input dan 15 dolar per juta token output, dengan konteks 1 juta token.',
-    outlet: 'Google'
-  },
-  {
-    src: 'anthropic', cat: 'model', tag: 'Model', date: '2026-11-09T00:00:00+08:00',
-    url: 'https://www.anthropic.com/claude-fable-and-mythos-5-2',
-    title: 'Anthropic Luncurkan Claude Fable 5.2 dan Mythos 5.2',
-    sum: 'Keduanya menghasilkan output hingga 30% lebih cepat dari generasi 5.1 dan dijual lebih murah. Anthropic mencontohkan Fable 5.2 membangun prototipe sistem operasi dengan lebih dari 1.000 subagen selama delapan hari.'
-  },
-  {
-    src: 'moonshot', cat: 'model', tag: 'Model', date: '2026-10-24T00:00:00+08:00',
-    url: 'https://www.kimi.ai/blog/kimi-k3-1-pro',
-    title: 'Moonshot AI Luncurkan Kimi K3.1 Pro, Model Open-Weight Kelas 3 Triliun Parameter',
-    sum: 'Model ini punya jendela konteks 1 juta token. Di Terminal-Bench 4.0 skornya 65,7%, di depan GPT-6 Astra (58,2%) dan tipis di bawah Claude Opus 5.5 (66,4%). Bobot penuh dijanjikan rilis paling lambat 4 November.'
   }
 ];
 
@@ -301,6 +353,27 @@ const TIMELINE = [
     desc: 'Asisten proaktif dalam satu percakapan berkelanjutan, mulai di AS, Kanada, Australia, dan Korea Selatan.'
   },
   {
+    date: "2026-12-15T00:00:00+08:00",
+    outlet: "Anthropic",
+    url: "https://www.anthropic.com/institute/scaling-agents",
+    title: "Anthropic Uji Cara Tim Agen Claude Mempercepat Riset",
+    desc: "Anthropic ukur pengaruh ukuran tim agen terhadap kecepatan riset."
+  },
+  {
+    date: "2026-12-15T00:00:00+08:00",
+    outlet: "Meta",
+    url: "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/",
+    title: "Meta Siapkan Integrasi KakaoPay untuk Agen AI Muse di Korea Selatan",
+    desc: "Meta siapkan pembayaran KakaoPay di Muse Korea Selatan."
+  },
+  {
+    date: "2026-12-14T00:00:00+08:00",
+    outlet: "DeepSeek",
+    url: "https://api-docs.deepseek.com/news/news261214/",
+    title: "DeepSeek Perbarui V4.1 Flash untuk Tugas AI Bertahap",
+    desc: "DeepSeek V4.1 Flash diperbarui untuk tugas bertahap dan penggunaan alat paralel."
+  },
+  {
     date: '2026-12-12T03:00:00+08:00', outlet: 'OpenAI',
     url: 'https://openai.com/index/introducing-gpt-6-3-astra/',
     title: 'OpenAI Luncurkan GPT-6.3 Astra',
@@ -311,23 +384,5 @@ const TIMELINE = [
     url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/',
     title: 'Google Rilis Gemini Transcribe 1 dan Transcribe Live 1',
     desc: 'Transkripsi rekaman hingga delapan jam, plus streaming real-time di 88 bahasa.'
-  },
-  {
-    date: '2026-12-10T00:00:00+08:00', outlet: 'Claude',
-    url: 'https://claude.com/changelog/claude-duet-out-of-research-preview',
-    title: 'Claude Duet Keluar dari Riset Pratinjau',
-    desc: 'Agen proaktif Anthropic terbuka untuk semua pelanggan Pro, Max, Ultra, dan Team tanpa daftar tunggu.'
-  },
-  {
-    date: '2026-12-09T01:00:00+08:00', outlet: 'Google',
-    url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/',
-    title: 'Google Perkenalkan Nano Banana 3',
-    desc: 'Model gambar dengan layer yang bisa diedit, latar transparan, dan konsistensi subjek yang lebih baik.'
-  },
-  {
-    date: '2026-12-08T00:00:00+08:00', outlet: 'Meta',
-    url: 'https://research.meta.ai/blog/muse-ember-1-1',
-    title: 'Meta Rilis Muse Ember 1.1',
-    desc: 'Model efisien untuk agen, coding, dan tugas multimodal dengan biaya per tugas sekitar separuhnya.'
   }
 ];
