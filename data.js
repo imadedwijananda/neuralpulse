@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = '2026-12-16T06:36:52+08:00';
+const LAST_UPDATED = '2026-12-17T06:30:34+08:00';
 
 const SOURCES = {
   openai:    { name: 'OpenAI',          dot: '#10a37f', url: 'https://openai.com/news/' },
@@ -102,6 +102,24 @@ const HERO_STATS = [
 const TICKER = [
   {
     "src": "deepmind",
+    "date": "2026-12-17T04:00:00+08:00",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "text": "Google kenalkan Gemini Live 1 dan Gemini Live Duplex 1"
+  },
+  {
+    "src": "meta",
+    "date": "2026-12-16T18:00:38+08:00",
+    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    "text": "Meta rilis Muse Image 2 dan Muse Video 2 untuk kreator"
+  },
+  {
+    "src": "meta",
+    "date": "2026-12-16T13:16:27+08:00",
+    "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
+    "text": "Meta bawa agen AI Muse ke India lewat iOS dan WhatsApp"
+  },
+  {
+    "src": "deepmind",
     "date": "2026-12-16T05:00:00+08:00",
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
     "text": "Google rilis **Gemini Decision 2**, naik ^^13 poin^^ di Artificial Analysis Decision Index"
@@ -117,6 +135,18 @@ const TICKER = [
     "date": "2026-12-16T02:00:00+08:00",
     "url": "https://openai.com/index/dynamic-weird-machine-programming",
     "text": "OpenAI: **GPT-6 Cyber** capai eksekusi kode di setiap uji pada celah NGINX"
+  },
+  {
+    "src": "nvidia",
+    "date": "2026-12-16T00:00:00+08:00",
+    "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+    "text": "NVIDIA sediakan Nemotron 3.5 Decision untuk pilihan rutin agen AI"
+  },
+  {
+    "src": "anthropic",
+    "date": "2026-12-15T08:00:00+08:00",
+    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+    "text": "Anthropic usulkan prinsip evaluasi independen untuk lab AI"
   },
   {
     "src": "openai",
@@ -141,68 +171,63 @@ const TICKER = [
     "date": "2026-12-15T00:00:00+08:00",
     "url": "https://www.anthropic.com/institute/scaling-agents",
     "text": "Anthropic ukur pengaruh ukuran tim agen terhadap kecepatan riset."
-  },
-  {
-    "src": "meta",
-    "date": "2026-12-15T00:00:00+08:00",
-    "url": "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/",
-    "text": "Meta siapkan pembayaran KakaoPay di Muse Korea Selatan."
-  },
-  {
-    "src": "openai",
-    "date": "2026-12-15T00:00:00+08:00",
-    "url": "https://openai.com/index/enterprise-ai-in-2027/",
-    "text": "OpenAI laporkan penggunaan AI perusahaan median naik lebih dari dua kali lipat."
-  },
-  {
-    "src": "deepseek",
-    "date": "2026-12-14T00:00:00+08:00",
-    "url": "https://api-docs.deepseek.com/news/news261214/",
-    "text": "DeepSeek V4.1 Flash diperbarui untuk tugas bertahap dan penggunaan alat paralel."
-  },
-  {
-    "src": "nvidia",
-    "date": "2026-12-14T00:00:00+08:00",
-    "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
-    "text": "NVIDIA soroti evaluasi model AI berdasarkan pekerjaan nyata."
-  },
-  {
-    "src": "openai",
-    "date": "2026-12-12T03:00:00+08:00",
-    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-    "text": "**GPT-6.3 Astra** kini memahami audio dan video secara langsung"
   }
 ];
 
 const FEATURED = [
   {
     "src": "deepmind",
-    "title": "Google Rilis Gemini Decision 2, Model Keputusan Multimodal yang Lebih Cepat",
-    "sum": "Gemini Decision 2 disebut berada di level frontier pada Artificial Analysis Decision Index, naik 13 poin, dan mendukung teks, gambar, audio, video, dan PDF. Harganya tetap $0,10 per 1 juta token input, tersedia di Google AI Studio dan Gemini for business.",
-    "date": "2026-12-16T05:00:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-    "outlet": "Google",
-    "tag": "Headline"
+    "title": "Google Perkenalkan Gemini Live Duplex, Bisa Bicara dan Mendengar Bersamaan",
+    "sum": "Google memperkenalkan Gemini Live 1 untuk agen suara dan Gemini Live Duplex 1 yang dapat melihat, mendengar, dan berbicara pada saat yang sama. Keduanya tersedia di Google AI Studio; Gemini Live 1 juga mulai hadir di aplikasi Gemini di ponsel.",
+    "date": "2026-12-17T04:00:00+08:00",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
   },
   {
-    "src": "deepmind",
-    "title": "Google Perkenalkan Lyria 4, Model Musik untuk Ko-Produksi dengan Musisi",
-    "sum": "Lyria 4 merencanakan lagu sebelum menghasilkannya, bisa membangun lagu dari rekaman sendiri, serta mengubah satu bagian atau instrumen tanpa mengulang dari awal. Tersedia di Google Flow Music, Google AI Studio, Gemini API, dan aplikasi Gemini.",
-    "date": "2026-12-16T02:00:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
-    "outlet": "Google"
+    "src": "meta",
+    "title": "Meta Rilis Muse Image 2 dan Muse Video 2 untuk Kreasi Konten",
+    "sum": "Menurut Meta, Muse Video 2 dapat membuat klip hingga 30 detik dengan audio yang selaras, lalu Muse bisa merangkai beberapa klip menjadi satu cerita. Muse Image 2 digunakan untuk membuat dan menyunting gambar di Muse dan Meta AI.",
+    "date": "2026-12-16T18:00:38+08:00",
+    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
   },
   {
-    "src": "openai",
-    "title": "OpenAI Tunjukkan Teknik Eksploitasi Baru dengan GPT-6 Cyber pada Celah NGINX",
-    "sum": "Dalam uji terhadap celah HTTP/2 di NGINX, GPT-6 Cyber mencapai eksekusi kode di setiap percobaan pada kondisi saat exploit konvensional terus gagal. OpenAI menyarankan tim keamanan meninjau ulang cara menilai tingkat eksploitasi celah.",
-    "date": "2026-12-16T02:00:00+08:00",
-    "url": "https://openai.com/index/dynamic-weird-machine-programming",
-    "outlet": "OpenAI"
+    "src": "nvidia",
+    "title": "NVIDIA Sediakan Nemotron 3.5 Decision untuk Keputusan Rutin Agen AI",
+    "sum": "NVIDIA menyediakan model berbobot terbuka berukuran 8 miliar parameter ini untuk tugas seperti memilih alat atau memilah tiket bantuan. Model mengembalikan probabilitas untuk setiap pilihan, sehingga aplikasi bisa meneruskan kasus yang meragukan ke manusia atau model lain.",
+    "date": "2026-12-16T00:00:00+08:00",
+    "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
   }
 ];
 
 const NEWS = [
+  {
+    "src": "deepmind",
+    "cat": "model",
+    "tag": "Model",
+    "date": "2026-12-17T04:00:00+08:00",
+    "title": "Google Perkenalkan Gemini Live Duplex, Bisa Bicara dan Mendengar Bersamaan",
+    "sum": "Google memperkenalkan Gemini Live 1 untuk agen suara dan Gemini Live Duplex 1 yang dapat melihat, mendengar, dan berbicara pada saat yang sama. Keduanya tersedia di Google AI Studio; Gemini Live 1 juga mulai hadir di aplikasi Gemini di ponsel.",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "hot": true
+  },
+  {
+    "src": "meta",
+    "cat": "model",
+    "tag": "Model",
+    "date": "2026-12-16T18:00:38+08:00",
+    "title": "Meta Rilis Muse Image 2 dan Muse Video 2 untuk Kreasi Konten",
+    "sum": "Menurut Meta, Muse Video 2 dapat membuat klip hingga 30 detik dengan audio yang selaras, lalu Muse bisa merangkai beberapa klip menjadi satu cerita. Muse Image 2 digunakan untuk membuat dan menyunting gambar di Muse dan Meta AI.",
+    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    "hot": true
+  },
+  {
+    "src": "meta",
+    "cat": "produk",
+    "tag": "Produk",
+    "date": "2026-12-16T13:16:27+08:00",
+    "title": "Agen AI Muse dari Meta Hadir di India Lewat iOS dan WhatsApp",
+    "sum": "Meta membuka akses Muse di India melalui iOS dan WhatsApp untuk pengguna berusia 18 tahun ke atas. Meta menyebut Zomato, Swiggy, dan MakeMyTrip sebagai mitra peluncuran, serta mengatakan Android akan menyusul.",
+    "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/"
+  },
   {
     "src": "deepmind",
     "cat": "model",
@@ -253,6 +278,24 @@ const NEWS = [
     "sum": "Studi kasus mencakup fisika kuantum, rekayasa enzim, dan perangkat lunak simulasi, termasuk bukti kuantum yang diverifikasi secara formal. DeepMind juga membuka daftar tunggu program akses gratis.",
     "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
     "outlet": "Google DeepMind"
+  },
+  {
+    "src": "nvidia",
+    "cat": "model",
+    "tag": "Model",
+    "date": "2026-12-16T00:00:00+08:00",
+    "title": "NVIDIA Sediakan Nemotron 3.5 Decision untuk Keputusan Rutin Agen AI",
+    "sum": "NVIDIA menyediakan model berbobot terbuka berukuran 8 miliar parameter ini untuk tugas seperti memilih alat atau memilah tiket bantuan. Model mengembalikan probabilitas untuk setiap pilihan, sehingga aplikasi bisa meneruskan kasus yang meragukan ke manusia atau model lain.",
+    "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
+  },
+  {
+    "src": "anthropic",
+    "cat": "policy",
+    "tag": "Kebijakan",
+    "date": "2026-12-15T08:00:00+08:00",
+    "title": "Anthropic Usulkan Tujuh Prinsip untuk Auditor Independen di Lab AI",
+    "sum": "Anthropic mengusulkan agar evaluator independen mendapat akses yang cukup untuk menilai risiko dan langkah pengamanan model AI. Tujuh prinsipnya juga mencakup perlindungan informasi sensitif dan laporan publik tanpa kendali editorial dari perusahaan yang dinilai.",
+    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
   },
   {
     "src": "openai",
@@ -389,59 +432,28 @@ const NEWS = [
     "title": "Claude Duet Keluar dari Riset Pratinjau, Tanpa Daftar Tunggu",
     "sum": "Duet adalah agen proaktif yang memeriksa email dan kalender yang terhubung, lalu mengambil tugas tanpa diminta. Tersedia untuk pelanggan Pro, Max, Ultra, dan Team, kecuali di EEA, Inggris, dan Swiss.",
     "outlet": "Claude"
-  },
-  {
-    "src": "deepmind",
-    "cat": "produk",
-    "tag": "Produk",
-    "date": "2026-12-09T01:00:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-    "title": "Nano Banana 3 Hadir dengan Kontrol Editing Gambar yang Lebih Presisi",
-    "sum": "Model gambar terbaru Google ini bisa mengisolasi objek, memecah gambar menjadi layer yang bisa diedit, dan membuat latar transparan. Tersedia di aplikasi Gemini, Google AI Studio, serta alat kreatif seperti Adobe dan Figma.",
-    "outlet": "Google"
-  },
-  {
-    "src": "meta",
-    "cat": "model",
-    "tag": "Model",
-    "date": "2026-12-08T00:00:00+08:00",
-    "url": "https://research.meta.ai/blog/muse-ember-1-1",
-    "title": "Meta Rilis Muse Ember 1.1, Model Efisien dengan Biaya per Tugas Sekitar Separuhnya",
-    "sum": "Meta menyebut Muse Ember 1.1 lebih cerdas untuk agen, coding, dan tugas multimodal, dengan biaya per tugas sekitar setengah dari versi sebelumnya."
-  },
-  {
-    "src": "openai",
-    "cat": "policy",
-    "tag": "Policy",
-    "date": "2026-12-05T00:00:00+08:00",
-    "outlet": "OpenAI & Anthropic",
-    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
-    "title": "OpenAI dan Anthropic Umumkan Temuan Kelemahan pada Sebagian Kriptografi Internet",
-    "sum": "Peneliti kedua lab menemukan kelemahan di matematika dasar sebagian kriptografi saat menguji model yang belum dirilis. Keduanya menyatakan temuan ini tidak memengaruhi standar post-quantum NIST dan bukan ancaman langsung bagi publik.",
-    "hot": true
-  },
-  {
-    "src": "anthropic",
-    "cat": "riset",
-    "tag": "Riset",
-    "date": "2026-12-04T00:00:00+08:00",
-    "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-    "title": "Anthropic Buka Kurva Loss Prapelatihannya dan Bahas Cara Mengukur Laju Kemajuan AI",
-    "sum": "Jared Kaplan menanggapi usulan OpenAI soal loss prapelatihan sebagai pengukur laju AI. Menurutnya loss melewatkan banyak hal tentang kemampuan model, mudah dimanipulasi, dan pembatasannya bisa mendorong lab menambah porsi RL."
-  },
-  {
-    "src": "anthropic",
-    "cat": "riset",
-    "tag": "Riset",
-    "date": "2026-12-03T02:10:00+08:00",
-    "outlet": "Anthropic (GitHub)",
-    "url": "https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces",
-    "title": "Anthropic Unggah Paper atas Nama Claude yang Mengklaim Contoh Tandingan Masalah Subruang Invarian",
-    "sum": "Paper lima halaman itu disertai bukti Lean 4 di repositori GitHub Anthropic. Menurut MACCUS, per 4 Desember belum ada verifikasi independen yang dipublikasikan, jadi hasilnya masih berstatus klaim."
   }
 ];
 
 const TIMELINE = [
+  {
+    "date": "2026-12-17T04:00:00+08:00",
+    "title": "Google Perkenalkan Gemini Live Duplex, Bisa Bicara dan Mendengar Bersamaan",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "desc": "Model Duplex dapat berbicara dan mendengar saat menerima video langsung."
+  },
+  {
+    "date": "2026-12-16T18:00:38+08:00",
+    "title": "Meta Rilis Muse Image 2 dan Muse Video 2 untuk Kreasi Konten",
+    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    "desc": "Model baru Meta mendukung pembuatan gambar dan klip video dengan audio."
+  },
+  {
+    "date": "2026-12-16T13:16:27+08:00",
+    "title": "Agen AI Muse dari Meta Hadir di India Lewat iOS dan WhatsApp",
+    "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
+    "desc": "Muse hadir di India melalui iOS dan WhatsApp; Android akan menyusul."
+  },
   {
     "date": "2026-12-16T05:00:00+08:00",
     "title": "Google Rilis Gemini Decision 2",
@@ -457,38 +469,15 @@ const TIMELINE = [
     "outlet": "Google"
   },
   {
-    "date": "2026-12-15T03:34:00+08:00",
-    "outlet": "OpenAI",
-    "url": "https://openai.com/index/meet-skydive/",
-    "title": "OpenAI Luncurkan Skydive",
-    "desc": "Antarmuka yang menjalankan komputer lewat suara atau teks, tersedia di aplikasi ChatGPT untuk macOS."
+    "date": "2026-12-16T00:00:00+08:00",
+    "title": "NVIDIA Sediakan Nemotron 3.5 Decision untuk Keputusan Rutin Agen AI",
+    "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+    "desc": "Model berbobot terbuka ini memberi probabilitas untuk setiap pilihan."
   },
   {
-    "date": "2026-12-15T02:11:24+08:00",
-    "title": "CMA Wajibkan Meta Buka WhatsApp untuk Agen AI Pesaing",
-    "desc": "Langkah sementara selama penyelidikan dugaan penyalahgunaan posisi dominan.",
-    "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
-    "outlet": "CMA (GOV.UK)"
-  },
-  {
-    "date": "2026-12-15T01:00:00+08:00",
-    "outlet": "Google",
-    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
-    "title": "Google Perkenalkan Gemini Agent",
-    "desc": "Asisten proaktif dalam satu percakapan berkelanjutan, mulai di AS, Kanada, Australia, dan Korea Selatan."
-  },
-  {
-    "date": "2026-12-15T00:00:00+08:00",
-    "outlet": "Anthropic",
-    "url": "https://www.anthropic.com/institute/scaling-agents",
-    "title": "Anthropic Uji Cara Tim Agen Claude Mempercepat Riset",
-    "desc": "Anthropic ukur pengaruh ukuran tim agen terhadap kecepatan riset."
-  },
-  {
-    "date": "2026-12-15T00:00:00+08:00",
-    "outlet": "Meta",
-    "url": "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/",
-    "title": "Meta Siapkan Integrasi KakaoPay untuk Agen AI Muse di Korea Selatan",
-    "desc": "Meta siapkan pembayaran KakaoPay di Muse Korea Selatan."
+    "date": "2026-12-15T08:00:00+08:00",
+    "title": "Anthropic Usulkan Tujuh Prinsip untuk Auditor Independen di Lab AI",
+    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+    "desc": "Usulan meliputi akses evaluator, perlindungan informasi, dan laporan publik."
   }
 ];
