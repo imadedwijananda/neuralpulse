@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = '2026-12-18T06:35:09+08:00';
+const LAST_UPDATED = '2026-12-18T06:36:16+08:00';
 
 const SOURCES = {
   openai:    { name: 'OpenAI',          dot: '#10a37f', url: 'https://openai.com/news/' },
@@ -101,16 +101,40 @@ const HERO_STATS = [
 
 const TICKER = [
   {
+    "src": "meta",
+    "date": "2026-12-18T02:00:31+08:00",
+    "url": "https://research.meta.ai/blog/muse-realtime-voice",
+    "text": "Meta buka **Muse Realtime Voice** untuk pengembang"
+  },
+  {
+    "src": "anthropic",
+    "date": "2026-12-18T02:00:08+08:00",
+    "url": "https://claude.com/resources/articles/talk-instead-of-type",
+    "text": "Claude dapat **Quick Write** untuk dikte di aplikasi lain"
+  },
+  {
+    "src": "anthropic",
+    "date": "2026-12-18T01:00:00+08:00",
+    "url": "https://www.anthropic.com/conjectures",
+    "text": "Anthropic luncurkan **Claude Conjectures** dengan hibah hingga $100 juta untuk uji temuan biologi"
+  },
+  {
+    "src": "deepmind",
+    "date": "2026-12-18T01:00:00+08:00",
+    "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+    "text": "Google DeepMind rilis EmbeddingGemma for Biomedicine untuk data medis"
+  },
+  {
+    "src": "mistral",
+    "date": "2026-12-17T20:00:06+08:00",
+    "url": "https://mistral.ai/news/mistral-5/",
+    "text": "Mistral rilis pratinjau **Mistral 5 Nano dan Flash**, model open-weight bersama NVIDIA"
+  },
+  {
     "src": "deepmind",
     "date": "2026-12-17T04:00:00+08:00",
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
     "text": "Google kenalkan Gemini Live 1 dan Gemini Live Duplex 1"
-  },
-  {
-    "src": "mistral",
-    "date": "2026-12-17T00:00:00+08:00",
-    "url": "https://mistral.ai/news/mistral-5/",
-    "text": "Mistral buka pratinjau model Mistral 5 Nano dan Flash"
   },
   {
     "src": "meta",
@@ -147,59 +171,92 @@ const TICKER = [
     "date": "2026-12-16T00:00:00+08:00",
     "url": "https://grok.com/news/grok-build-enterprise-updates",
     "text": "Grok Build tambah agen Windows versi beta dan izin akses khusus"
-  },
-  {
-    "src": "nvidia",
-    "date": "2026-12-16T00:00:00+08:00",
-    "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
-    "text": "NVIDIA sediakan Nemotron 3.5 Decision untuk pilihan rutin agen AI"
-  },
-  {
-    "src": "anthropic",
-    "date": "2026-12-15T08:00:00+08:00",
-    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
-    "text": "Anthropic usulkan prinsip evaluasi independen untuk lab AI"
-  },
-  {
-    "src": "openai",
-    "date": "2026-12-15T03:34:00+08:00",
-    "url": "https://openai.com/index/meet-skydive/",
-    "text": "OpenAI **Skydive** jalankan komputer lewat suara, ^^10x^^ lebih cepat dari computer use lama"
-  },
-  {
-    "src": "meta",
-    "date": "2026-12-15T02:11:24+08:00",
-    "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
-    "text": "Regulator Inggris wajibkan Meta buka WhatsApp untuk agen AI pesaing"
   }
 ];
 
 const FEATURED = [
   {
     "src": "mistral",
-    "title": "Mistral Rilis Pratinjau Model Mistral 5 Nano dan Flash",
-    "sum": "Mistral AI memperkenalkan dua model berbobot terbuka yang dikembangkan bersama NVIDIA. Nano adalah opsi dengan biaya API lebih rendah, sedangkan Flash ditujukan untuk beban kerja yang lebih kompleks. Keduanya masih dalam tahap pratinjau.",
-    "date": "2026-12-17T00:00:00+08:00",
+    "title": "Mistral Rilis Pratinjau Mistral 5 Nano dan Flash, Dua Model Open-Weight Hasil Kerja Sama dengan NVIDIA",
+    "sum": "Mistral merilis pratinjau Mistral 5 Nano (95 miliar parameter, 7 miliar aktif) dan Mistral 5 Flash (422 miliar parameter, 24 miliar aktif). Keduanya dikembangkan bersama NVIDIA dan Nemotron Coalition, dengan bobot tersedia di Hugging Face.",
+    "date": "2026-12-17T20:00:06+08:00",
     "url": "https://mistral.ai/news/mistral-5/"
   },
   {
-    "src": "deepmind",
-    "title": "Google Perkenalkan Gemini Live Duplex, Bisa Bicara dan Mendengar Bersamaan",
-    "sum": "Google memperkenalkan Gemini Live 1 untuk agen suara dan Gemini Live Duplex 1 yang dapat melihat, mendengar, dan berbicara pada saat yang sama. Keduanya tersedia di Google AI Studio; Gemini Live 1 juga mulai hadir di aplikasi Gemini di ponsel.",
-    "date": "2026-12-17T04:00:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+    "src": "anthropic",
+    "title": "Anthropic Luncurkan Claude Conjectures, Katalog Terbuka Dugaan Temuan Biologi dari Agen Claude",
+    "sum": "Anthropic membagikan beberapa ratus kandidat temuan biologi yang dihasilkan tim ilmuwan bersama agen Claude dari data genomik publik, dan menyediakan hibah hingga $100 juta agar ilmuwan bisa mengujinya.",
+    "date": "2026-12-18T01:00:00+08:00",
+    "url": "https://www.anthropic.com/conjectures"
   },
   {
-    "src": "xai",
-    "title": "Grok Build Tambah Agen Cloud Windows dan Izin Akses Khusus",
-    "sum": "Grok Build membuka versi beta agen cloud di mesin virtual Windows untuk membangun dan menguji aplikasi Windows. Tim juga dapat mengatur hak akses tiap peran dan memakai pembaruan lingkungan yang tidak perlu mengulang proses build dari awal.",
-    "date": "2026-12-16T00:00:00+08:00",
-    "url": "https://grok.com/news/grok-build-enterprise-updates",
-    "outlet": "Grok"
+    "src": "meta",
+    "title": "Meta Buka Muse Realtime Voice untuk Pengembang lewat Meta Model API",
+    "sum": "Model speech-to-speech yang menggerakkan suara Muse kini bisa dipakai pengembang untuk membangun agen suara di aplikasi mereka sendiri.",
+    "date": "2026-12-18T02:00:31+08:00",
+    "url": "https://research.meta.ai/blog/muse-realtime-voice"
   }
 ];
 
 const NEWS = [
+  {
+    "src": "meta",
+    "cat": "model",
+    "tag": "Model",
+    "date": "2026-12-18T02:00:31+08:00",
+    "title": "Meta Buka Muse Realtime Voice untuk Pengembang lewat Meta Model API",
+    "sum": "Muse Realtime Voice adalah model speech-to-speech yang sudah dipakai untuk kemampuan suara di Muse dan kini tersedia bagi pengembang. Model ini bisa mendelegasikan pekerjaan ke model teks Muse atau agen milik pengembang sambil percakapan tetap berjalan, dan kepribadian, gaya bicara, serta suaranya dapat diatur.",
+    "url": "https://research.meta.ai/blog/muse-realtime-voice"
+  },
+  {
+    "src": "anthropic",
+    "cat": "produk",
+    "tag": "Produk",
+    "date": "2026-12-18T02:00:08+08:00",
+    "title": "Claude Dapat Quick Write untuk Dikte di Aplikasi Lain, Ditambah Terjemahan Langsung",
+    "sum": "Quick write, yang dirilis dalam versi beta di aplikasi desktop Claude, memungkinkan pengguna berbicara untuk mengetik di hampir semua aplikasi atau situs di komputer. Anthropic juga meluncurkan terjemahan langsung dalam versi beta dan menambah jumlah bahasa untuk mode suara dan dikte.",
+    "url": "https://claude.com/resources/articles/talk-instead-of-type",
+    "outlet": "Claude"
+  },
+  {
+    "src": "anthropic",
+    "cat": "riset",
+    "tag": "Sains",
+    "date": "2026-12-18T01:00:00+08:00",
+    "title": "Anthropic Luncurkan Claude Conjectures, Katalog Terbuka Dugaan Temuan Biologi dari Agen Claude",
+    "sum": "Tim biologi molekuler Anthropic bekerja dengan tim agen Claude untuk menganalisis data genomik publik dan menghasilkan puluhan ribu kandidat temuan. Anthropic kini membagikan daftar terkurasi berisi beberapa ratus kandidat dan menyediakan hibah hingga $100 juta bagi ilmuwan yang ingin mengujinya.",
+    "url": "https://www.anthropic.com/conjectures",
+    "hot": true
+  },
+  {
+    "src": "deepmind",
+    "cat": "model",
+    "tag": "Model",
+    "date": "2026-12-18T01:00:00+08:00",
+    "title": "Google DeepMind Rilis EmbeddingGemma for Biomedicine, Model Embedding Terbuka untuk Data Medis",
+    "sum": "Model ringan ini memetakan citra medis, teks klinis, dan profil ekspresi gen sel tunggal ke satu ruang embedding bersama. Tujuannya membantu pengembang membangun pencarian, klasifikasi, dan aplikasi agen yang berjalan secara privat di perangkat lokal atau server rumah sakit.",
+    "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+    "outlet": "Google"
+  },
+  {
+    "src": "openai",
+    "cat": "policy",
+    "tag": "Policy",
+    "date": "2026-12-18T01:00:00+08:00",
+    "title": "OpenAI Terbitkan Laporan soal Pemilu Global 2026",
+    "sum": "Laporan ini merangkum kerja OpenAI mendukung pemilih, melawan penyalahgunaan, dan membantu pihak yang menjaga integritas pemilu sepanjang 2026. Tiga sasarannya: jawaban ChatGPT yang akurat, netral secara politik, dan bisa ditelusuri; pengamanan sistem plus penegakan kebijakan; serta berbagi wawasan dengan para penjaga pemilu.",
+    "url": "https://openai.com/index/global-post-election-report"
+  },
+  {
+    "src": "mistral",
+    "cat": "model",
+    "tag": "Model",
+    "date": "2026-12-17T20:00:06+08:00",
+    "title": "Mistral Rilis Pratinjau Mistral 5 Nano dan Flash, Dua Model Open-Weight Hasil Kerja Sama dengan NVIDIA",
+    "sum": "Mistral 5 Nano berukuran 95 miliar parameter (7 miliar aktif) dan bisa dijalankan di satu GPU NVIDIA Hopper, sedangkan Mistral 5 Flash berukuran 422 miliar parameter (24 miliar aktif). Mistral menyebut keduanya dikembangkan bersama NVIDIA dan Nemotron Coalition, dan bobotnya tersedia di Hugging Face.",
+    "url": "https://mistral.ai/news/mistral-5/",
+    "hot": true
+  },
   {
     "src": "deepmind",
     "cat": "model",
@@ -208,16 +265,6 @@ const NEWS = [
     "title": "Google Perkenalkan Gemini Live Duplex, Bisa Bicara dan Mendengar Bersamaan",
     "sum": "Google memperkenalkan Gemini Live 1 untuk agen suara dan Gemini Live Duplex 1 yang dapat melihat, mendengar, dan berbicara pada saat yang sama. Keduanya tersedia di Google AI Studio; Gemini Live 1 juga mulai hadir di aplikasi Gemini di ponsel.",
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-    "hot": true
-  },
-  {
-    "src": "mistral",
-    "cat": "model",
-    "tag": "Model",
-    "date": "2026-12-17T00:00:00+08:00",
-    "title": "Mistral Rilis Pratinjau Model Mistral 5 Nano dan Flash",
-    "sum": "Mistral AI memperkenalkan dua model berbobot terbuka yang dikembangkan bersama NVIDIA. Nano adalah opsi dengan biaya API lebih rendah, sedangkan Flash ditujukan untuk beban kerja yang lebih kompleks. Keduanya masih dalam tahap pratinjau.",
-    "url": "https://mistral.ai/news/mistral-5/",
     "hot": true
   },
   {
@@ -385,59 +432,42 @@ const NEWS = [
     "sum": "OpenAI menguraikan cara menjaga riset AI tetap di bawah arahan manusia dan menyatakan tidak akan mengejar peningkatan diri rekursif sepenuhnya.",
     "url": "https://openai.com/index/preserving-human-understanding/",
     "outlet": "OpenAI"
-  },
-  {
-    "src": "deepseek",
-    "cat": "model",
-    "tag": "Pembaruan",
-    "date": "2026-12-14T00:00:00+08:00",
-    "title": "DeepSeek Perbarui V4.1 Flash untuk Tugas AI Bertahap",
-    "sum": "DeepSeek mengatakan versi 1214 bisa menjalankan beberapa panggilan alat sekaligus dan lebih baik menangani tugas panjang. Versi baru tersedia lewat web, aplikasi, dan API, dengan bobot model yang juga bisa diunduh.",
-    "url": "https://api-docs.deepseek.com/news/news261214/",
-    "hot": true
-  },
-  {
-    "src": "nvidia",
-    "cat": "riset",
-    "tag": "Analisis",
-    "date": "2026-12-14T00:00:00+08:00",
-    "title": "NVIDIA Dorong Perusahaan Menguji Model AI dengan Tugas Kerja Nyata",
-    "sum": "Dalam tulisan Nemotron Labs, NVIDIA menyarankan tim memulai dari satu pekerjaan berulang, mengukur hasilnya, lalu menguji apakah model terbuka yang disesuaikan memberi kualitas atau biaya yang lebih baik.",
-    "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
-    "outlet": "NVIDIA Blog"
-  },
-  {
-    "src": "openai",
-    "cat": "model",
-    "tag": "Baru",
-    "date": "2026-12-12T03:00:00+08:00",
-    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-    "title": "OpenAI Luncurkan GPT-6.3 Astra, Model Flagship yang Memahami Audio dan Video Secara Langsung",
-    "sum": "OpenAI menyebut Astra kini bisa menangkap gerak dan suara secara langsung, tanpa lebih dulu memecahnya menjadi gambar diam dan transkrip. Di Terminal-Bench 4.1, skornya mengungguli Gemini 4 Neon dan Claude Fable 5.2.",
-    "hot": true
-  },
-  {
-    "src": "deepmind",
-    "cat": "riset",
-    "tag": "Sains",
-    "date": "2026-12-11T23:00:00+08:00",
-    "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
-    "title": "DeepMind Rilis CANOS-PST dan CANOS-Switch untuk Meredakan Kemacetan Jaringan Listrik",
-    "sum": "Dua model pembelajaran mesin ini membantu operator jaringan meredakan kongesti transmisi jauh lebih cepat dari metode konvensional. Dalam simulasi jaringan realistis, keduanya menemukan opsi rute dalam milidetik."
-  },
-  {
-    "src": "deepmind",
-    "cat": "model",
-    "tag": "Baru",
-    "date": "2026-12-11T01:00:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-    "title": "Google Rilis Gemini Transcribe 1 dan Transcribe Live 1, Model Speech-to-Text Baru",
-    "sum": "Transcribe 1 memproses rekaman hingga delapan jam dengan penanda waktu dan pemisahan pembicara. Transcribe Live 1 menangani streaming real-time di 88 bahasa. Keduanya menerima hingga 1.000 istilah khusus.",
-    "outlet": "Google"
   }
 ];
 
 const TIMELINE = [
+  {
+    "date": "2026-12-18T02:00:31+08:00",
+    "title": "Meta Buka Muse Realtime Voice untuk Pengembang",
+    "url": "https://research.meta.ai/blog/muse-realtime-voice",
+    "desc": "Model speech-to-speech di balik suara Muse kini tersedia lewat Meta Model API."
+  },
+  {
+    "date": "2026-12-18T02:00:08+08:00",
+    "title": "Claude Dapat Quick Write dan Terjemahan Langsung",
+    "url": "https://claude.com/resources/articles/talk-instead-of-type",
+    "outlet": "Claude",
+    "desc": "Quick write memungkinkan dikte di hampir semua aplikasi desktop."
+  },
+  {
+    "date": "2026-12-18T01:00:00+08:00",
+    "title": "Anthropic Luncurkan Claude Conjectures",
+    "url": "https://www.anthropic.com/conjectures",
+    "desc": "Katalog terbuka dugaan temuan biologi dari agen Claude, disertai hibah hingga $100 juta."
+  },
+  {
+    "date": "2026-12-18T01:00:00+08:00",
+    "title": "Google DeepMind Rilis EmbeddingGemma for Biomedicine",
+    "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+    "outlet": "Google",
+    "desc": "Model embedding terbuka yang menyatukan citra medis, teks klinis, dan data sel tunggal."
+  },
+  {
+    "date": "2026-12-17T20:00:06+08:00",
+    "title": "Mistral Rilis Pratinjau Mistral 5 Nano dan Flash",
+    "url": "https://mistral.ai/news/mistral-5/",
+    "desc": "Dua model open-weight yang dikembangkan bersama NVIDIA dan Nemotron Coalition."
+  },
   {
     "date": "2026-12-17T04:00:00+08:00",
     "title": "Google Perkenalkan Gemini Live Duplex, Bisa Bicara dan Mendengar Bersamaan",
@@ -445,42 +475,9 @@ const TIMELINE = [
     "desc": "Model Duplex dapat berbicara dan mendengar saat menerima video langsung."
   },
   {
-    "date": "2026-12-17T00:00:00+08:00",
-    "title": "Mistral Rilis Pratinjau Model Mistral 5 Nano dan Flash",
-    "url": "https://mistral.ai/news/mistral-5/",
-    "desc": "Dua model berbobot terbuka hadir dalam pratinjau lewat Mistral."
-  },
-  {
     "date": "2026-12-16T18:00:38+08:00",
     "title": "Meta Rilis Muse Image 2 dan Muse Video 2 untuk Kreasi Konten",
     "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
     "desc": "Model baru Meta mendukung pembuatan gambar dan klip video dengan audio."
-  },
-  {
-    "date": "2026-12-16T13:16:27+08:00",
-    "title": "Agen AI Muse dari Meta Hadir di India Lewat iOS dan WhatsApp",
-    "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
-    "desc": "Muse hadir di India melalui iOS dan WhatsApp; Android akan menyusul."
-  },
-  {
-    "date": "2026-12-16T05:00:00+08:00",
-    "title": "Google Rilis Gemini Decision 2",
-    "desc": "Model keputusan multimodal yang lebih cepat dengan harga input tetap $0,10 per 1 juta token.",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-    "outlet": "Google"
-  },
-  {
-    "date": "2026-12-16T02:00:00+08:00",
-    "title": "Google Perkenalkan Lyria 4",
-    "desc": "Model musik yang dirancang bekerja bersama musisi, kini di Flow Music dan Gemini API.",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
-    "outlet": "Google"
-  },
-  {
-    "date": "2026-12-16T00:00:00+08:00",
-    "title": "Grok Build Tambah Agen Cloud Windows dan Izin Akses Khusus",
-    "url": "https://grok.com/news/grok-build-enterprise-updates",
-    "outlet": "Grok",
-    "desc": "Agen cloud Windows hadir dalam versi beta, bersama pengaturan akses yang lebih rinci."
   }
 ];
