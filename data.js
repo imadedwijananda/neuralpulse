@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = '2026-12-17T06:30:34+08:00';
+const LAST_UPDATED = '2026-12-18T06:35:09+08:00';
 
 const SOURCES = {
   openai:    { name: 'OpenAI',          dot: '#10a37f', url: 'https://openai.com/news/' },
@@ -105,6 +105,12 @@ const TICKER = [
     "date": "2026-12-17T04:00:00+08:00",
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
     "text": "Google kenalkan Gemini Live 1 dan Gemini Live Duplex 1"
+  },
+  {
+    "src": "mistral",
+    "date": "2026-12-17T00:00:00+08:00",
+    "url": "https://mistral.ai/news/mistral-5/",
+    "text": "Mistral buka pratinjau model Mistral 5 Nano dan Flash"
   },
   {
     "src": "meta",
@@ -137,6 +143,12 @@ const TICKER = [
     "text": "OpenAI: **GPT-6 Cyber** capai eksekusi kode di setiap uji pada celah NGINX"
   },
   {
+    "src": "xai",
+    "date": "2026-12-16T00:00:00+08:00",
+    "url": "https://grok.com/news/grok-build-enterprise-updates",
+    "text": "Grok Build tambah agen Windows versi beta dan izin akses khusus"
+  },
+  {
     "src": "nvidia",
     "date": "2026-12-16T00:00:00+08:00",
     "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
@@ -159,22 +171,17 @@ const TICKER = [
     "date": "2026-12-15T02:11:24+08:00",
     "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
     "text": "Regulator Inggris wajibkan Meta buka WhatsApp untuk agen AI pesaing"
-  },
-  {
-    "src": "deepmind",
-    "date": "2026-12-15T01:00:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
-    "text": "Google luncurkan **Gemini agent** proaktif di tab Agent"
-  },
-  {
-    "src": "anthropic",
-    "date": "2026-12-15T00:00:00+08:00",
-    "url": "https://www.anthropic.com/institute/scaling-agents",
-    "text": "Anthropic ukur pengaruh ukuran tim agen terhadap kecepatan riset."
   }
 ];
 
 const FEATURED = [
+  {
+    "src": "mistral",
+    "title": "Mistral Rilis Pratinjau Model Mistral 5 Nano dan Flash",
+    "sum": "Mistral AI memperkenalkan dua model berbobot terbuka yang dikembangkan bersama NVIDIA. Nano adalah opsi dengan biaya API lebih rendah, sedangkan Flash ditujukan untuk beban kerja yang lebih kompleks. Keduanya masih dalam tahap pratinjau.",
+    "date": "2026-12-17T00:00:00+08:00",
+    "url": "https://mistral.ai/news/mistral-5/"
+  },
   {
     "src": "deepmind",
     "title": "Google Perkenalkan Gemini Live Duplex, Bisa Bicara dan Mendengar Bersamaan",
@@ -183,18 +190,12 @@ const FEATURED = [
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
   },
   {
-    "src": "meta",
-    "title": "Meta Rilis Muse Image 2 dan Muse Video 2 untuk Kreasi Konten",
-    "sum": "Menurut Meta, Muse Video 2 dapat membuat klip hingga 30 detik dengan audio yang selaras, lalu Muse bisa merangkai beberapa klip menjadi satu cerita. Muse Image 2 digunakan untuk membuat dan menyunting gambar di Muse dan Meta AI.",
-    "date": "2026-12-16T18:00:38+08:00",
-    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
-  },
-  {
-    "src": "nvidia",
-    "title": "NVIDIA Sediakan Nemotron 3.5 Decision untuk Keputusan Rutin Agen AI",
-    "sum": "NVIDIA menyediakan model berbobot terbuka berukuran 8 miliar parameter ini untuk tugas seperti memilih alat atau memilah tiket bantuan. Model mengembalikan probabilitas untuk setiap pilihan, sehingga aplikasi bisa meneruskan kasus yang meragukan ke manusia atau model lain.",
+    "src": "xai",
+    "title": "Grok Build Tambah Agen Cloud Windows dan Izin Akses Khusus",
+    "sum": "Grok Build membuka versi beta agen cloud di mesin virtual Windows untuk membangun dan menguji aplikasi Windows. Tim juga dapat mengatur hak akses tiap peran dan memakai pembaruan lingkungan yang tidak perlu mengulang proses build dari awal.",
     "date": "2026-12-16T00:00:00+08:00",
-    "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
+    "url": "https://grok.com/news/grok-build-enterprise-updates",
+    "outlet": "Grok"
   }
 ];
 
@@ -207,6 +208,16 @@ const NEWS = [
     "title": "Google Perkenalkan Gemini Live Duplex, Bisa Bicara dan Mendengar Bersamaan",
     "sum": "Google memperkenalkan Gemini Live 1 untuk agen suara dan Gemini Live Duplex 1 yang dapat melihat, mendengar, dan berbicara pada saat yang sama. Keduanya tersedia di Google AI Studio; Gemini Live 1 juga mulai hadir di aplikasi Gemini di ponsel.",
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "hot": true
+  },
+  {
+    "src": "mistral",
+    "cat": "model",
+    "tag": "Model",
+    "date": "2026-12-17T00:00:00+08:00",
+    "title": "Mistral Rilis Pratinjau Model Mistral 5 Nano dan Flash",
+    "sum": "Mistral AI memperkenalkan dua model berbobot terbuka yang dikembangkan bersama NVIDIA. Nano adalah opsi dengan biaya API lebih rendah, sedangkan Flash ditujukan untuk beban kerja yang lebih kompleks. Keduanya masih dalam tahap pratinjau.",
+    "url": "https://mistral.ai/news/mistral-5/",
     "hot": true
   },
   {
@@ -278,6 +289,16 @@ const NEWS = [
     "sum": "Studi kasus mencakup fisika kuantum, rekayasa enzim, dan perangkat lunak simulasi, termasuk bukti kuantum yang diverifikasi secara formal. DeepMind juga membuka daftar tunggu program akses gratis.",
     "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
     "outlet": "Google DeepMind"
+  },
+  {
+    "src": "xai",
+    "cat": "produk",
+    "tag": "Produk",
+    "date": "2026-12-16T00:00:00+08:00",
+    "title": "Grok Build Tambah Agen Cloud Windows dan Izin Akses Khusus",
+    "sum": "Grok Build membuka versi beta agen cloud di mesin virtual Windows untuk membangun dan menguji aplikasi Windows. Tim juga dapat mengatur hak akses tiap peran dan memakai pembaruan lingkungan yang tidak perlu mengulang proses build dari awal.",
+    "url": "https://grok.com/news/grok-build-enterprise-updates",
+    "outlet": "Grok"
   },
   {
     "src": "nvidia",
@@ -413,25 +434,6 @@ const NEWS = [
     "title": "Google Rilis Gemini Transcribe 1 dan Transcribe Live 1, Model Speech-to-Text Baru",
     "sum": "Transcribe 1 memproses rekaman hingga delapan jam dengan penanda waktu dan pemisahan pembicara. Transcribe Live 1 menangani streaming real-time di 88 bahasa. Keduanya menerima hingga 1.000 istilah khusus.",
     "outlet": "Google"
-  },
-  {
-    "src": "deepmind",
-    "cat": "riset",
-    "tag": "Sains",
-    "date": "2026-12-10T22:00:00+08:00",
-    "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
-    "title": "AlphaFold Kinome Petakan Jalur Sinyal Internal Sel",
-    "sum": "Model berbasis AlphaFold 3 ini memprediksi bagaimana kinase, enzim penyinyal sel, menyalakan dan mematikan protein lain. Bersama EMBL-EBI, DeepMind merilis lebih dari 150 juta prediksi sinyal kinase di AlphaFold Database."
-  },
-  {
-    "src": "anthropic",
-    "cat": "produk",
-    "tag": "Produk",
-    "date": "2026-12-10T00:00:00+08:00",
-    "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
-    "title": "Claude Duet Keluar dari Riset Pratinjau, Tanpa Daftar Tunggu",
-    "sum": "Duet adalah agen proaktif yang memeriksa email dan kalender yang terhubung, lalu mengambil tugas tanpa diminta. Tersedia untuk pelanggan Pro, Max, Ultra, dan Team, kecuali di EEA, Inggris, dan Swiss.",
-    "outlet": "Claude"
   }
 ];
 
@@ -441,6 +443,12 @@ const TIMELINE = [
     "title": "Google Perkenalkan Gemini Live Duplex, Bisa Bicara dan Mendengar Bersamaan",
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
     "desc": "Model Duplex dapat berbicara dan mendengar saat menerima video langsung."
+  },
+  {
+    "date": "2026-12-17T00:00:00+08:00",
+    "title": "Mistral Rilis Pratinjau Model Mistral 5 Nano dan Flash",
+    "url": "https://mistral.ai/news/mistral-5/",
+    "desc": "Dua model berbobot terbuka hadir dalam pratinjau lewat Mistral."
   },
   {
     "date": "2026-12-16T18:00:38+08:00",
@@ -470,14 +478,9 @@ const TIMELINE = [
   },
   {
     "date": "2026-12-16T00:00:00+08:00",
-    "title": "NVIDIA Sediakan Nemotron 3.5 Decision untuk Keputusan Rutin Agen AI",
-    "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
-    "desc": "Model berbobot terbuka ini memberi probabilitas untuk setiap pilihan."
-  },
-  {
-    "date": "2026-12-15T08:00:00+08:00",
-    "title": "Anthropic Usulkan Tujuh Prinsip untuk Auditor Independen di Lab AI",
-    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
-    "desc": "Usulan meliputi akses evaluator, perlindungan informasi, dan laporan publik."
+    "title": "Grok Build Tambah Agen Cloud Windows dan Izin Akses Khusus",
+    "url": "https://grok.com/news/grok-build-enterprise-updates",
+    "outlet": "Grok",
+    "desc": "Agen cloud Windows hadir dalam versi beta, bersama pengaturan akses yang lebih rinci."
   }
 ];
