@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = '2026-12-18T06:36:16+08:00';
+const LAST_UPDATED = '2026-12-19T06:35:32+08:00';
 
 const SOURCES = {
   openai:    { name: 'OpenAI',          dot: '#10a37f', url: 'https://openai.com/news/' },
@@ -125,6 +125,18 @@ const TICKER = [
     "text": "Google DeepMind rilis EmbeddingGemma for Biomedicine untuk data medis"
   },
   {
+    "src": "openai",
+    "date": "2026-12-18T00:00:00+08:00",
+    "text": "**GPT-Live-1.2** membawa video langsung ke percakapan suara ChatGPT.",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+  },
+  {
+    "src": "openai",
+    "date": "2026-12-18T00:00:00+08:00",
+    "text": "**ChatGPT for Marketing** memakai panduan merek dan riset pelanggan untuk membantu kerja kampanye.",
+    "url": "https://openai.com/index/market-beyond-your-means/"
+  },
+  {
     "src": "mistral",
     "date": "2026-12-17T20:00:06+08:00",
     "url": "https://mistral.ai/news/mistral-5/",
@@ -137,64 +149,52 @@ const TICKER = [
     "text": "Google kenalkan Gemini Live 1 dan Gemini Live Duplex 1"
   },
   {
+    "src": "moonshot",
+    "date": "2026-12-17T00:00:00+08:00",
+    "text": "**Kimi Build** menambahkan dukungan perangkat ponsel dan penyimpanan cloud.",
+    "url": "https://www.kimi.ai/academy/kimi-build-new-capabilities"
+  },
+  {
+    "src": "xai",
+    "date": "2026-12-17T00:00:00+08:00",
+    "text": "**Grok Build** menambah mesin virtual macOS beta dan emulator Android.",
+    "url": "https://grok.com/news/grok-build-adds-mac-vms"
+  },
+  {
+    "src": "anthropic",
+    "date": "2026-12-17T00:00:00+08:00",
+    "text": "**Claude Code 2.1.352** bisa meninjau rangkaian branch dan mengelompokkan temuannya.",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+  },
+  {
     "src": "meta",
     "date": "2026-12-16T18:00:38+08:00",
     "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
     "text": "Meta rilis Muse Image 2 dan Muse Video 2 untuk kreator"
-  },
-  {
-    "src": "meta",
-    "date": "2026-12-16T13:16:27+08:00",
-    "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
-    "text": "Meta bawa agen AI Muse ke India lewat iOS dan WhatsApp"
-  },
-  {
-    "src": "deepmind",
-    "date": "2026-12-16T05:00:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-    "text": "Google rilis **Gemini Decision 2**, naik ^^13 poin^^ di Artificial Analysis Decision Index"
-  },
-  {
-    "src": "deepmind",
-    "date": "2026-12-16T02:00:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
-    "text": "Google perkenalkan **Lyria 4** untuk ko-produksi musik"
-  },
-  {
-    "src": "openai",
-    "date": "2026-12-16T02:00:00+08:00",
-    "url": "https://openai.com/index/dynamic-weird-machine-programming",
-    "text": "OpenAI: **GPT-6 Cyber** capai eksekusi kode di setiap uji pada celah NGINX"
-  },
-  {
-    "src": "xai",
-    "date": "2026-12-16T00:00:00+08:00",
-    "url": "https://grok.com/news/grok-build-enterprise-updates",
-    "text": "Grok Build tambah agen Windows versi beta dan izin akses khusus"
   }
 ];
 
 const FEATURED = [
   {
-    "src": "mistral",
-    "title": "Mistral Rilis Pratinjau Mistral 5 Nano dan Flash, Dua Model Open-Weight Hasil Kerja Sama dengan NVIDIA",
-    "sum": "Mistral merilis pratinjau Mistral 5 Nano (95 miliar parameter, 7 miliar aktif) dan Mistral 5 Flash (422 miliar parameter, 24 miliar aktif). Keduanya dikembangkan bersama NVIDIA dan Nemotron Coalition, dengan bobot tersedia di Hugging Face.",
-    "date": "2026-12-17T20:00:06+08:00",
-    "url": "https://mistral.ai/news/mistral-5/"
+    "src": "openai",
+    "title": "GPT-Live-1.2 bisa melihat, mendengar, dan berbicara bersamaan",
+    "sum": "OpenAI memperkenalkan model suara yang juga memproses video langsung. Pengguna di paket yang mendukung bisa menunjukkan kamera atau layar ponsel saat mengobrol; pengembang juga dapat mengakses modelnya lewat API.",
+    "date": "2026-12-18T00:00:00+08:00",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2/"
   },
   {
-    "src": "anthropic",
-    "title": "Anthropic Luncurkan Claude Conjectures, Katalog Terbuka Dugaan Temuan Biologi dari Agen Claude",
-    "sum": "Anthropic membagikan beberapa ratus kandidat temuan biologi yang dihasilkan tim ilmuwan bersama agen Claude dari data genomik publik, dan menyediakan hibah hingga $100 juta agar ilmuwan bisa mengujinya.",
-    "date": "2026-12-18T01:00:00+08:00",
-    "url": "https://www.anthropic.com/conjectures"
+    "src": "openai",
+    "title": "OpenAI perkenalkan ChatGPT for Marketing",
+    "sum": "Plugin Marketing menghubungkan ChatGPT dengan alat kerja tim dan memakai konteks seperti panduan merek, riset pelanggan, dan kampanye lama. OpenAI menawarkannya untuk membantu tim merencanakan, membuat, dan mengukur kampanye.",
+    "date": "2026-12-18T00:00:00+08:00",
+    "url": "https://openai.com/index/market-beyond-your-means/"
   },
   {
-    "src": "meta",
-    "title": "Meta Buka Muse Realtime Voice untuk Pengembang lewat Meta Model API",
-    "sum": "Model speech-to-speech yang menggerakkan suara Muse kini bisa dipakai pengembang untuk membangun agen suara di aplikasi mereka sendiri.",
-    "date": "2026-12-18T02:00:31+08:00",
-    "url": "https://research.meta.ai/blog/muse-realtime-voice"
+    "src": "moonshot",
+    "title": "Kimi Build tambah dukungan kamera ponsel dan penyimpanan cloud",
+    "sum": "Moonshot AI menambahkan dukungan untuk membuat aplikasi web yang memakai kamera dan mikrofon ponsel, menyimpan data di cloud, dan menghubungkan layanan pihak ketiga. Pengguna juga dapat memilih elemen di pratinjau lalu meminta perubahan.",
+    "date": "2026-12-17T00:00:00+08:00",
+    "url": "https://www.kimi.ai/academy/kimi-build-new-capabilities"
   }
 ];
 
@@ -248,6 +248,25 @@ const NEWS = [
     "url": "https://openai.com/index/global-post-election-report"
   },
   {
+    "src": "openai",
+    "cat": "model",
+    "tag": "Suara",
+    "date": "2026-12-18T00:00:00+08:00",
+    "title": "GPT-Live-1.2 bisa melihat, mendengar, dan berbicara bersamaan",
+    "sum": "OpenAI memperkenalkan model suara yang juga memproses video langsung. Pengguna di paket yang mendukung bisa menunjukkan kamera atau layar ponsel saat mengobrol; pengembang juga dapat mengakses modelnya lewat API.",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+    "hot": true
+  },
+  {
+    "src": "openai",
+    "cat": "produk",
+    "tag": "Marketing",
+    "date": "2026-12-18T00:00:00+08:00",
+    "title": "OpenAI perkenalkan ChatGPT for Marketing",
+    "sum": "Plugin Marketing menghubungkan ChatGPT dengan alat kerja tim dan memakai konteks seperti panduan merek, riset pelanggan, dan kampanye lama. OpenAI menawarkannya untuk membantu tim merencanakan, membuat, dan mengukur kampanye.",
+    "url": "https://openai.com/index/market-beyond-your-means/"
+  },
+  {
     "src": "mistral",
     "cat": "model",
     "tag": "Model",
@@ -266,6 +285,33 @@ const NEWS = [
     "sum": "Google memperkenalkan Gemini Live 1 untuk agen suara dan Gemini Live Duplex 1 yang dapat melihat, mendengar, dan berbicara pada saat yang sama. Keduanya tersedia di Google AI Studio; Gemini Live 1 juga mulai hadir di aplikasi Gemini di ponsel.",
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
     "hot": true
+  },
+  {
+    "src": "moonshot",
+    "cat": "produk",
+    "tag": "Build",
+    "date": "2026-12-17T00:00:00+08:00",
+    "title": "Kimi Build tambah dukungan kamera ponsel dan penyimpanan cloud",
+    "sum": "Moonshot AI menambahkan dukungan untuk membuat aplikasi web yang memakai kamera dan mikrofon ponsel, menyimpan data di cloud, dan menghubungkan layanan pihak ketiga. Pengguna juga dapat memilih elemen di pratinjau lalu meminta perubahan.",
+    "url": "https://www.kimi.ai/academy/kimi-build-new-capabilities"
+  },
+  {
+    "src": "xai",
+    "cat": "produk",
+    "tag": "Coding",
+    "date": "2026-12-17T00:00:00+08:00",
+    "title": "Grok Build tambah mesin virtual Mac dan emulator Android",
+    "sum": "Agen cloud Grok Build mendapat mesin virtual macOS versi beta dengan Xcode dan iOS Simulator. Agen Linux juga dapat menjalankan emulator Android, sehingga tim bisa meninjau hasil uji aplikasi seluler dari lingkungan cloud.",
+    "url": "https://grok.com/news/grok-build-adds-mac-vms"
+  },
+  {
+    "src": "anthropic",
+    "cat": "produk",
+    "tag": "Coding",
+    "date": "2026-12-17T00:00:00+08:00",
+    "title": "Claude Code bisa meninjau beberapa branch terkait dalam satu kali jalan",
+    "sum": "Claude Code 2.1.352 menambah opsi code review untuk serangkaian branch yang saling bergantung. Temuan dipisah per branch agar tim lebih mudah meninjau perubahan yang akan digabung bertahap.",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
   },
   {
     "src": "meta",
@@ -384,54 +430,6 @@ const NEWS = [
     "sum": "CMA menjatuhkan langkah sementara selama penyelidikan atas dugaan Meta menghalangi agen AI pihak ketiga di WhatsApp. Meta harus mengizinkan agen lain beroperasi dengan syarat yang sama seperti sebelum penyelidikan dibuka pada 9 Desember.",
     "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
     "outlet": "CMA (GOV.UK)"
-  },
-  {
-    "src": "deepmind",
-    "cat": "produk",
-    "tag": "Produk",
-    "date": "2026-12-15T01:00:00+08:00",
-    "outlet": "Google",
-    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
-    "title": "Google Perkenalkan Gemini Agent yang Proaktif dalam Satu Percakapan Berkelanjutan",
-    "sum": "Gemini agent mengatur jadwal di Google Calendar, menyusun balasan Gmail, membandingkan harga, dan menelepon bisnis. Mulai hari ini di AS, Kanada, Australia, dan Korea Selatan, sementara kemampuan agentik baru Gemini Live hadir global."
-  },
-  {
-    "src": "anthropic",
-    "cat": "riset",
-    "tag": "Riset",
-    "date": "2026-12-15T00:00:00+08:00",
-    "title": "Anthropic Uji Cara Tim Agen Claude Mempercepat Riset",
-    "sum": "Dalam eksperimen internal, tim agen yang lebih besar mencapai tingkat hasil yang sama lebih cepat daripada tim kecil. Anthropic mencatat bahwa tim kecil dapat menyamai hasilnya jika diberi lebih banyak waktu.",
-    "url": "https://www.anthropic.com/institute/scaling-agents",
-    "hot": true
-  },
-  {
-    "src": "meta",
-    "cat": "produk",
-    "tag": "Produk",
-    "date": "2026-12-15T00:00:00+08:00",
-    "title": "Meta Siapkan Integrasi KakaoPay untuk Agen AI Muse di Korea Selatan",
-    "sum": "Integrasi ini akan memungkinkan pengguna membayar di merchant KakaoPay setelah menemukan produk lewat Muse. Meta mengatakan pengguna tetap harus memeriksa pesanan dan mengotorisasi pembayaran sendiri.",
-    "url": "https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/"
-  },
-  {
-    "src": "openai",
-    "cat": "riset",
-    "tag": "Adopsi",
-    "date": "2026-12-15T00:00:00+08:00",
-    "title": "OpenAI Laporkan Kesenjangan Pemakaian AI Antarperusahaan Melebar",
-    "sum": "Dalam data pelanggan enterprise OpenAI, penggunaan AI perusahaan median naik lebih dari dua kali lipat dalam setahun. Namun, jarak pemakaian antara 10% perusahaan teratas dan perusahaan median tumbuh dari 4,9 kali pada Mei menjadi 8,1 kali pada November.",
-    "url": "https://openai.com/index/enterprise-ai-in-2027/"
-  },
-  {
-    "src": "openai",
-    "cat": "policy",
-    "tag": "Policy",
-    "date": "2026-12-14T20:00:00+08:00",
-    "title": "OpenAI Jelaskan Rencana Menjaga Pemahaman Manusia di Era Superintelligence",
-    "sum": "OpenAI menguraikan cara menjaga riset AI tetap di bawah arahan manusia dan menyatakan tidak akan mengejar peningkatan diri rekursif sepenuhnya.",
-    "url": "https://openai.com/index/preserving-human-understanding/",
-    "outlet": "OpenAI"
   }
 ];
 
@@ -463,21 +461,21 @@ const TIMELINE = [
     "desc": "Model embedding terbuka yang menyatukan citra medis, teks klinis, dan data sel tunggal."
   },
   {
+    "date": "2026-12-18T00:00:00+08:00",
+    "title": "GPT-Live-1.2 bisa melihat, mendengar, dan berbicara bersamaan",
+    "desc": "OpenAI memperkenalkan model suara yang juga memproses video langsung.",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+  },
+  {
+    "date": "2026-12-18T00:00:00+08:00",
+    "title": "OpenAI perkenalkan ChatGPT for Marketing",
+    "desc": "Plugin Marketing menghubungkan ChatGPT dengan alat kerja tim dan memakai konteks seperti panduan merek, riset pelanggan, dan kampanye lama.",
+    "url": "https://openai.com/index/market-beyond-your-means/"
+  },
+  {
     "date": "2026-12-17T20:00:06+08:00",
     "title": "Mistral Rilis Pratinjau Mistral 5 Nano dan Flash",
     "url": "https://mistral.ai/news/mistral-5/",
     "desc": "Dua model open-weight yang dikembangkan bersama NVIDIA dan Nemotron Coalition."
-  },
-  {
-    "date": "2026-12-17T04:00:00+08:00",
-    "title": "Google Perkenalkan Gemini Live Duplex, Bisa Bicara dan Mendengar Bersamaan",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-    "desc": "Model Duplex dapat berbicara dan mendengar saat menerima video langsung."
-  },
-  {
-    "date": "2026-12-16T18:00:38+08:00",
-    "title": "Meta Rilis Muse Image 2 dan Muse Video 2 untuk Kreasi Konten",
-    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
-    "desc": "Model baru Meta mendukung pembuatan gambar dan klip video dengan audio."
   }
 ];
