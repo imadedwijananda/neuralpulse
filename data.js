@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = '2026-12-19T06:35:32+08:00';
+const LAST_UPDATED = '2026-12-20T06:34:24+08:00';
 
 const SOURCES = {
   openai:    { name: 'OpenAI',          dot: '#10a37f', url: 'https://openai.com/news/' },
@@ -125,6 +125,18 @@ const TICKER = [
     "text": "Google DeepMind rilis EmbeddingGemma for Biomedicine untuk data medis"
   },
   {
+    "src": "deepmind",
+    "date": "2026-12-18T00:00:00+08:00",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    "text": "Google perkenalkan Gemini Helium untuk tugas AI bervolume tinggi"
+  },
+  {
+    "src": "openai",
+    "date": "2026-12-18T00:00:00+08:00",
+    "url": "https://openai.com/index/how-we-built-intelligent-ui/",
+    "text": "OpenAI jelaskan cara ChatGPT membuat tampilan interaktif"
+  },
+  {
     "src": "openai",
     "date": "2026-12-18T00:00:00+08:00",
     "text": "**GPT-Live-1.2** membawa video langsung ke percakapan suara ChatGPT.",
@@ -159,22 +171,17 @@ const TICKER = [
     "date": "2026-12-17T00:00:00+08:00",
     "text": "**Grok Build** menambah mesin virtual macOS beta dan emulator Android.",
     "url": "https://grok.com/news/grok-build-adds-mac-vms"
-  },
-  {
-    "src": "anthropic",
-    "date": "2026-12-17T00:00:00+08:00",
-    "text": "**Claude Code 2.1.352** bisa meninjau rangkaian branch dan mengelompokkan temuannya.",
-    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
-  },
-  {
-    "src": "meta",
-    "date": "2026-12-16T18:00:38+08:00",
-    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
-    "text": "Meta rilis Muse Image 2 dan Muse Video 2 untuk kreator"
   }
 ];
 
 const FEATURED = [
+  {
+    "src": "deepmind",
+    "title": "Google perkenalkan Gemini Helium untuk tugas AI bervolume tinggi",
+    "sum": "Google merancang Helium untuk menangani banyak tugas dan menjalankan beberapa agen AI secara paralel. Menurut pengujian internal Google, pada pengaturan penalaran bawaan Helium menyamai skor tertinggi Gemini Hydrogen dengan lebih dari 40% lebih sedikit token keluaran.",
+    "date": "2026-12-18T00:00:00+08:00",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  },
   {
     "src": "openai",
     "title": "GPT-Live-1.2 bisa melihat, mendengar, dan berbicara bersamaan",
@@ -188,13 +195,6 @@ const FEATURED = [
     "sum": "Plugin Marketing menghubungkan ChatGPT dengan alat kerja tim dan memakai konteks seperti panduan merek, riset pelanggan, dan kampanye lama. OpenAI menawarkannya untuk membantu tim merencanakan, membuat, dan mengukur kampanye.",
     "date": "2026-12-18T00:00:00+08:00",
     "url": "https://openai.com/index/market-beyond-your-means/"
-  },
-  {
-    "src": "moonshot",
-    "title": "Kimi Build tambah dukungan kamera ponsel dan penyimpanan cloud",
-    "sum": "Moonshot AI menambahkan dukungan untuk membuat aplikasi web yang memakai kamera dan mikrofon ponsel, menyimpan data di cloud, dan menghubungkan layanan pihak ketiga. Pengguna juga dapat memilih elemen di pratinjau lalu meminta perubahan.",
-    "date": "2026-12-17T00:00:00+08:00",
-    "url": "https://www.kimi.ai/academy/kimi-build-new-capabilities"
   }
 ];
 
@@ -246,6 +246,33 @@ const NEWS = [
     "title": "OpenAI Terbitkan Laporan soal Pemilu Global 2026",
     "sum": "Laporan ini merangkum kerja OpenAI mendukung pemilih, melawan penyalahgunaan, dan membantu pihak yang menjaga integritas pemilu sepanjang 2026. Tiga sasarannya: jawaban ChatGPT yang akurat, netral secara politik, dan bisa ditelusuri; pengamanan sistem plus penegakan kebijakan; serta berbagi wawasan dengan para penjaga pemilu.",
     "url": "https://openai.com/index/global-post-election-report"
+  },
+  {
+    "src": "deepmind",
+    "cat": "model",
+    "tag": "Model",
+    "date": "2026-12-18T00:00:00+08:00",
+    "title": "Google perkenalkan Gemini Helium untuk tugas AI bervolume tinggi",
+    "sum": "Google merancang Helium untuk menangani banyak tugas dan menjalankan beberapa agen AI secara paralel. Menurut pengujian internal Google, pada pengaturan penalaran bawaan Helium menyamai skor tertinggi Gemini Hydrogen dengan lebih dari 40% lebih sedikit token keluaran.",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  },
+  {
+    "src": "openai",
+    "cat": "produk",
+    "tag": "Produk",
+    "date": "2026-12-18T00:00:00+08:00",
+    "title": "OpenAI jelaskan cara ChatGPT membuat tampilan interaktif",
+    "sum": "OpenAI menjelaskan bagaimana Intelligent UI menampilkan jawaban seperti diagram dan alat interaktif, bukan hanya teks. Sistemnya membangun tampilan sesuai kebutuhan jawaban dan menyesuaikannya dengan perangkat yang dipakai.",
+    "url": "https://openai.com/index/how-we-built-intelligent-ui/"
+  },
+  {
+    "src": "openai",
+    "cat": "riset",
+    "tag": "Riset",
+    "date": "2026-12-18T00:00:00+08:00",
+    "title": "OpenAI ukur seberapa baik peneliti memahami keputusan agen AI",
+    "sum": "Dalam studi internal OpenAI, peneliti menjawab benar 51% dari pertanyaan yang mereka coba jawab tentang keputusan Codex yang dianggap paling penting. Hasil ini menggambarkan tantangan pengawasan manusia dalam alur riset internal, bukan ukuran untuk semua penggunaan agen AI.",
+    "url": "https://openai.com/index/human-oversight-of-ai-research/"
   },
   {
     "src": "openai",
@@ -401,35 +428,6 @@ const NEWS = [
     "title": "NVIDIA Sediakan Nemotron 3.5 Decision untuk Keputusan Rutin Agen AI",
     "sum": "NVIDIA menyediakan model berbobot terbuka berukuran 8 miliar parameter ini untuk tugas seperti memilih alat atau memilah tiket bantuan. Model mengembalikan probabilitas untuk setiap pilihan, sehingga aplikasi bisa meneruskan kasus yang meragukan ke manusia atau model lain.",
     "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
-  },
-  {
-    "src": "anthropic",
-    "cat": "policy",
-    "tag": "Kebijakan",
-    "date": "2026-12-15T08:00:00+08:00",
-    "title": "Anthropic Usulkan Tujuh Prinsip untuk Auditor Independen di Lab AI",
-    "sum": "Anthropic mengusulkan agar evaluator independen mendapat akses yang cukup untuk menilai risiko dan langkah pengamanan model AI. Tujuh prinsipnya juga mencakup perlindungan informasi sensitif dan laporan publik tanpa kendali editorial dari perusahaan yang dinilai.",
-    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
-  },
-  {
-    "src": "openai",
-    "cat": "produk",
-    "tag": "Baru",
-    "date": "2026-12-15T03:34:00+08:00",
-    "url": "https://openai.com/index/meet-skydive/",
-    "title": "OpenAI Luncurkan Skydive, Antarmuka yang Menjalankan Komputer Lewat Suara dan Teks",
-    "sum": "Skydive terbuka lewat aplikasi desktop ChatGPT untuk macOS dan, menurut OpenAI, lebih dari 10 kali lebih cepat dari fitur computer use ChatGPT sebelumnya. Tersedia untuk pengguna Pro di luar EEA, Inggris, dan Swiss, serta semua pengguna Business Premium.",
-    "hot": true
-  },
-  {
-    "src": "meta",
-    "cat": "policy",
-    "tag": "Policy",
-    "date": "2026-12-15T02:11:24+08:00",
-    "title": "Regulator Inggris Wajibkan Meta Biarkan Agen AI Pesaing Beroperasi di WhatsApp",
-    "sum": "CMA menjatuhkan langkah sementara selama penyelidikan atas dugaan Meta menghalangi agen AI pihak ketiga di WhatsApp. Meta harus mengizinkan agen lain beroperasi dengan syarat yang sama seperti sebelum penyelidikan dibuka pada 9 Desember.",
-    "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
-    "outlet": "CMA (GOV.UK)"
   }
 ];
 
@@ -462,6 +460,12 @@ const TIMELINE = [
   },
   {
     "date": "2026-12-18T00:00:00+08:00",
+    "title": "Google perkenalkan Gemini Helium untuk tugas AI bervolume tinggi",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    "desc": "Google menargetkan pemrosesan tugas bervolume tinggi dengan latensi dan biaya yang lebih rendah."
+  },
+  {
+    "date": "2026-12-18T00:00:00+08:00",
     "title": "GPT-Live-1.2 bisa melihat, mendengar, dan berbicara bersamaan",
     "desc": "OpenAI memperkenalkan model suara yang juga memproses video langsung.",
     "url": "https://openai.com/index/introducing-gpt-live-1-2/"
@@ -471,11 +475,5 @@ const TIMELINE = [
     "title": "OpenAI perkenalkan ChatGPT for Marketing",
     "desc": "Plugin Marketing menghubungkan ChatGPT dengan alat kerja tim dan memakai konteks seperti panduan merek, riset pelanggan, dan kampanye lama.",
     "url": "https://openai.com/index/market-beyond-your-means/"
-  },
-  {
-    "date": "2026-12-17T20:00:06+08:00",
-    "title": "Mistral Rilis Pratinjau Mistral 5 Nano dan Flash",
-    "url": "https://mistral.ai/news/mistral-5/",
-    "desc": "Dua model open-weight yang dikembangkan bersama NVIDIA dan Nemotron Coalition."
   }
 ];
