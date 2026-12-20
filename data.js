@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = '2026-12-20T06:34:24+08:00';
+const LAST_UPDATED = '2026-12-21T06:34:22+08:00';
 
 const SOURCES = {
   openai:    { name: 'OpenAI',          dot: '#10a37f', url: 'https://openai.com/news/' },
@@ -199,6 +199,33 @@ const FEATURED = [
 ];
 
 const NEWS = [
+  {
+    "src": "anthropic",
+    "cat": "produk",
+    "tag": "Alat Coding",
+    "date": "2026-12-19T04:34:55+08:00",
+    "title": "Claude Code 2.1.353 Resmikan Dukungan Skills dari Server MCP",
+    "sum": "Anthropic membuka dukungan skills dari server MCP untuk penggunaan umum. Versi ini juga memperbaiki regresi pada pengaturan sandbox terkelola yang bisa memblokir seluruh situs di macOS.",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+  },
+  {
+    "src": "meta",
+    "cat": "model",
+    "tag": "Model Lokal",
+    "date": "2026-12-18T00:00:00+08:00",
+    "title": "Meta Rilis Muse Glimmer 1.5, Model 30 Miliar Parameter yang Bisa Jalan Lokal",
+    "sum": "Meta merilis model berbobot terbuka untuk teks, gambar, dan video. Model ini dapat dijalankan tanpa internet pada Mac atau PC dengan perangkat keras yang kompatibel. Meta juga menyediakan dua varian yang lebih hemat memori.",
+    "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+  },
+  {
+    "src": "anthropic",
+    "cat": "policy",
+    "tag": "Kebijakan",
+    "date": "2026-12-18T00:00:00+08:00",
+    "title": "Anthropic Akan Batasi Riset Prapelatihan Model Bahasa di Claude Opus Berikutnya",
+    "sum": "Anthropic mengatakan Claude Opus berikutnya akan membatasi bantuan untuk riset prapelatihan, tahap awal membangun model bahasa besar. Kebijakan ini tidak menargetkan seluruh pekerjaan AI, seperti pemrograman umum atau pengembangan sistem rekomendasi.",
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+  },
   {
     "src": "meta",
     "cat": "model",
@@ -399,35 +426,6 @@ const NEWS = [
     "sum": "Agen Flow yang didesain ulang membantu merencanakan, membuat, dan menyunting video multi-adegan hingga 60 detik dalam satu percakapan. Akses awal dibuka untuk pelanggan Google AI Ultra yang memenuhi syarat di web desktop.",
     "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
     "outlet": "Google"
-  },
-  {
-    "src": "deepmind",
-    "cat": "riset",
-    "tag": "Sains",
-    "date": "2026-12-16T01:53:30+08:00",
-    "title": "DeepMind Bagikan Studi Kasus Ilmuwan yang Memakai Gemini 4 di Antigravity",
-    "sum": "Studi kasus mencakup fisika kuantum, rekayasa enzim, dan perangkat lunak simulasi, termasuk bukti kuantum yang diverifikasi secara formal. DeepMind juga membuka daftar tunggu program akses gratis.",
-    "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
-    "outlet": "Google DeepMind"
-  },
-  {
-    "src": "xai",
-    "cat": "produk",
-    "tag": "Produk",
-    "date": "2026-12-16T00:00:00+08:00",
-    "title": "Grok Build Tambah Agen Cloud Windows dan Izin Akses Khusus",
-    "sum": "Grok Build membuka versi beta agen cloud di mesin virtual Windows untuk membangun dan menguji aplikasi Windows. Tim juga dapat mengatur hak akses tiap peran dan memakai pembaruan lingkungan yang tidak perlu mengulang proses build dari awal.",
-    "url": "https://grok.com/news/grok-build-enterprise-updates",
-    "outlet": "Grok"
-  },
-  {
-    "src": "nvidia",
-    "cat": "model",
-    "tag": "Model",
-    "date": "2026-12-16T00:00:00+08:00",
-    "title": "NVIDIA Sediakan Nemotron 3.5 Decision untuk Keputusan Rutin Agen AI",
-    "sum": "NVIDIA menyediakan model berbobot terbuka berukuran 8 miliar parameter ini untuk tugas seperti memilih alat atau memilah tiket bantuan. Model mengembalikan probabilitas untuk setiap pilihan, sehingga aplikasi bisa meneruskan kasus yang meragukan ke manusia atau model lain.",
-    "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
   }
 ];
 
