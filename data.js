@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = '2026-12-21T06:36:28+08:00';
+const LAST_UPDATED = '2026-12-21T06:37:53+08:00';
 
 const SOURCES = {
   "openai": {
@@ -278,6 +278,16 @@ const NEWS = [
     "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
   },
   {
+    "src": "anthropic",
+    "cat": "produk",
+    "tag": "Produk",
+    "date": "2026-12-19T04:34:55+08:00",
+    "title": "Claude Code 2.1.353 Resmikan Dukungan Skills dari Server MCP",
+    "sum": "Anthropic membuka dukungan skills dari server MCP untuk penggunaan umum. Versi ini juga memperbaiki regresi pada pengaturan sandbox terkelola yang bisa memblokir seluruh situs di macOS.",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+    "outlet": "GitHub"
+  },
+  {
     "src": "meta",
     "cat": "produk",
     "tag": "Produk",
@@ -465,16 +475,6 @@ const NEWS = [
     "title": "Claude Code bisa meninjau beberapa branch terkait dalam satu kali jalan",
     "sum": "Claude Code 2.1.352 menambah opsi code review untuk serangkaian branch yang saling bergantung. Temuan dipisah per branch agar tim lebih mudah meninjau perubahan yang akan digabung bertahap.",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
-  },
-  {
-    "src": "meta",
-    "cat": "model",
-    "tag": "Model",
-    "date": "2026-12-16T18:00:38+08:00",
-    "title": "Meta Rilis Muse Image 2 dan Muse Video 2 untuk Kreasi Konten",
-    "sum": "Menurut Meta, Muse Video 2 dapat membuat klip hingga 30 detik dengan audio yang selaras, lalu Muse bisa merangkai beberapa klip menjadi satu cerita. Muse Image 2 digunakan untuk membuat dan menyunting gambar di Muse dan Meta AI.",
-    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
-    "hot": true
   }
 ];
 
