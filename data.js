@@ -79,27 +79,120 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = '2026-12-21T06:34:22+08:00';
+const LAST_UPDATED = '2026-12-21T06:36:28+08:00';
 
 const SOURCES = {
-  openai:    { name: 'OpenAI',          dot: '#10a37f', url: 'https://openai.com/news/' },
-  anthropic: { name: 'Anthropic',       dot: '#d97757', url: 'https://www.anthropic.com/news' },
-  deepmind:  { name: 'Google DeepMind', dot: '#4285f4', url: 'https://deepmind.google/blog/' },
-  deepseek:  { name: 'DeepSeek',        dot: '#4d6bfe', url: 'https://api-docs.deepseek.com/updates/' },
-  moonshot:  { name: 'Moonshot AI',     dot: '#6d5efc', url: 'https://www.kimi.ai/blog' },
-  meta:      { name: 'Meta AI',         dot: '#5b8def', url: 'https://research.meta.ai/blog' },
-  xai:       { name: 'xAI',             dot: '#8e8e93', url: 'https://grok.com/news' },
-  mistral:   { name: 'Mistral AI',      dot: '#fa5209', url: 'https://mistral.ai/news/' },
-  nvidia:    { name: 'NVIDIA AI',       dot: '#76b900', url: 'https://nvidianews.nvidia.com/news' }
+  "openai": {
+    "name": "OpenAI",
+    "dot": "#10a37f",
+    "url": "https://openai.com/news/"
+  },
+  "anthropic": {
+    "name": "Anthropic",
+    "dot": "#d97757",
+    "url": "https://www.anthropic.com/news"
+  },
+  "deepmind": {
+    "name": "Google DeepMind",
+    "dot": "#4285f4",
+    "url": "https://deepmind.google/blog/"
+  },
+  "deepseek": {
+    "name": "DeepSeek",
+    "dot": "#4d6bfe",
+    "url": "https://api-docs.deepseek.com/updates/"
+  },
+  "moonshot": {
+    "name": "Moonshot AI",
+    "dot": "#6d5efc",
+    "url": "https://www.kimi.ai/blog"
+  },
+  "meta": {
+    "name": "Meta AI",
+    "dot": "#5b8def",
+    "url": "https://research.meta.ai/blog"
+  },
+  "xai": {
+    "name": "xAI",
+    "dot": "#8e8e93",
+    "url": "https://grok.com/news"
+  },
+  "mistral": {
+    "name": "Mistral AI",
+    "dot": "#fa5209",
+    "url": "https://mistral.ai/news/"
+  },
+  "nvidia": {
+    "name": "NVIDIA AI",
+    "dot": "#76b900",
+    "url": "https://nvidianews.nvidia.com/news"
+  }
 };
 
 const HERO_STATS = [
-  { num: '9',    label: 'Lab AI yang dipantau' },
-  { num: 'Harian', label: 'Diperbarui tiap pagi' },
-  { num: '100%', label: 'Berita menaut ke sumber asli' }
+  {
+    "num": "9",
+    "label": "Lab AI yang dipantau"
+  },
+  {
+    "num": "Harian",
+    "label": "Diperbarui tiap pagi"
+  },
+  {
+    "num": "100%",
+    "label": "Berita menaut ke sumber asli"
+  }
 ];
 
 const TICKER = [
+  {
+    "src": "openai",
+    "date": "2026-12-20T09:19:35+08:00",
+    "url": "https://github.com/openai/math/blob/main/history.md",
+    "text": "OpenAI merilis manuskrip yang **mengklaim bukti** kasus rank konjektur Birch dan Swinnerton-Dyer"
+  },
+  {
+    "src": "deepmind",
+    "date": "2026-12-19T13:34:03+08:00",
+    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+    "text": "Google Cloud kenalkan **SpannerCG**, diklaim memangkas token agen coding hingga ^^50%^^"
+  },
+  {
+    "src": "meta",
+    "date": "2026-12-19T05:05:38+08:00",
+    "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+    "text": "Meta rilis **Muse Glimmer 1.5**, model terbuka 30 miliar parameter untuk perangkat lokal"
+  },
+  {
+    "src": "meta",
+    "date": "2026-12-19T04:00:47+08:00",
+    "url": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/",
+    "text": "Meta rangkum sorotan 2026, termasuk **Muse** dan kacamata AI"
+  },
+  {
+    "src": "deepmind",
+    "date": "2026-12-19T00:00:00+08:00",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+    "text": "Google terbitkan tinjauan riset AI 2026 untuk era agen"
+  },
+  {
+    "src": "anthropic",
+    "date": "2026-12-18T17:59:28+08:00",
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "text": "Anthropic perluas pembatasan Claude untuk riset **pretraining** model bahasa"
+  },
+  {
+    "src": "nvidia",
+    "date": "2026-12-18T16:00:00+08:00",
+    "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+    "text": "NVIDIA perkenalkan **Nemotron-Labs Cascade-3** untuk coding agentik"
+  },
+  {
+    "src": "deepseek",
+    "date": "2026-12-18T15:26:55+08:00",
+    "url": "https://github.com/deepseek-ai/3FS/tree/vnext",
+    "text": "DeepSeek buka cabang **vnext** 3FS dengan erasure coding dan klien KV cache"
+  },
   {
     "src": "meta",
     "date": "2026-12-18T02:00:31+08:00",
@@ -123,108 +216,114 @@ const TICKER = [
     "date": "2026-12-18T01:00:00+08:00",
     "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
     "text": "Google DeepMind rilis EmbeddingGemma for Biomedicine untuk data medis"
-  },
-  {
-    "src": "deepmind",
-    "date": "2026-12-18T00:00:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-    "text": "Google perkenalkan Gemini Helium untuk tugas AI bervolume tinggi"
-  },
-  {
-    "src": "openai",
-    "date": "2026-12-18T00:00:00+08:00",
-    "url": "https://openai.com/index/how-we-built-intelligent-ui/",
-    "text": "OpenAI jelaskan cara ChatGPT membuat tampilan interaktif"
-  },
-  {
-    "src": "openai",
-    "date": "2026-12-18T00:00:00+08:00",
-    "text": "**GPT-Live-1.2** membawa video langsung ke percakapan suara ChatGPT.",
-    "url": "https://openai.com/index/introducing-gpt-live-1-2/"
-  },
-  {
-    "src": "openai",
-    "date": "2026-12-18T00:00:00+08:00",
-    "text": "**ChatGPT for Marketing** memakai panduan merek dan riset pelanggan untuk membantu kerja kampanye.",
-    "url": "https://openai.com/index/market-beyond-your-means/"
-  },
-  {
-    "src": "mistral",
-    "date": "2026-12-17T20:00:06+08:00",
-    "url": "https://mistral.ai/news/mistral-5/",
-    "text": "Mistral rilis pratinjau **Mistral 5 Nano dan Flash**, model open-weight bersama NVIDIA"
-  },
-  {
-    "src": "deepmind",
-    "date": "2026-12-17T04:00:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-    "text": "Google kenalkan Gemini Live 1 dan Gemini Live Duplex 1"
-  },
-  {
-    "src": "moonshot",
-    "date": "2026-12-17T00:00:00+08:00",
-    "text": "**Kimi Build** menambahkan dukungan perangkat ponsel dan penyimpanan cloud.",
-    "url": "https://www.kimi.ai/academy/kimi-build-new-capabilities"
-  },
-  {
-    "src": "xai",
-    "date": "2026-12-17T00:00:00+08:00",
-    "text": "**Grok Build** menambah mesin virtual macOS beta dan emulator Android.",
-    "url": "https://grok.com/news/grok-build-adds-mac-vms"
   }
 ];
 
 const FEATURED = [
   {
-    "src": "deepmind",
-    "title": "Google perkenalkan Gemini Helium untuk tugas AI bervolume tinggi",
-    "sum": "Google merancang Helium untuk menangani banyak tugas dan menjalankan beberapa agen AI secara paralel. Menurut pengujian internal Google, pada pengaturan penalaran bawaan Helium menyamai skor tertinggi Gemini Hydrogen dengan lebih dari 40% lebih sedikit token keluaran.",
-    "date": "2026-12-18T00:00:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    "src": "openai",
+    "title": "OpenAI merilis manuskrip yang mengklaim bukti kasus rank konjektur Birch dan Swinnerton-Dyer",
+    "sum": "OpenAI menambahkan empat manuskrip matematika bertanggal 19 Desember 2026. Menurut catatan repositorinya, manuskrip itu memberi bukti konjektur rank untuk setiap kurva eliptik atas bilangan rasional. Hasil rank itu tidak menentukan koefisien utama secara umum.",
+    "date": "2026-12-20T09:19:35+08:00",
+    "url": "https://github.com/openai/math/blob/main/history.md",
+    "outlet": "GitHub",
+    "tag": "Headline"
   },
   {
-    "src": "openai",
-    "title": "GPT-Live-1.2 bisa melihat, mendengar, dan berbicara bersamaan",
-    "sum": "OpenAI memperkenalkan model suara yang juga memproses video langsung. Pengguna di paket yang mendukung bisa menunjukkan kamera atau layar ponsel saat mengobrol; pengembang juga dapat mengakses modelnya lewat API.",
-    "date": "2026-12-18T00:00:00+08:00",
-    "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    "src": "anthropic",
+    "title": "Anthropic perluas pembatasan Claude untuk riset pretraining model bahasa",
+    "sum": "Mulai model Opus berikutnya, Anthropic akan memblokir riset pretraining model bahasa besar. Anthropic juga mengubah pelatihan model publik agar kemampuan riset dan pengembangan LLM tidak maju jauh melampaui Claude Opus 5.5 di bidang itu.",
+    "date": "2026-12-18T17:59:28+08:00",
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
   },
   {
-    "src": "openai",
-    "title": "OpenAI perkenalkan ChatGPT for Marketing",
-    "sum": "Plugin Marketing menghubungkan ChatGPT dengan alat kerja tim dan memakai konteks seperti panduan merek, riset pelanggan, dan kampanye lama. OpenAI menawarkannya untuk membantu tim merencanakan, membuat, dan mengukur kampanye.",
-    "date": "2026-12-18T00:00:00+08:00",
-    "url": "https://openai.com/index/market-beyond-your-means/"
+    "src": "meta",
+    "title": "Meta rilis Muse Glimmer 1.5, model terbuka 30 miliar parameter untuk dijalankan secara lokal",
+    "sum": "Model ini ditujukan untuk tugas agen dan coding di Mac atau PC dengan satu GPU konsumen. Meta menyebutnya lompatan besar pada kemampuan agen dan coding dibanding Muse Glimmer 1.0, dengan penalaran yang memakai lebih sedikit panggilan alat.",
+    "date": "2026-12-19T05:05:38+08:00",
+    "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
   }
 ];
 
 const NEWS = [
   {
-    "src": "anthropic",
+    "src": "openai",
+    "cat": "riset",
+    "tag": "Riset",
+    "hot": true,
+    "date": "2026-12-20T09:19:35+08:00",
+    "title": "OpenAI merilis manuskrip yang mengklaim bukti kasus rank konjektur Birch dan Swinnerton-Dyer",
+    "sum": "Repositori matematika OpenAI mencatat empat manuskrip bertanggal 19 Desember 2026. Catatan itu menyatakan manuskrip tersebut memberi bukti konjektur rank untuk setiap kurva eliptik atas bilangan rasional, serta hasil terkait hipotesis Riemann untuk kurva itu dan keterhinggaan grup Tate-Shafarevich.",
+    "url": "https://github.com/openai/math/blob/main/history.md",
+    "outlet": "GitHub"
+  },
+  {
+    "src": "deepmind",
     "cat": "produk",
-    "tag": "Alat Coding",
-    "date": "2026-12-19T04:34:55+08:00",
-    "title": "Claude Code 2.1.353 Resmikan Dukungan Skills dari Server MCP",
-    "sum": "Anthropic membuka dukungan skills dari server MCP untuk penggunaan umum. Versi ini juga memperbaiki regresi pada pengaturan sandbox terkelola yang bisa memblokir seluruh situs di macOS.",
-    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+    "tag": "Produk",
+    "date": "2026-12-19T13:34:03+08:00",
+    "title": "Google Cloud perkenalkan SpannerCG untuk menekan pemakaian token agen coding",
+    "sum": "SpannerCG adalah pengindeks graf kode open-source dan alat MCP. Google mengatakan, berdasarkan benchmark pada repositori besar dengan banyak berkas, agen coding yang memakainya dapat memakai hingga 50% lebih sedikit token dan melakukan hingga 65% lebih sedikit panggilan alat.",
+    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+    "outlet": "Google Cloud"
   },
   {
     "src": "meta",
     "cat": "model",
-    "tag": "Model Lokal",
-    "date": "2026-12-18T00:00:00+08:00",
-    "title": "Meta Rilis Muse Glimmer 1.5, Model 30 Miliar Parameter yang Bisa Jalan Lokal",
-    "sum": "Meta merilis model berbobot terbuka untuk teks, gambar, dan video. Model ini dapat dijalankan tanpa internet pada Mac atau PC dengan perangkat keras yang kompatibel. Meta juga menyediakan dua varian yang lebih hemat memori.",
+    "tag": "Model",
+    "hot": true,
+    "date": "2026-12-19T05:05:38+08:00",
+    "title": "Meta rilis Muse Glimmer 1.5, model terbuka 30 miliar parameter untuk dijalankan secara lokal",
+    "sum": "Muse Glimmer 1.5 adalah model bahasa multimodal padat berukuran 30 miliar parameter yang dirancang untuk tugas agen dan coding di Mac atau PC dengan satu GPU konsumen. Meta menyediakannya di dev.meta.ai dan Hugging Face, termasuk varian terkuantisasi.",
     "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+  },
+  {
+    "src": "meta",
+    "cat": "produk",
+    "tag": "Produk",
+    "date": "2026-12-19T04:00:47+08:00",
+    "title": "Meta rangkum sorotan 2026, termasuk Muse dan kacamata AI",
+    "sum": "Meta menyebut pada 2026 mereka meluncurkan Muse, yang mereka sebut agen AI pribadi pertama di dunia, memperkenalkan kacamata AI dan kemampuan baru, serta terus mengembangkan infrastruktur AI.",
+    "url": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/"
+  },
+  {
+    "src": "deepmind",
+    "cat": "riset",
+    "tag": "Riset",
+    "date": "2026-12-19T00:00:00+08:00",
+    "title": "Google terbitkan tinjauan riset AI 2026 untuk era agen",
+    "sum": "Google merangkum tonggak riset di model Gemini, perangkat keras khusus, dan alat ilmiah. Mereka menulis kemajuan itu membantu peneliti mempercepat penemuan medis, memperbaiki peringatan bencana, dan menghadirkan alat yang lebih aman dalam alur kerja sehari-hari.",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+    "outlet": "Google"
   },
   {
     "src": "anthropic",
     "cat": "policy",
-    "tag": "Kebijakan",
-    "date": "2026-12-18T00:00:00+08:00",
-    "title": "Anthropic Akan Batasi Riset Prapelatihan Model Bahasa di Claude Opus Berikutnya",
-    "sum": "Anthropic mengatakan Claude Opus berikutnya akan membatasi bantuan untuk riset prapelatihan, tahap awal membangun model bahasa besar. Kebijakan ini tidak menargetkan seluruh pekerjaan AI, seperti pemrograman umum atau pengembangan sistem rekomendasi.",
+    "tag": "Policy",
+    "hot": true,
+    "date": "2026-12-18T17:59:28+08:00",
+    "title": "Anthropic perluas pembatasan Claude untuk riset pretraining model bahasa",
+    "sum": "Mulai model Opus berikutnya, Anthropic akan memblokir riset pretraining, tahap awal pembuatan model bahasa besar. Jika pemblokiran diterapkan, pengguna dapat melanjutkan pekerjaan yang diblokir pada model Claude yang lebih lama.",
     "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+  },
+  {
+    "src": "nvidia",
+    "cat": "model",
+    "tag": "Model",
+    "date": "2026-12-18T16:00:00+08:00",
+    "title": "NVIDIA perkenalkan Nemotron-Labs Cascade-3 untuk coding agentik",
+    "sum": "Cascade-3 adalah model Mixture-of-Experts terbuka berukuran 30 miliar parameter dengan 3 miliar parameter aktif. NVIDIA membangun hampir 1 juta lingkungan dan tugas di rekayasa perangkat lunak, penggunaan terminal, coding front-end, keamanan siber, dan kreasi 3D.",
+    "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+  },
+  {
+    "src": "deepseek",
+    "cat": "produk",
+    "tag": "Infrastruktur",
+    "date": "2026-12-18T15:26:55+08:00",
+    "title": "DeepSeek buka cabang vnext 3FS dengan erasure coding dan klien KV cache",
+    "sum": "Dibanding cabang main, cabang vnext menambahkan dukungan erasure coding dan klien KVCache khusus. Klien baru mengakses layanan penyimpanan langsung lewat chunk API, bukan menyimpan KVCache sebagai berkas biasa.",
+    "url": "https://github.com/deepseek-ai/3FS/tree/vnext",
+    "outlet": "GitHub"
   },
   {
     "src": "meta",
@@ -376,102 +475,53 @@ const NEWS = [
     "sum": "Menurut Meta, Muse Video 2 dapat membuat klip hingga 30 detik dengan audio yang selaras, lalu Muse bisa merangkai beberapa klip menjadi satu cerita. Muse Image 2 digunakan untuk membuat dan menyunting gambar di Muse dan Meta AI.",
     "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
     "hot": true
-  },
-  {
-    "src": "meta",
-    "cat": "produk",
-    "tag": "Produk",
-    "date": "2026-12-16T13:16:27+08:00",
-    "title": "Agen AI Muse dari Meta Hadir di India Lewat iOS dan WhatsApp",
-    "sum": "Meta membuka akses Muse di India melalui iOS dan WhatsApp untuk pengguna berusia 18 tahun ke atas. Meta menyebut Zomato, Swiggy, dan MakeMyTrip sebagai mitra peluncuran, serta mengatakan Android akan menyusul.",
-    "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/"
-  },
-  {
-    "src": "deepmind",
-    "cat": "model",
-    "tag": "Model",
-    "date": "2026-12-16T05:00:00+08:00",
-    "title": "Google Rilis Gemini Decision 2, Model Keputusan Multimodal yang Lebih Cepat",
-    "sum": "Gemini Decision 2 disebut berada di level frontier pada Artificial Analysis Decision Index, naik 13 poin, dan mendukung teks, gambar, audio, video, dan PDF. Harganya tetap $0,10 per 1 juta token input, tersedia di Google AI Studio dan Gemini for business.",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-    "outlet": "Google",
-    "hot": true
-  },
-  {
-    "src": "deepmind",
-    "cat": "model",
-    "tag": "Model",
-    "date": "2026-12-16T02:00:00+08:00",
-    "title": "Google Perkenalkan Lyria 4, Model Musik untuk Ko-Produksi dengan Musisi",
-    "sum": "Lyria 4 merencanakan lagu sebelum menghasilkannya, bisa membangun lagu dari rekaman sendiri, serta mengubah satu bagian atau instrumen tanpa mengulang dari awal. Tersedia di Google Flow Music, Google AI Studio, Gemini API, dan aplikasi Gemini.",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
-    "outlet": "Google"
-  },
-  {
-    "src": "openai",
-    "cat": "riset",
-    "tag": "Riset",
-    "date": "2026-12-16T02:00:00+08:00",
-    "title": "OpenAI Tunjukkan Teknik Eksploitasi Baru dengan GPT-6 Cyber pada Celah NGINX",
-    "sum": "Dalam uji terhadap celah HTTP/2 di NGINX, GPT-6 Cyber mencapai eksekusi kode di setiap percobaan pada kondisi saat exploit konvensional terus gagal. OpenAI menyarankan tim keamanan meninjau ulang cara menilai tingkat eksploitasi celah.",
-    "url": "https://openai.com/index/dynamic-weird-machine-programming",
-    "outlet": "OpenAI"
-  },
-  {
-    "src": "deepmind",
-    "cat": "produk",
-    "tag": "Produk",
-    "date": "2026-12-16T02:00:00+08:00",
-    "title": "Google Flow Dapat Agen Kreatif Baru untuk Video Multi-Adegan",
-    "sum": "Agen Flow yang didesain ulang membantu merencanakan, membuat, dan menyunting video multi-adegan hingga 60 detik dalam satu percakapan. Akses awal dibuka untuk pelanggan Google AI Ultra yang memenuhi syarat di web desktop.",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-    "outlet": "Google"
   }
 ];
 
 const TIMELINE = [
   {
-    "date": "2026-12-18T02:00:31+08:00",
-    "title": "Meta Buka Muse Realtime Voice untuk Pengembang",
-    "url": "https://research.meta.ai/blog/muse-realtime-voice",
-    "desc": "Model speech-to-speech di balik suara Muse kini tersedia lewat Meta Model API."
+    "date": "2026-12-20T09:19:35+08:00",
+    "title": "OpenAI Rilis Manuskrip Klaim Bukti Birch dan Swinnerton-Dyer",
+    "url": "https://github.com/openai/math/blob/main/history.md",
+    "outlet": "GitHub",
+    "desc": "Empat manuskrip bertanggal 19 Desember 2026 mencakup kasus rank konjektur itu untuk kurva eliptik atas bilangan rasional."
   },
   {
-    "date": "2026-12-18T02:00:08+08:00",
-    "title": "Claude Dapat Quick Write dan Terjemahan Langsung",
-    "url": "https://claude.com/resources/articles/talk-instead-of-type",
-    "outlet": "Claude",
-    "desc": "Quick write memungkinkan dikte di hampir semua aplikasi desktop."
+    "date": "2026-12-19T13:34:03+08:00",
+    "title": "Google Cloud Perkenalkan SpannerCG",
+    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+    "outlet": "Google Cloud",
+    "desc": "Alat graf kode open-source ini ditujukan agar agen coding memakai lebih sedikit token."
   },
   {
-    "date": "2026-12-18T01:00:00+08:00",
-    "title": "Anthropic Luncurkan Claude Conjectures",
-    "url": "https://www.anthropic.com/conjectures",
-    "desc": "Katalog terbuka dugaan temuan biologi dari agen Claude, disertai hibah hingga $100 juta."
+    "date": "2026-12-19T05:05:38+08:00",
+    "title": "Meta Rilis Muse Glimmer 1.5",
+    "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+    "desc": "Model terbuka 30 miliar parameter untuk tugas agen dan coding di perangkat lokal."
   },
   {
-    "date": "2026-12-18T01:00:00+08:00",
-    "title": "Google DeepMind Rilis EmbeddingGemma for Biomedicine",
-    "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
-    "outlet": "Google",
-    "desc": "Model embedding terbuka yang menyatukan citra medis, teks klinis, dan data sel tunggal."
+    "date": "2026-12-19T04:00:47+08:00",
+    "title": "Meta Rangkum Sorotan 2026",
+    "url": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/",
+    "desc": "Ringkasan mencakup peluncuran Muse dan kacamata AI."
   },
   {
-    "date": "2026-12-18T00:00:00+08:00",
-    "title": "Google perkenalkan Gemini Helium untuk tugas AI bervolume tinggi",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-    "desc": "Google menargetkan pemrosesan tugas bervolume tinggi dengan latensi dan biaya yang lebih rendah."
+    "date": "2026-12-18T17:59:28+08:00",
+    "title": "Anthropic Perluas Pembatasan Claude untuk Riset Pretraining",
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "desc": "Mulai model Opus berikutnya, riset pretraining model bahasa besar akan diblokir."
   },
   {
-    "date": "2026-12-18T00:00:00+08:00",
-    "title": "GPT-Live-1.2 bisa melihat, mendengar, dan berbicara bersamaan",
-    "desc": "OpenAI memperkenalkan model suara yang juga memproses video langsung.",
-    "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    "date": "2026-12-18T16:00:00+08:00",
+    "title": "NVIDIA Perkenalkan Nemotron-Labs Cascade-3",
+    "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+    "desc": "Model Mixture-of-Experts terbuka 30 miliar parameter untuk coding agentik."
   },
   {
-    "date": "2026-12-18T00:00:00+08:00",
-    "title": "OpenAI perkenalkan ChatGPT for Marketing",
-    "desc": "Plugin Marketing menghubungkan ChatGPT dengan alat kerja tim dan memakai konteks seperti panduan merek, riset pelanggan, dan kampanye lama.",
-    "url": "https://openai.com/index/market-beyond-your-means/"
+    "date": "2026-12-18T15:26:55+08:00",
+    "title": "DeepSeek Buka Cabang vnext 3FS",
+    "url": "https://github.com/deepseek-ai/3FS/tree/vnext",
+    "outlet": "GitHub",
+    "desc": "Cabang vnext menambah erasure coding dan klien KVCache khusus."
   }
 ];
