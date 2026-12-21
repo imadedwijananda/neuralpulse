@@ -113,6 +113,33 @@ for (const item of [...NEWS,...FEATURED,...TIMELINE,...TICKER]) {
 }
 if (!entries.size) throw new Error('Tidak ada artikel untuk dibangun.');
 const articles = [...entries.values()].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date) || a.route.localeCompare(b.route));
+function articleBody(a) {
+  const pending = new Map();
+  for (const entry of a.bodyLinks || []) {
+    const href = entry.story ? entries.get(sourceUrl(entry.story)?.href)?.route : sourceUrl(entry.url)?.href;
+    if (!href || href === a.route || href === a.source.href) throw new Error('Tautan isi tidak valid: ' + entry.text);
+    pending.set(entry.text, href);
+  }
+  function inline(text) {
+    let result = '';
+    for (let at = 0; at < text.length;) {
+      let next = null;
+      for (const [label, href] of pending) {
+        const position = text.indexOf(label, at);
+        if (position >= 0 && (!next || position < next.position || position === next.position && label.length > next.label.length)) next = {position, label, href};
+      }
+      if (!next) return result + html(text.slice(at));
+      result += html(text.slice(at, next.position)) + '<a class="reading-inline-link" href="' + html(next.href) + '">' + html(next.label) + '</a>';
+      pending.delete(next.label);
+      at = next.position + next.label.length;
+    }
+    return result;
+  }
+  const lead = '<p class="reading-lead">' + inline(a.summary) + '</p>';
+  const body = a.paragraphs.map((p,i) => (a.subheads?.[i] ? '<h2>' + html(a.subheads[i]) + '</h2>' : '') + '<p>' + inline(p) + '</p>').join('');
+  if (pending.size) throw new Error('Anchor tidak ditemukan di teks: ' + [...pending.keys()].join(', '));
+  return lead + body;
+}
 const link = a => `<li><a href="${html(a.route)}">${html(a.title)}</a><span>${html(a.category)} · ${html(dateLabel(a.date))}</span></li>`;
 
 fs.rmSync(out,{recursive:true,force:true});
@@ -126,7 +153,7 @@ for (const a of articles) {
 <article class="reading-card">
 <header><p class="reading-category">${html(a.category)}</p><h1>${html(a.title)}</h1>
 <p class="reading-meta">Tanggal sumber: <time datetime="${html(a.date)}">${html(dateLabel(a.date))}</time></p></header>
-<div class="reading-body"><p class="reading-lead">${html(a.summary)}</p>${a.paragraphs.map(p=>'<p>'+html(p)+'</p>').join('')}</div>
+<div class="reading-body">${articleBody(a)}</div>
 <footer class="reading-source">
 <h2>Sumber asli</h2><p>Artikel ini dirangkum oleh Neural Pulse. Baca laporan atau pengumuman lengkap di situs sumber.</p>
 <a class="reading-cta" href="${html(a.source.href)}" target="_blank" rel="noopener noreferrer">Baca sumber asli: ${html(a.outlet)} <span aria-hidden="true">↗</span></a>

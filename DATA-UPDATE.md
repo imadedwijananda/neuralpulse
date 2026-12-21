@@ -26,7 +26,9 @@ NEWS, TICKER, dan TIMELINE diurutkan otomatis dari tanggal terbaru, jadi posisi 
 
 - `date`: wajib date-time lengkap dengan zona waktu, misalnya `'2026-12-14T06:00:00+08:00'` (WITA = `+08:00`). Pakai jam terbit asli dari sumber resmi. Kalau jam tidak diketahui, pakai `T00:00:00` di hari terbit dan jangan menebak jam. Tanggal polos `'2026-12-14'` masih bisa ditampilkan, tapi ditolak validator. Tanggal lebih dari 1 jam di masa depan juga ditolak.
 - `src`: salah satu kunci `SOURCES` (openai, anthropic, deepmind, deepseek, moonshot, meta, xai, mistral, nvidia).
-- `body` (NEWS, opsional): 1–8 paragraf polos berisi konteks atau penjelasan faktual tambahan. Bila belum ada, halaman memakai `sum`, tanpa teks pengisi.
+- `body` (NEWS): artikel baru ditargetkan **sekitar 700 kata** (650–750 kata termasuk `sum` dan subjudul), dalam 1–8 paragraf polos, maksimal 1.200 karakter per paragraf. Tambahkan nilai guna dengan konteks, contoh praktis, batas klaim, dan implikasi bagi pembaca. Ini standar redaksi, bukan syarat ranking Google. Jika sumber tidak mendukung pembahasan yang bermanfaat, jangan mengarang atau mengulur isi; pilih berita lain. Entri arsip yang belum punya `body` tetap tampil dengan `sum`.
+- `subheads` (NEWS, opsional): array teks polos dengan panjang sama seperti `body`. Isi judul bila perlu di atas paragraf pada posisi yang sama, gunakan string kosong pada posisi lain.
+- `bodyLinks` (NEWS, opsional): array `{text, url}` untuk referensi eksternal resmi atau `{text, story}` untuk artikel terkait Neural Pulse. `text` harus cocok persis dengan frasa di `sum` atau `body`; cukup tautkan kemunculan pertama. `url` harus HTTPS ke referensi yang spesifik dan diketahui valid. Untuk `story` masukkan URL sumber persis dari entri lain di NEWS agar build mengubahnya menjadi permalink Neural Pulse. Gunakan anchor deskriptif dan hanya tautkan yang membantu pembaca. Tautan sumber utama tetap tampil di akhir artikel; jangan ulangi di isi.
 - `publishedAt` (NEWS, opsional): waktu terbit di Neural Pulse bila diketahui, bukan waktu terbit sumber.
 - `cat` (NEWS): `model`, `riset`, `produk`, atau `policy`.
 - `tag`: label kecil di kartu, misalnya Baru, Model, Riset, Sains, Produk, Policy, Infrastruktur.
@@ -56,7 +58,7 @@ NEWS, TICKER, dan TIMELINE diurutkan otomatis dari tanggal terbaru, jadi posisi 
 
 3. Kalau beritanya besar, tambahkan juga ke `TICKER` (satu kalimat pendek dengan `date` yang sama) dan `TIMELINE` (date, title, desc satu kalimat).
 4. Ganti isi `FEATURED` kalau ada berita yang lebih layak jadi sorotan. Hero tidak perlu disentuh, lihat bagian "Hero otomatis".
-5. Pertahankan semua NEWS lama. Pangkas TIMELINE ke 7 dan TICKER ke 12; keduanya harus merujuk menggunakan URL sumber yang sama dengan item berita.
+5. Pertahankan semua NEWS lama. Saat memperluas artikel lama, pertahankan URL, tanggal sumber, dan identitas beritanya. Pangkas TIMELINE ke 7 dan TICKER ke 12; keduanya harus merujuk menggunakan URL sumber yang sama dengan item berita.
 6. Ubah `LAST_UPDATED` ke waktu sekarang, misalnya `'2026-12-15T06:00:00+08:00'`.
 
 ## Aturan isi

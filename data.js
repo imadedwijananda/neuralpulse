@@ -265,7 +265,41 @@ const NEWS = [
     "title": "Google Cloud perkenalkan SpannerCG untuk menekan pemakaian token agen coding",
     "sum": "SpannerCG adalah pengindeks graf kode open-source dan alat MCP. Google mengatakan, berdasarkan benchmark pada repositori besar dengan banyak berkas, agen coding yang memakainya dapat memakai hingga 50% lebih sedikit token dan melakukan hingga 65% lebih sedikit panggilan alat.",
     "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
-    "outlet": "Google Cloud"
+    "outlet": "Google Cloud",
+    "body": [
+      "Bayangkan tim ingin mengubah satu kolom pada halaman pembayaran. Sebelum menyentuh kode, agen perlu menemukan tempat nilai itu dibaca, komponen mana yang menampilkannya, dan pengujian apa yang harus dijalankan. Pada proyek kecil, pencarian teks mungkin cukup. Pada repositori besar, nama yang sama bisa muncul di banyak berkas dengan fungsi berbeda. Agen lalu membuka berkas satu per satu, membawa potongan yang belum tentu relevan ke percakapan, dan mengulang proses ketika petunjuk pertama tidak mengarah ke jawaban.",
+      "SpannerCG memberi agen pilihan lain: menelusuri hubungan antarbagiannya, bukan hanya mencari kecocokan kata. Bayangkan sebuah peta yang menunjukkan fungsi mana yang memanggil fungsi lain. Saat satu fungsi hendak diubah, agen bisa menggunakan peta untuk memilih berkas yang patut diperiksa lebih dulu. Fondasinya adalah Spanner Graph. Menurut Google, berkas kode tetap berada di lingkungan pengguna, sedangkan metadata hubungan kode disimpan pada instans Spanner privat. Itu bukan berarti penggunaan model dan kebijakan pengiriman konteks tidak perlu diperiksa.",
+      "Perbedaan berikutnya ada pada cara agen menerima informasi. Melalui Model Context Protocol, atau MCP, agen meminta alat yang terhubung untuk menjawab pertanyaan tertentu. Ini bukan model AI baru dan tidak otomatis membuat jawaban akhir lebih akurat. Agen tetap harus membaca implementasi yang relevan, memahami maksud perubahan, dan menjalankan pengujian. Bahasan Neural Pulse soal dukungan skills di Claude Code memberi contoh lain dari ekosistem MCP: satu integrasi membantu menemukan konteks, sementara integrasi lain dapat menyediakan instruksi kerja.",
+      "Dalam pengujian yang dijelaskan Google, pemakaian token turun hingga 50 persen dan jumlah panggilan alat turun hingga 65 persen untuk repositori besar dengan banyak berkas. Kata “hingga” penting: angka itu tidak menunjukkan rata-rata seluruh jenis tugas dan tidak menjanjikan hasil yang sama pada repositori lain. Lebih sedikit panggilan alat juga tidak otomatis berarti tagihan turun dengan persentase yang sama. Perhitungan biaya tetap bergantung pada layanan model, cara harga token diterapkan, serta biaya menjalankan dan memelihara indeks.",
+      "Ada juga perbedaan antara mengurangi pencarian dan mengurangi kesalahan. Jika peta membantu agen segera menemukan modul yang tepat, waktu yang dihemat bisa berarti. Namun sebuah indeks tidak menggantikan pengujian terhadap perilaku aplikasi. Misalnya, perubahan pada format harga bisa lolos ketika hanya dilihat dari hubungan di kode, tetapi masih menghasilkan format yang salah untuk wilayah tertentu. Ukur keberhasilan dari perubahan yang benar, bukan dari jumlah berkas yang dibaca atau panjang jawaban agen.",
+      "Mulailah dari satu pekerjaan yang berulang: misalnya melacak siapa yang membaca sebuah konfigurasi, atau mencari bagian aplikasi yang ikut terdampak jika satu fungsi diubah. Pilih beberapa tugas sejenis, jalankan dengan model dan repositori yang sama, lalu bandingkan alur dengan dan tanpa indeks. Gunakan kondisi pengujian yang setara. Catat token, durasi, jumlah berkas yang diperiksa, serta apakah tes yang relevan lulus. Dengan begitu, penghematan tidak tertukar dengan efek agen yang kebetulan mendapat tugas lebih sederhana.",
+      "Sebelum memperluas pemakaian, tentukan juga siapa yang merawat indeks dan kapan ia perlu disegarkan. Peta yang tertinggal dari perubahan kode bisa membuat hasil pencarian tidak lengkap. Untuk tim kecil, waktu menyiapkan layanan baru bisa melebihi manfaat yang didapat dari beberapa pencarian cepat. Untuk tim yang sering mengubah bagian kode lintas modul, percobaan terukur lebih masuk akal. Nilai tambahnya bukan karena agen bisa membuka lebih banyak berkas, melainkan karena ia lebih cepat tahu berkas mana yang layak dibuka. Sebagai contoh, tim yang menangani beberapa aplikasi bisa memulai dari repositori yang paling sering membutuhkan penelusuran lintas modul, bukan yang ukurannya paling besar di penyimpanan. Banyaknya data belum tentu menunjukkan banyaknya waktu yang terbuang. Sebaliknya, satu modul yang dipakai berulang di berbagai bagian produk bisa memberi contoh lebih baik untuk menilai apakah peta tersebut menemukan hubungan yang sebelumnya sering terlewat oleh tim.",
+      "Pertanyaan praktisnya: seberapa sering agen menghabiskan waktu sebelum mulai bekerja? Jika hambatan terbesar ada pada pencarian, alat ini layak dibandingkan dengan pencarian biasa. Jika yang lambat adalah desain, peninjauan, atau pengujian, peta kode mungkin tidak menyelesaikan masalah utama. Ukur dulu bagian mana yang mahal; baru putuskan apakah indeks tambahan sepadan dengan waktu dan ongkosnya."
+    ],
+    "subheads": [
+      "Saat agen lebih sibuk mencari daripada menulis",
+      "Apa yang ditambahkan oleh SpannerCG",
+      "",
+      "Cara membaca klaim penghematan token",
+      "",
+      "Kapan masuk akal untuk dicoba?",
+      "",
+      ""
+    ],
+    "bodyLinks": [
+      {
+        "text": "Spanner Graph",
+        "url": "https://cloud.google.com/spanner/docs/graph/overview"
+      },
+      {
+        "text": "Model Context Protocol",
+        "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+      },
+      {
+        "text": "dukungan skills di Claude Code",
+        "story": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+      }
+    ]
   },
   {
     "src": "meta",
@@ -285,7 +319,45 @@ const NEWS = [
     "title": "Claude Code 2.1.353 Resmikan Dukungan Skills dari Server MCP",
     "sum": "Anthropic membuka dukungan skills dari server MCP untuk penggunaan umum. Versi ini juga memperbaiki regresi pada pengaturan sandbox terkelola yang bisa memblokir seluruh situs di macOS.",
     "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
-    "outlet": "GitHub"
+    "outlet": "GitHub",
+    "body": [
+      "Jika tim sudah memakai Claude Code, bayangkan ada dua kebutuhan yang berbeda. Pertama, agen perlu mengikuti cara kerja tim, misalnya urutan memeriksa perubahan sebelum membuka pull request. Kedua, agen mungkin perlu mengambil informasi dari layanan lain, seperti daftar tiket atau dokumentasi internal. Sebuah skill dapat menjelaskan cara mengerjakan tugas. Sebuah alat yang terhubung bisa menyediakan data atau tindakan untuk tugas tersebut. Dalam praktiknya keduanya dapat dipakai bersama, tetapi adanya salah satu tidak otomatis memberi agen kemampuan yang lain.",
+      "Pada Claude Code 2.1.353, dukungan untuk skills yang disediakan server MCP tersedia secara umum, menurut catatan rilis Anthropic. Model Context Protocol sendiri adalah cara sebuah aplikasi AI berkomunikasi dengan sistem atau alat lain melalui antarmuka yang disepakati. Dalam konteks ini, server juga bisa menjadi tempat asal sebuah skill. Pembaruan itu berguna bagi tim yang sudah punya alasan untuk membagikan cara kerja dari satu sumber, alih-alih mengandalkan setiap anggota untuk menyalin instruksi yang sama ke proyeknya.",
+      "Bayangkan tim memelihara situs berita, halaman pendaftaran, dan dashboard internal. Ketiganya punya pengujian yang berbeda, tetapi tim ingin laporan review mengikuti pola yang sama: ringkas apa yang berubah, sebutkan pengujian yang benar-benar dijalankan, dan tulis apa yang belum bisa dipastikan. Jika pola itu dikelola sebagai sebuah skill bersama, tim punya satu acuan untuk cara menulis hasil review. Detail seperti perintah tes atau aturan rilis per proyek tetap bisa mengikuti dokumentasi masing-masing.",
+      "Bandingkan dengan graf kode SpannerCG, yang membantu agen mencari hubungan antarfungsi dan memilih berkas yang perlu diperiksa. Graf kode memberi petunjuk tentang letak konteks. Skill review memberi petunjuk tentang bagaimana konteks itu ditinjau. Jika tim belum punya masalah dengan pencarian kode, memasang alat baru belum tentu perlu. Sebaliknya, jika setiap orang meninjau perubahan dengan aturan berbeda, menyepakati checklist yang ringkas mungkin memberi manfaat lebih besar daripada menambah kemampuan pencarian.",
+      "Periksa siapa yang mengelola server dan instruksi apa yang sebenarnya dibagikan. Pertimbangkan apakah sebuah skill cukup membaca informasi, atau juga mengarahkan agen memakai alat yang dapat menulis data. Mulailah dengan skenario terbatas tanpa melibatkan produksi. Pakai perubahan latihan dengan hasil yang sudah diketahui, lalu lihat apakah Claude Code mengikuti alur yang diharapkan, menyebutkan batas pemeriksaannya, dan meminta persetujuan saat diperlukan. Panduan koneksi MCP dan panduan skills resmi membantu membedakan konfigurasi server dari isi instruksi.",
+      "Jangan menganggap label “tersedia secara umum” berarti semua server punya skill, setiap workspace sudah mengizinkannya, atau setiap anggota tim mendapat bagian yang sama secara otomatis. Itu bergantung pada pengaturan yang dipakai. Mulai dari satu server dan satu tugas yang mudah ditinjau. Jika hasilnya tidak sesuai, pisahkan apakah masalahnya ada pada koneksi server, isi skill, atau kebiasaan kerja yang sejak awal belum disepakati. Dengan begitu, tim bisa memperbaiki penyebabnya tanpa memperluas akses yang belum diperlukan.",
+      "Rilis ini juga mencatat perbaikan untuk regresi pada pengaturan sandbox terkelola di macOS yang dapat menyebabkan semua situs terblokir. Ini berbeda dari dukungan skills MCP. Jika gejala yang dialami adalah koneksi yang tiba-tiba terhambat, cek versi dan kebijakan sandbox yang berlaku sebelum menganggap server MCP rusak. Perbaikan tersebut bukan alasan untuk melonggarkan aturan akses. Uji kembali alur yang terdampak setelah pembaruan, dan pastikan batas akses yang memang dibutuhkan tim tetap berlaku.",
+      "Langkah pertama yang paling masuk akal: pilih satu proses yang sudah dipahami tim, dokumentasikan hasil yang diharapkan, lalu bandingkan cara kerja sebelum dan sesudah memakai skill bersama. Kalau manfaatnya hanya memindahkan instruksi ke tempat lain, perubahan tersebut belum tentu layak. Kalau review jadi lebih konsisten dan anggota baru tidak perlu menebak cara kerja tim, barulah ada alasan kuat untuk menerapkannya ke proyek lain. Contoh tanda keberhasilan yang bisa dilihat: dua orang menguji perubahan sederhana yang sama, lalu menerima laporan dengan susunan yang seragam. Lebih penting lagi, keduanya masih bisa membedakan pemeriksaan yang benar-benar dijalankan dari saran pemeriksaan yang belum dilakukan. Bila laporan menyebut pengujian yang tidak pernah dijalankan, cek ulang instruksinya. Itu temuan yang lebih berguna daripada sekadar melihat apakah nama skill muncul saat agen mulai bekerja. Dokumentasikan hasilnya sebagai acuan sebelum memasang di tempat lain pula."
+    ],
+    "subheads": [
+      "Bedakan skills dan alat sebelum memasangnya",
+      "",
+      "Contoh: standar review untuk beberapa proyek",
+      "",
+      "Yang perlu dicek sebelum memakai server MCP",
+      "",
+      "Perbaikan lain di versi yang sama",
+      ""
+    ],
+    "bodyLinks": [
+      {
+        "text": "Model Context Protocol",
+        "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+      },
+      {
+        "text": "graf kode SpannerCG",
+        "story": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+      },
+      {
+        "text": "Panduan koneksi MCP",
+        "url": "https://code.claude.com/docs/en/mcp"
+      },
+      {
+        "text": "panduan skills resmi",
+        "url": "https://code.claude.com/docs/en/skills"
+      }
+    ]
   },
   {
     "src": "meta",

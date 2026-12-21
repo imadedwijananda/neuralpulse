@@ -180,8 +180,35 @@ newsItems.forEach((n, i) => {
     if (!Array.isArray(n.body) || !n.body.length || n.body.length > 8) err(w + '.body', 'isi 1–8 paragraf polos');
     else n.body.forEach((paragraph, j) => str(w + '.body[' + j + ']', { paragraph }, 'paragraph', { max: 1200 }));
   }
+  if (n.subheads !== undefined) {
+    if (!Array.isArray(n.subheads) || !Array.isArray(n.body) || n.subheads.length !== n.body.length) err(w + '.subheads', 'samakan jumlah posisi dengan body');
+    else n.subheads.forEach((heading,j) => { if (heading !== '') str(w + '.subheads[' + j + ']', {heading}, 'heading', {max:100}); });
+  }
+  if (n.bodyLinks !== undefined) {
+    if (!Array.isArray(n.bodyLinks) || n.bodyLinks.length > 12) err(w + '.bodyLinks', 'harus array dengan maksimal 12 tautan');
+    else {
+      const used = new Set();
+      const prose = [n.sum, ...(Array.isArray(n.body) ? n.body : [])];
+      n.bodyLinks.forEach((l,j) => {
+        const p = w + '.bodyLinks[' + j + ']';
+        if (!isObj(l)) { err(p, 'harus objek'); return; }
+        str(p, l, 'text', {max:100});
+        if (typeof l.text !== 'string' || !l.text.trim() || !prose.some(part => typeof part === 'string' && part.includes(l.text)) || used.has(l.text)) err(p, 'anchor harus unik, tidak kosong, dan cocok persis dengan teks');
+        used.add(l.text);
+        if ((l.url !== undefined) === (l.story !== undefined)) err(p, 'pilih tepat satu: url eksternal atau story internal');
+        else if (l.story !== undefined) {
+          url(p,l,'story','article');
+          if (l.story === n.url || !newsItems.some(item => item.url === l.story)) err(p, 'story harus menunjuk URL sumber dari entri NEWS lain');
+        } else {
+          url(p,l,'url','article');
+          if (l.url === n.url) err(p, 'tautan sumber utama sudah tampil di akhir artikel');
+        }
+        known(p,l,['text','url','story']);
+      });
+    }
+  }
   if (n.publishedAt !== undefined) iso(w, n, 'publishedAt');
-  known(w, n, ['src', 'cat', 'tag', 'date', 'title', 'sum', 'url', 'hot', 'outlet', 'body', 'publishedAt']);
+  known(w, n, ['src', 'cat', 'tag', 'date', 'title', 'sum', 'url', 'hot', 'outlet', 'body', 'subheads', 'bodyLinks', 'publishedAt']);
 });
 if (Array.isArray(D.NEWS) && D.NEWS.length < 18) warn('NEWS', 'hanya ' + D.NEWS.length + ' item; simpan 18-24 terbaru');
 const seen = new Map();
