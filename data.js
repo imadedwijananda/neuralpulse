@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = '2026-12-21T06:37:53+08:00';
+const LAST_UPDATED = '2026-12-22T06:33:35+08:00';
 
 const SOURCES = {
   "openai": {
@@ -246,6 +246,52 @@ const FEATURED = [
 ];
 
 const NEWS = [
+  {
+    "src": "mistral",
+    "cat": "model",
+    "tag": "Model",
+    "date": "2026-12-21T00:00:00+08:00",
+    "title": "Mistral Buka Pratinjau Voxtral 3.1: Empat Model untuk Transkripsi dan Suara AI",
+    "sum": "Mistral mengumumkan pratinjau publik Voxtral 3.1 pada 21 Desember 2026 melalui API dan AI Studio. Tiga model mengubah ucapan menjadi teks, satu lagi membaca teks menjadi suara. Perbedaan itu menentukan model mana yang masuk akal untuk notulen, subtitle, atau asisten telepon.",
+    "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+    "subheads": [
+      "Pilih berdasarkan bahan yang masuk",
+      "Kapan transkripsi langsung berguna?",
+      "Apa yang dikerjakan model pembaca teks?",
+      "Hitung biaya sesuai satuannya",
+      "Saat percakapan memakai lebih dari satu bahasa",
+      "Uji dengan rekaman Indonesia yang nyata",
+      "Jangan langsung mengganti alur produksi"
+    ],
+    "body": [
+      "Kalau bahan awalnya rekaman rapat, wawancara, atau podcast, pilih salah satu dari dua model transkripsi berkas: Voxtral Mini Transcribe 3.1 atau Small Transcribe 3.1. Di sini, transkripsi berkas berarti audio sudah tersedia sebelum diproses, bukan berarti modelnya berjalan tanpa internet. Keduanya mendukung 54 bahasa menurut Mistral dan bisa menandai pergantian pembicara. Ini berguna ketika editor perlu membedakan suara pewawancara dari narasumber. Mistral memosisikan varian Small sebagai pilihan dengan akurasi tertinggi dalam jajaran ini, tetapi hasilnya tetap perlu dicek pada jenis rekaman yang biasa dipakai tim.",
+      "Untuk teks yang harus muncul selagi orang berbicara, ada Voxtral Mini Transcribe Realtime 3.1. Contohnya, operator telepon bisa membaca teks sementara pelanggan menjelaskan masalahnya. Mistral mencantumkan dukungan untuk 46 bahasa dan dialek serta latensi model di bawah 500 milidetik. Angka itu bukan jaminan bahwa seluruh aplikasi merespons dalam setengah detik: mikrofon, koneksi, dan langkah yang dijalankan aplikasi setelah menerima teks juga ikut menentukan. Model ini punya deteksi akhir giliran bicara, fitur yang penting agar sistem tidak memotong orang yang hanya berhenti sejenak untuk berpikir.",
+      "Voxtral Mini TTS 3.1 bergerak ke arah sebaliknya. Masukannya teks, keluarannya audio. Mistral mencatat 39 bahasa, lebih dari 50 dialek, dan 43 suara bawaan. Untuk media lokal, skenario sederhananya adalah membuat versi audio sebuah artikel, bukan menyalin suara narasumber. Editor bisa mulai dari suara bawaan, lalu memeriksa pelafalan nama orang, nama tempat, dan singkatan sebelum audio ditayangkan. Bila sebuah produk juga perlu menyimak dan menjawab, TTS hanya menangani bagian berbicara; ia tidak dengan sendirinya memahami percakapan. Itu bedanya dengan rancangan percakapan dua arah yang dibahas dalam liputan Gemini Live Duplex 1.",
+      "Tarif pratinjau yang diumumkan Mistral untuk transkripsi adalah US$0,0035 per menit untuk Mini, US$0,004 per menit untuk Small, dan US$0,008 per menit untuk Realtime. Sebagai ilustrasi, 10 jam audio setara 600 menit: sekitar US$2,10 dengan Mini, US$2,40 dengan Small, atau US$4,80 dengan Realtime, sebelum biaya lain. Untuk pembaca teks, satuannya berbeda: US$13 per satu juta karakter. Jadi jangan membandingkan angka TTS langsung dengan harga per menit rekaman. Dalam anggaran nyata, masukkan juga waktu staf untuk mengoreksi naskah, penyimpanan audio, dan kemungkinan pemrosesan ulang.",
+      "Satu perubahan yang bisa membantu tim di Indonesia adalah pilihan untuk memberi model daftar dua sampai lima bahasa yang mungkin terdengar. Misalnya, siapkan daftar Indonesia dan Inggris untuk percakapan yang sering mencampur keduanya, jika keduanya didukung oleh varian yang dipilih. Jangan mengunci daftar itu untuk semua panggilan: tamu bisa memakai bahasa lain, dan masukan yang terlalu sempit bisa menyulitkan penilaian. Bandingkan hasil dengan dan tanpa daftar bahasa sebelum menjadikannya pengaturan bawaan.",
+      "Jangan menilai model hanya dari satu contoh suara jernih. Ambil, misalnya, lima rekaman dengan izin yang mewakili pekerjaan sehari-hari: obrolan di ruangan tenang, panggilan dengan sinyal buruk, diskusi banyak orang, percakapan beraksen daerah, dan rapat yang berganti antara bahasa Indonesia dan Inggris. Buat teks acuan singkat untuk tiap contoh. Saat membandingkan Mini dan Small, catat bukan hanya kata yang salah, tetapi juga nama, angka, tanggal, dan siapa yang mengucapkannya. Satu nomor pesanan yang keliru bisa lebih mahal daripada beberapa kata pengisi yang terlewat.",
+      "Untuk tim yang sudah punya alur subtitle atau notulen, pendekatan yang masuk akal adalah menjalankan uji berdampingan tanpa menyalurkan hasil otomatis ke pelanggan. Mulai dengan Mini untuk pekerjaan berkas, lalu bandingkan Small pada bagian yang paling banyak dikoreksi. Jika kebutuhan sebenarnya adalah caption langsung, ukur waktu dari ucapan sampai teks terlihat, bukan sekadar angka pada halaman model. Pastikan juga rekaman yang dikirim ke layanan boleh diproses sesuai kebijakan tim. Pada tahap pratinjau ini, keputusan yang paling berguna bukan memilih model dengan nama terbesar, tetapi memilih alat yang mengurangi waktu koreksi tanpa membuat kesalahan penting lebih sulit ditemukan."
+    ],
+    "bodyLinks": [
+      {
+        "text": "Voxtral Mini Transcribe 3.1",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-1"
+      },
+      {
+        "text": "Small Transcribe 3.1",
+        "url": "https://docs.mistral.ai/models/voxtral-small-transcribe-3-1"
+      },
+      {
+        "text": "Voxtral Mini Transcribe Realtime 3.1",
+        "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1"
+      },
+      {
+        "text": "liputan Gemini Live Duplex 1",
+        "story": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+      }
+    ],
+    "publishedAt": "2026-12-22T06:33:35+08:00"
+  },
   {
     "src": "openai",
     "cat": "riset",
