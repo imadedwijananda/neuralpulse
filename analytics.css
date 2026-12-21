@@ -1,0 +1,9 @@
+.np-analytics[hidden],.np-analytics-preferences[hidden]{display:none!important}
+.np-analytics{position:fixed;z-index:100;inset:auto 14px 14px auto;width:min(360px,calc(100% - 28px));padding:16px;border-radius:14px;background:#141a18;border:1px solid #446155;color:#f2fbf6;box-shadow:0 10px 34px #0008;font-size:14px;line-height:1.5}
+.np-analytics h2{font-size:16px;margin:0 0 5px}
+.np-analytics p{margin:0 0 12px}
+.np-analytics-actions{display:flex;flex-wrap:wrap;gap:8px}
+.np-analytics button{padding:8px 11px;border:1px solid #7aa693;border-radius:8px;background:#17211d;color:#f2fbf6;font:inherit;cursor:pointer}
+.np-analytics button[data-analytics-allow]{background:#a2f1c9;color:#12241b}
+.np-analytics-preferences{background:transparent;color:inherit;border:0;text-decoration:underline;cursor:pointer;font:inherit}
+.np-analytics button:focus-visible,.np-analytics-preferences:focus-visible{outline:2px solid #a2f1c9;outline-offset:3px}

@@ -13,6 +13,15 @@ const categories = { model: 'Model AI', riset: 'Riset', produk: 'Produk', policy
 const html = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const dateLabel = iso => new Intl.DateTimeFormat('id-ID', {day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Makassar'}).format(new Date(iso));
+const analyticsHead = '<link rel="stylesheet" href="/analytics.css"><script src="/analytics.js" defer></script>';
+const analyticsBody = `<div class="analytics-controls" style="text-align:center;padding:0 16px 20px">
+<button type="button" class="np-analytics-preferences" data-analytics-preferences aria-controls="analytics-choice" aria-expanded="false" hidden>Preferensi analitik</button>
+</div>
+<aside id="analytics-choice" class="np-analytics" aria-label="Pilihan analitik" hidden>
+<h2>Analitik situs</h2>
+<p>Izinkan Google Analytics untuk membantu kami memahami kunjungan dan artikel yang dibaca. Ini opsional. Pilihan dapat diubah di bagian bawah halaman.</p>
+<div class="np-analytics-actions"><button type="button" data-analytics-deny>Tolak</button><button type="button" data-analytics-allow>Izinkan analitik</button></div>
+</aside>`;
 const clipping = s => s.length <= 158 ? s : s.slice(0, 155).replace(/\s+\S*$/, '') + '…';
 
 function sourceUrl(input) {
@@ -64,6 +73,7 @@ function page({ title, description, route, main, article }) {
 <link rel="alternate" type="application/rss+xml" title="Neural Pulse · Ringkasan Berita AI" href="/api/newsletter-feed">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/article.css">
+${analyticsHead}
 ${structured ? '<script type="application/ld+json">' + json(structured) + '</script>' : ''}
 </head>
 <body class="reading-page">
@@ -73,6 +83,7 @@ ${structured ? '<script type="application/ld+json">' + json(structured) + '</scr
 </div></header>
 <main class="reading-wrap reading-main">${main}</main>
 <footer class="reading-footer"><div class="reading-wrap"><a href="/">Neural Pulse</a><span>Portal berita AI dalam bahasa Indonesia.</span></div></footer>
+${analyticsBody}
 </body></html>`;
 }
 
@@ -106,7 +117,7 @@ const link = a => `<li><a href="${html(a.route)}">${html(a.title)}</a><span>${ht
 
 fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(path.join(out,'berita'),{recursive:true});
-for (const file of ['styles.css','article.css','data.js','app.js','manifest.webmanifest','sw.js','favicon.ico','assets','icons']) {
+for (const file of ['styles.css','article.css','analytics.css','analytics.js','data.js','app.js','manifest.webmanifest','sw.js','favicon.ico','assets','icons']) {
   fs.cpSync(path.join(root,file),path.join(out,file),{recursive:true});
 }
 for (const a of articles) {
@@ -133,6 +144,8 @@ function replaceExact(s, token, replacement) {
 }
 let home = replaceExact(sourceIndex,'<!-- ARTICLE_LIST -->', `<ul class="reading-list">${articles.slice(0,12).map(link).join('')}</ul>`);
 home = replaceExact(home,'<!-- ARTICLE_ROUTE_MAP -->',`<script>window.NP_ARTICLE_ROUTES = Object.freeze(${json(linkmap)});</script>`);
+home = replaceExact(home,'<!-- ANALYTICS_HEAD -->',analyticsHead);
+home = replaceExact(home,'<!-- ANALYTICS_BODY -->',analyticsBody);
 fs.writeFileSync(path.join(out,'index.html'),home);
 const paths = ['/','/berita',...articles.map(a=>a.route)];
 fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
