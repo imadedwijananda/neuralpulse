@@ -22,6 +22,10 @@ Skema lengkap dan batas jumlah ada di komentar paling atas `data.js`. Ringkasann
 
 NEWS, TICKER, dan TIMELINE diurutkan otomatis dari tanggal terbaru, jadi posisi di file tidak masalah. FEATURED mengikuti urutan di file karena itu pilihan redaksi. Beranda membatasi jumlah yang tampil, bukan jumlah artikel yang disimpan. Jangan hapus berita lama dari NEWS: halaman dan URL-nya tetap dipakai di arsip serta sitemap.
 
+## AI Radar
+
+Halaman `/radar` memakai `NEWS` dan `SOURCES` dari sumber data yang sama dengan beranda. Tiga entri terbaru tampil di beranda, dan halaman Radar memuat hingga 60 entri terbaru. URL sumber yang sama ditampilkan sekali; jangan buat entri kedua untuk rilis yang sama hanya karena tersedia juga di kanal sosial. Tidak ada otomatisasi atau scraping media sosial tambahan.
+
 ## Format field
 
 - `date`: wajib date-time lengkap dengan zona waktu, misalnya `'2026-12-14T06:00:00+08:00'` (WITA = `+08:00`). Pakai jam terbit asli dari sumber resmi. Kalau jam tidak diketahui, pakai `T00:00:00` di hari terbit dan jangan menebak jam. Tanggal polos `'2026-12-14'` masih bisa ditampilkan, tapi ditolak validator. Tanggal lebih dari 1 jam di masa depan juga ditolak.

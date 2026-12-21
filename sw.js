@@ -4,7 +4,7 @@
    Ikon, gambar, dan font: cache-first, jadi kalau ikon atau isi /assets diganti,
    naikkan VERSION di bawah (v3 -> v4) supaya cache lama dibuang.
    Kunci cache tidak memakai query string. */
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = 'neuralpulse-' + VERSION;
 const NETWORK_TIMEOUT_MS = 6000;
 
@@ -25,7 +25,7 @@ const PRECACHE = [
 ];
 
 // Berkas yang isinya berubah tiap hari atau tiap rilis: selalu coba jaringan dulu.
-const NETWORK_FIRST_PATHS = new Set(['/', '/index.html', '/data.js', '/app.js', '/styles.css', '/article.css', '/manifest.webmanifest']);
+const NETWORK_FIRST_PATHS = new Set(['/', '/index.html', '/data.js', '/app.js', '/styles.css', '/article.css', '/radar.js', '/manifest.webmanifest']);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
