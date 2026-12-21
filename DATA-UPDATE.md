@@ -70,6 +70,19 @@ NEWS, TICKER, dan TIMELINE diurutkan otomatis dari tanggal terbaru, jadi posisi 
 - Satu berita satu entri. Jangan menulis ulang berita yang sudah ada di NEWS.
 - Jangan menyentuh struktur file, nama array, atau nama field.
 
+## Standar redaksi: utamakan pembaca
+
+Acuan: [Google Search Central: Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content). Tulis untuk pembaca Indonesia yang ingin paham berita AI, bukan untuk memenuhi kuota kata atau mengejar kata kunci.
+
+Checklist sebelum publikasi:
+
+1. **Jawab pertanyaan pembaca.** Buka dengan apa yang berubah, siapa yang terdampak, dan mengapa penting. Jelaskan istilah teknis saat pertama muncul. Gunakan judul spesifik tanpa umpan klik.
+2. **Tambahkan nilai asli.** Selain merangkum pengumuman, beri contoh penggunaan, jelaskan batas fitur atau klaim, atau bandingkan dengan konteks yang relevan. Tulis analisis sebagai analisis, bukan sebagai fakta dari sumber. Jangan mengaku sudah mencoba produk jika belum.
+3. **Periksa fakta dan tautan.** Buka sumber primer dan cocokkan nama, versi, tanggal, angka, serta syarat akses bila dibahas. Atribusikan benchmark dan klaim vendor. Jelaskan apa yang belum diketahui. Gunakan tautan internal dan eksternal hanya jika membantu pembaca; pertahankan sumber utama di akhir.
+4. **Jelaskan siapa, bagaimana, dan mengapa.** Sebutkan penulis atau pihak yang bertanggung jawab secara akurat bila artikel menampilkan kredit. Jika cara penyusunan atau penggunaan AI penting untuk menilai isi, jelaskan secara jujur. Jangan mengarang nama, kredensial, pengujian, atau peninjauan manusia.
+5. **Utamakan mutu daripada panjang dan volume.** Sekitar 700 kata adalah sasaran redaksi, bukan syarat Google. Pilih berita lain bila bahan tidak cukup untuk memberi nilai tambah. Jangan mengulang paragraf, menjejalkan kata kunci, membuat banyak halaman serupa, atau mengganti tanggal hanya agar tampak baru.
+6. **Cek hasil tayang.** Baca ulang dari awal hingga akhir, pastikan konteks cukup tanpa harus mencari penjelasan yang sama di situs lain, lalu verifikasi bahwa artikel, tautan, dan sumber berfungsi.
+
 ## Validasi sebelum push (wajib)
 
 ```bash
