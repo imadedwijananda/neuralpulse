@@ -1,8 +1,8 @@
 /* ============================================================
    Neural Pulse — DATA BERITA  (satu-satunya file yang diedit harian)
    ============================================================
-   Neural Pulse adalah kurator berita AI. Setiap berita menaut langsung
-   ke artikel sumbernya (post resmi lab, paper, atau media tepercaya).
+   Neural Pulse adalah kurator berita AI. Setiap kartu membuka artikel lokal
+   dengan tautan ke sumber asli di akhir artikel.
    Semua konten di halaman dibaca dari file ini: hero (headline otomatis),
    ticker, Sorotan Utama, Berita AI Terbaru, Dari Laboratorium Mana?,
    Kronologi, statistik, dan teks "Diperbarui" di footer.
@@ -67,7 +67,7 @@
      tag (opsional, hanya headline, default 'Headline')
      read (opsional, menit baca artikel sumber; isi hanya kalau diketahui)
 
-   NEWS  (simpan 18-24 terbaru; maks 24 tampil; hapus yang paling lama)
+   NEWS  (arsip permanen; maksimal 24 tampil di beranda; jangan hapus entri lama)
      src   salah satu kunci SOURCES (lab yang jadi topik berita)
      cat   model | riset | produk | policy
      tag   label kecil di pill (opsional; default sesuai cat).

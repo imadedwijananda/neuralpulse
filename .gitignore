@@ -8,3 +8,6 @@ node_modules/
 
 # Agent workspace data
 .workbuddy-ai/
+
+# Generated Vercel output
+/dist/

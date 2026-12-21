@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Neural Pulse — Portal Berita AI</title>
+<link rel="canonical" href="https://www.neural-pulse.my.id/">
 <meta name="description" content="Neural Pulse — sumber berita AI tercepat dan paling tepercaya. Pantau OpenAI, Anthropic, Google DeepMind, DeepSeek, Moonshot AI, dan lainnya dalam satu tempat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +21,7 @@
 <meta name="apple-mobile-web-app-title" content="Neural Pulse">
 <link rel="alternate" type="application/rss+xml" title="Neural Pulse · Ringkasan Berita AI" href="/api/newsletter-feed">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/article.css">
 </head>
 <body>
 
@@ -71,7 +73,7 @@
         <div class="eyebrow">Pilihan Redaksi</div>
         <h2 class="giant">Sorotan Utama</h2>
       </div>
-      <a href="#semua" class="read-more">Lihat semua berita &rarr;</a>
+      <a href="/berita" class="read-more">Lihat semua berita &rarr;</a>
     </div>
     <div class="featured-grid" id="featuredGrid"></div>
   </div>
@@ -92,8 +94,8 @@
         <button class="filter-btn" data-filter="policy">Policy</button>
       </div>
     </div>
-    <p class="curator-note">Neural Pulse mengkurasi berita AI dari sumber aslinya. Klik untuk membaca artikel lengkap di situs sumber.</p>
-    <div class="news-grid" id="newsGrid"></div>
+    <p class="curator-note">Baca ringkasan Neural Pulse. Tautan ke sumber asli tersedia di akhir setiap artikel.</p>
+    <div class="news-grid" id="newsGrid"><!-- ARTICLE_LIST --></div>
   </div>
 </section>
 
@@ -213,6 +215,7 @@
 </footer>
 
 <script src="data.js"></script>
+<!-- ARTICLE_ROUTE_MAP -->
 <script src="app.js"></script>
 </body>
 </html>

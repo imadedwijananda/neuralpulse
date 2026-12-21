@@ -1,0 +1,27 @@
+.reading-page{background:#0a0e10;color:#eef4f2;min-height:100vh}
+.reading-wrap{width:min(100% - 2rem,840px);margin-inline:auto}
+.reading-header{background:#0c1113;border-bottom:1px solid #25322f}
+.reading-nav{min-height:66px;display:flex;gap:12px;justify-content:space-between;align-items:center}
+.reading-nav nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end;font-size:.9rem}
+.reading-nav a,.reading-footer a,.reading-crumb a{color:#d5e6df}
+.reading-main{padding-block:32px 64px}
+.reading-crumb{display:flex;gap:10px;align-items:center;font-size:.85rem;margin-bottom:18px}
+.reading-card{border-radius:24px;background:#101719;border:1px solid #293b35;padding:clamp(20px,5vw,50px)}
+.reading-category{color:#8ff2c5;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+.reading-card h1{font-size:clamp(1.8rem,5vw,3.35rem);line-height:1.14;letter-spacing:-.035em;overflow-wrap:anywhere;margin:0 0 16px}
+.reading-meta,.reading-footer{color:#b4c6bf;font-size:.875rem}
+.reading-body{font-size:clamp(1rem,2.2vw,1.18rem);line-height:1.72;margin-top:28px;max-width:66ch}
+.reading-body p+p{margin-top:1rem}
+.reading-lead{color:#e6efeb}
+.reading-source{margin-top:36px;padding:22px 0 0;border-top:1px solid #345248}
+.reading-source h2{font-size:1.05rem;margin:0 0 10px}
+.reading-source p{color:#b4c6bf;font-size:.92rem;margin:0 0 14px}
+.reading-cta{display:inline-block;padding:12px 16px;background:#a2f1c9;color:#10251b!important;border-radius:12px;font-weight:650}
+.reading-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.reading-list li{padding:12px;border-bottom:1px solid #293b35}
+.reading-list li a{display:block;color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.reading-list li span{display:block;opacity:.75;font-size:.82rem;margin-top:5px}
+.reading-footer{padding:24px 0;border-top:1px solid #25322f}
+.reading-footer .reading-wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.reading-page :focus-visible{outline:2px solid #a2f1c9;outline-offset:4px}
+@media(max-width:420px){.reading-nav nav{gap:10px;font-size:.8rem}.reading-nav .brand{font-size:.85rem}}

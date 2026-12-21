@@ -118,9 +118,17 @@
   }
   const FALLBACK_SRC = { name: '', dot: DEFAULT_DOT, url: '', count: 0 };
   const srcOf = key => (typeof key === 'string' && Object.prototype.hasOwnProperty.call(D.SOURCES, key)) ? D.SOURCES[key] : FALLBACK_SRC;
-  const linkWrap = (url, html) => {
-    const u = safeUrl(url);
-    return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + html + '</a>' : html;
+  function articleUrl(raw) {
+    const u = safeUrl(raw);
+    if (!u) return '';
+    const link = new URL(u);
+    link.hash = '';
+    const internal = window.NP_ARTICLE_ROUTES?.[link.href];
+    return typeof internal === 'string' && /^\/berita\/[a-z0-9-]+$/.test(internal) ? internal : '';
+  }
+  const linkWrap = (url, text) => {
+    const u = articleUrl(url);
+    return u ? '<a href="' + esc(u) + '">' + text + '</a>' : text;
   };
   // Nama penerbit untuk "Sumber: ...": outlet > nama lab > nama host dari url.
   const outletOf = it => {
@@ -131,7 +139,7 @@
   };
   const srcLine = it => { const n = outletOf(it); return n ? 'Sumber: ' + n : 'Sumber'; };
   const srcAttr = it => safeUrl(it.url)
-    ? '<span class="meta-item src-line">' + esc(srcLine(it)) + ' <span aria-hidden="true">&#8599;</span></span>' : '';
+    ? '<span class="meta-item src-line">' + esc(srcLine(it)) + ' <span aria-hidden="true">&#8594;</span></span>' : '';
   const empty = msg => '<p class="small empty-state">' + esc(msg) + '</p>';
 
   // Render satu bagian. Error atau data kosong -> pesan kecil, bagian lain tetap jalan.
@@ -220,18 +228,18 @@
     return 'Sorotan';
   }
   function heroCard(it, idx) {
-    const href = it.url;
+    const href = articleUrl(it.url);
     const when = [fmtDate(it.date, 'long'), relTime(it.date)].filter(Boolean).join(' \u00b7 ');
     const body =
       '<div class="hn-label">' + esc(heroLabel(it, idx)) + '</div>' +
       '<div class="hn-title">' + esc(it.title) + '</div>' +
       (it.sum ? '<div class="hn-desc">' + esc(it.sum) + '</div>' : '') +
       '<div class="hn-foot"><span class="hn-time">' + esc(when) + '</span>' +
-      (href ? '<span class="hn-hint">' + esc(srcLine(it)) + ' <span aria-hidden="true">&#8599;</span></span>' : '') +
+      (href ? '<span class="hn-hint">' + esc(srcLine(it)) + ' <span aria-hidden="true">&#8594;</span></span>' : '') +
       '</div>';
     if (!href) return '<div class="glass hero-note hero-card">' + body + '</div>';
-    const aria = it.title + ' \u2014 ' + srcLine(it).toLowerCase() + ', terbuka di tab baru';
-    return '<a class="glass hero-note hero-card hover-lift" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"' +
+    const aria = 'Baca artikel: ' + it.title;
+    return '<a class="glass hero-note hero-card hover-lift" href="' + esc(href) + '"' +
       ' aria-label="' + esc(aria) + '">' + body + '</a>';
   }
 
@@ -328,11 +336,11 @@
     const items = byDateDesc(D.TICKER).slice(0, MAX.ticker);
     const build = copy => items.map(t => {
       const dot = safeDot(srcOf(t.src).dot);
-      const u = safeUrl(t.url);
+      const u = articleUrl(t.url);
       const inner = '<span class="tick-dot" style="background:' + dot + ';box-shadow:0 0 8px ' + dot + '"></span><span>' + inline(t.text) + '</span>';
       const hide = copy ? ' aria-hidden="true"' : '';
       return u
-        ? '<a class="tick-item tick-link" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" title="' + esc(srcLine(t)) + '"' + (copy ? ' tabindex="-1"' : '') + hide + '>' + inner + '</a>'
+        ? '<a class="tick-item tick-link" href="' + esc(u) + '" title="' + esc(srcLine(t)) + '"' + (copy ? ' tabindex="-1"' : '') + hide + '>' + inner + '</a>'
         : '<div class="tick-item"' + hide + '>' + inner + '</div>';
     }).join('');
     // duplikasi untuk loop seamless (salinan kedua disembunyikan dari pembaca layar)
@@ -396,18 +404,18 @@
     section('news', grid, all.length ? 'Tidak ada berita pada kategori ini.' : 'Berita belum tersedia.', () =>
       items.map(n => {
         const s = srcOf(n.src);
-        const url = safeUrl(n.url);
+        const url = articleUrl(n.url);
         return `
       <article class="glass news-card hover-lift">
         <div class="nc-top">
           <span class="src-badge"><i style="--dot:${safeDot(s.dot)}"></i>${esc(s.name)}</span>
           ${catPill(n.cat, n.tag, n.hot)}
         </div>
-        <h4 class="nc-title">${linkWrap(url, esc(n.title))}</h4>
+        <h4 class="nc-title">${linkWrap(n.url, esc(n.title))}</h4>
         <p class="nc-sum">${esc(n.sum)}</p>
         <div class="nc-foot">
           <span class="nc-time">${esc(relTime(n.date))}</span>
-          ${url ? '<span class="read-more src-line">' + esc(srcLine(n)) + ' <span aria-hidden="true">&#8599;</span></span>' : ''}
+          ${url ? '<span class="read-more src-line">' + esc(srcLine(n)) + ' <span aria-hidden="true">&#8594;</span></span>' : ''}
         </div>
       </article>`;
       }).join(''));

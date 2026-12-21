@@ -10,7 +10,7 @@ Rilis model baru datang hampir tiap minggu dari lab yang berbeda-beda. Bagi oran
 
 Neural Pulse merapikan itu jadi tiga lapis:
 
-1. **Apa yang terjadi** — berita ringkas dengan sumber dan kategori. Neural Pulse adalah kurator: setiap kartu menaut langsung ke artikel aslinya di situs sumber.
+1. **Apa yang terjadi** — berita ringkas dengan sumber dan kategori. Neural Pulse adalah kurator: setiap kartu membuka artikel Neural Pulse, dengan tautan asli di akhir artikel.
 2. **Kenapa penting** — konteks singkat di tiap kartu.
 3. **Apa artinya buat kamu** — penjelasan awam, bebas jargon.
 
@@ -99,3 +99,7 @@ Konten berita di `data.js` adalah kurasi manual: ringkasan ditulis sendiri dalam
 ## Lisensi
 
 MIT — lihat [LICENSE](LICENSE).
+
+## Halaman artikel dan SEO
+
+`node scripts/build-site.js` menyiapkan `dist/` dengan beranda, arsip, artikel HTML, robots.txt, dan sitemap.xml. Vercel menjalankannya pada tiap deploy; folder build tidak di-commit. Fungsi `/api/newsletter-feed` tetap terpisah. Simpan entri NEWS lama agar URL yang sudah dibagikan tidak hilang.

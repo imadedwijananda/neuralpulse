@@ -1,6 +1,6 @@
 # Panduan Update Data Harian
 
-Neural Pulse adalah kurator berita AI: setiap berita menaut langsung ke artikel aslinya di situs sumber, dan kartu menampilkan "Sumber: <penerbit> ↗". Karena itu setiap item wajib punya `url` artikel yang spesifik (bukan beranda atau indeks lab).
+Neural Pulse adalah kurator berita AI: setiap kartu menaut ke halaman artikel di Neural Pulse; tautan asli tampil di akhir artikel. Karena itu setiap item wajib punya `url` artikel yang spesifik (bukan beranda atau indeks lab).
 
 Seluruh isi berita Neural Pulse dibaca dari satu file: `data.js`. Update harian cukup mengedit file itu, lalu menjalankan validator. `index.html`, `app.js`, `styles.css`, dan `sw.js` tidak perlu disentuh.
 
@@ -15,17 +15,19 @@ Skema lengkap dan batas jumlah ada di komentar paling atas `data.js`. Ringkasann
 | `HERO_STATS` | 3 angka di hero. Angka pertama harus sama dengan jumlah lab di `SOURCES`; klaim "100%" hanya boleh selama semua item punya url | tepat 3 |
 | `TICKER` | Teks berjalan di bawah hero; tiap item menaut ke artikel | 1 sampai 12 |
 | `FEATURED` | Sorotan Utama: [0] headline, [1] dan [2] kartu samping | tepat 3 |
-| `NEWS` | Grid Berita AI Terbaru | simpan 18-24 terbaru |
+| `NEWS` | Arsip artikel; beranda menampilkan maksimal 24 terbaru | simpan semua |
 | `TIMELINE` | Kronologi; tiap entri menaut ke artikel | simpan 7 terbaru |
 
 `SOURCE_LATEST`, `count` di SOURCES, dan blok `HERO` sudah dihapus (hitungan dan berita terbaru per lab sekarang diturunkan dari NEWS). Kalau masih ada di data.js, validator memberi WARN dan isinya diabaikan.
 
-NEWS, TICKER, dan TIMELINE diurutkan otomatis dari tanggal terbaru, jadi posisi di file tidak masalah. FEATURED mengikuti urutan di file karena itu pilihan redaksi. Halaman hanya menampilkan jumlah maksimal di atas; item berlebih dipotong diam-diam, jadi validator yang menjaga jumlahnya.
+NEWS, TICKER, dan TIMELINE diurutkan otomatis dari tanggal terbaru, jadi posisi di file tidak masalah. FEATURED mengikuti urutan di file karena itu pilihan redaksi. Beranda membatasi jumlah yang tampil, bukan jumlah artikel yang disimpan. Jangan hapus berita lama dari NEWS: halaman dan URL-nya tetap dipakai di arsip serta sitemap.
 
 ## Format field
 
 - `date`: wajib date-time lengkap dengan zona waktu, misalnya `'2026-12-14T06:00:00+08:00'` (WITA = `+08:00`). Pakai jam terbit asli dari sumber resmi. Kalau jam tidak diketahui, pakai `T00:00:00` di hari terbit dan jangan menebak jam. Tanggal polos `'2026-12-14'` masih bisa ditampilkan, tapi ditolak validator. Tanggal lebih dari 1 jam di masa depan juga ditolak.
 - `src`: salah satu kunci `SOURCES` (openai, anthropic, deepmind, deepseek, moonshot, meta, xai, mistral, nvidia).
+- `body` (NEWS, opsional): 1–8 paragraf polos berisi konteks atau penjelasan faktual tambahan. Bila belum ada, halaman memakai `sum`, tanpa teks pengisi.
+- `publishedAt` (NEWS, opsional): waktu terbit di Neural Pulse bila diketahui, bukan waktu terbit sumber.
 - `cat` (NEWS): `model`, `riset`, `produk`, atau `policy`.
 - `tag`: label kecil di kartu, misalnya Baru, Model, Riset, Sains, Produk, Policy, Infrastruktur.
 - `hot: true`: pill menyala, hanya untuk berita besar.
@@ -54,7 +56,7 @@ NEWS, TICKER, dan TIMELINE diurutkan otomatis dari tanggal terbaru, jadi posisi 
 
 3. Kalau beritanya besar, tambahkan juga ke `TICKER` (satu kalimat pendek dengan `date` yang sama) dan `TIMELINE` (date, title, desc satu kalimat).
 4. Ganti isi `FEATURED` kalau ada berita yang lebih layak jadi sorotan. Hero tidak perlu disentuh, lihat bagian "Hero otomatis".
-5. Pangkas supaya sesuai batas: NEWS maksimal 24 (hapus yang paling lama), TIMELINE 7, TICKER maksimal 12.
+5. Pertahankan semua NEWS lama. Pangkas TIMELINE ke 7 dan TICKER ke 12; keduanya harus merujuk menggunakan URL sumber yang sama dengan item berita.
 6. Ubah `LAST_UPDATED` ke waktu sekarang, misalnya `'2026-12-15T06:00:00+08:00'`.
 
 ## Aturan isi
@@ -71,6 +73,7 @@ NEWS, TICKER, dan TIMELINE diurutkan otomatis dari tanggal terbaru, jadi posisi 
 ```bash
 node --check data.js
 node scripts/validate-data.js --strict
+node scripts/build-site.js
 ```
 
 Jalankan dengan `--strict` sebelum push. Aturan `url` persisnya:
@@ -82,7 +85,7 @@ Jalankan dengan `--strict` sebelum push. Aturan `url` persisnya:
 
 `scripts/validate-data.js` tidak butuh dependensi. Ia memuat `data.js` di sandbox dan memeriksa:
 
-- skema tiap array dan field wajibnya, jumlah item (HERO_STATS 3, FEATURED 3, TICKER 1-12, NEWS 1-24, TIMELINE 1-7)
+- skema tiap array dan field wajibnya, jumlah item (HERO_STATS 3, FEATURED 3, TICKER 1-12, NEWS minimum 1, tanpa batas 24, TIMELINE 1-7)
 - `src` ada di `SOURCES`, `cat` termasuk model/riset/produk/policy
 - semua `url` berupa https, lolos parsing ketat (tanpa spasi/karakter kontrol/backslash, tanpa `user:password@`), dan menunjuk artikel spesifik (bukan beranda/indeks lab); aturan `url` kosong ada di atas; `outlet` string maks 40; `dot` berupa warna hex
 - `HERO_STATS[0].num` sama dengan jumlah lab di `SOURCES`, dan klaim "100%" ditolak kalau ada item tanpa url

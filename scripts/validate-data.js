@@ -167,7 +167,7 @@ arr('FEATURED', { exact: 3 }).forEach((f, i) => {
 });
 
 /* ---------- NEWS ---------- */
-const newsItems = arr('NEWS', { min: 1, max: 24 });
+const newsItems = arr('NEWS', { min: 1 });
 newsItems.forEach((n, i) => {
   const w = 'NEWS[' + i + ']';
   srcOk(w, n);
@@ -176,7 +176,12 @@ newsItems.forEach((n, i) => {
   str(w, n, 'title', { max: 140 }); str(w, n, 'sum', { max: 340 });
   iso(w, n, 'date'); url(w, n, 'url', 'article'); str(w, n, 'outlet', { max: 40, required: false });
   if (n.hot !== undefined && typeof n.hot !== 'boolean') err(w + '.hot', 'harus true atau false');
-  known(w, n, ['src', 'cat', 'tag', 'date', 'title', 'sum', 'url', 'hot', 'outlet']);
+  if (n.body !== undefined) {
+    if (!Array.isArray(n.body) || !n.body.length || n.body.length > 8) err(w + '.body', 'isi 1–8 paragraf polos');
+    else n.body.forEach((paragraph, j) => str(w + '.body[' + j + ']', { paragraph }, 'paragraph', { max: 1200 }));
+  }
+  if (n.publishedAt !== undefined) iso(w, n, 'publishedAt');
+  known(w, n, ['src', 'cat', 'tag', 'date', 'title', 'sum', 'url', 'hot', 'outlet', 'body', 'publishedAt']);
 });
 if (Array.isArray(D.NEWS) && D.NEWS.length < 18) warn('NEWS', 'hanya ' + D.NEWS.length + ' item; simpan 18-24 terbaru');
 const seen = new Map();

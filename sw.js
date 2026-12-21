@@ -4,7 +4,7 @@
    Ikon, gambar, dan font: cache-first, jadi kalau ikon atau isi /assets diganti,
    naikkan VERSION di bawah (v3 -> v4) supaya cache lama dibuang.
    Kunci cache tidak memakai query string. */
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'neuralpulse-' + VERSION;
 const NETWORK_TIMEOUT_MS = 6000;
 
@@ -12,6 +12,7 @@ const PRECACHE = [
   '/',
   '/index.html',
   '/styles.css',
+  '/article.css',
   '/app.js',
   '/data.js',
   '/manifest.webmanifest',
@@ -24,7 +25,7 @@ const PRECACHE = [
 ];
 
 // Berkas yang isinya berubah tiap hari atau tiap rilis: selalu coba jaringan dulu.
-const NETWORK_FIRST_PATHS = new Set(['/', '/index.html', '/data.js', '/app.js', '/styles.css', '/manifest.webmanifest']);
+const NETWORK_FIRST_PATHS = new Set(['/', '/index.html', '/data.js', '/app.js', '/styles.css', '/article.css', '/manifest.webmanifest']);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -105,7 +106,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin === self.location.origin) {
     if (url.pathname === '/sw.js') return; // biar browser yang urus update SW
     if (request.mode === 'navigate') {
-      event.respondWith(networkFirst(event, request, '/index.html'));
+      event.respondWith(networkFirst(event, request, ['/', '/index.html'].includes(url.pathname) ? '/index.html' : undefined));
       return;
     }
     if (NETWORK_FIRST_PATHS.has(url.pathname)) {
