@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = '2026-12-22T06:38:33+08:00';
+const LAST_UPDATED = "2026-12-22T22:30:42.375Z";
 
 const SOURCES = {
   "openai": {
@@ -146,105 +146,186 @@ const HERO_STATS = [
 
 const TICKER = [
   {
-    src: "openai",
-    date: "2026-12-21T22:00:00+08:00",
-    url: "https://openai.com/index/voyager/",
-    text: "OpenAI buka **Voyager**, akses awal ke GPT-Ada untuk mitra terpilih"
+    "src": "openai",
+    "date": "2026-12-22T00:00:00+08:00",
+    "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+    "text": "OpenAI perbarui **ChatGPT for Financial Services** dengan GPT-6.3 Astra"
   },
   {
-    src: "openai",
-    date: "2026-12-21T14:00:00+08:00",
-    url: "https://openai.com/index/gpt-ada-physics/",
-    text: "Fisikawan pakai **GPT-Ada** untuk dua masalah lama di fisika"
+    "src": "openai",
+    "date": "2026-12-21T22:00:00+08:00",
+    "url": "https://openai.com/index/voyager/",
+    "text": "OpenAI buka **Voyager**, akses awal ke GPT-Ada untuk mitra terpilih"
   },
   {
-    src: "anthropic",
-    date: "2026-12-21T00:00:00+08:00",
-    url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-    text: "Anthropic luncurkan **Claude Opus 5.6** dan Sonnet 5.6"
+    "src": "openai",
+    "date": "2026-12-21T14:00:00+08:00",
+    "url": "https://openai.com/index/gpt-ada-physics/",
+    "text": "Fisikawan pakai **GPT-Ada** untuk dua masalah lama di fisika"
   },
   {
-    src: "openai",
-    date: "2026-12-21T00:00:00+08:00",
-    url: "https://openai.com/index/introducing-gpt-6-2-cyber/",
-    text: "OpenAI perkenalkan **GPT-6.2 Cyber** untuk riset kerentanan lewat Daybreak"
+    "src": "anthropic",
+    "date": "2026-12-21T00:00:00+08:00",
+    "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+    "text": "Anthropic laporkan pergeseran peran manusia dalam **riset AI**"
   },
   {
-    src: "anthropic",
-    date: "2026-12-21T00:00:00+08:00",
-    url: "https://www.anthropic.com/news/updating-claudes-constitution",
-    text: "Anthropic terbitkan **versi 2** konstitusi Claude"
+    "src": "anthropic",
+    "date": "2026-12-21T00:00:00+08:00",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "text": "Anthropic luncurkan **Claude Opus 5.6** dan Sonnet 5.6"
   },
   {
-    src: "mistral",
-    date: "2026-12-21T00:00:00+08:00",
-    url: "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
-    text: "Mistral buka pratinjau **Voxtral 3.1** untuk transkripsi dan suara"
+    "src": "openai",
+    "date": "2026-12-21T00:00:00+08:00",
+    "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+    "text": "OpenAI perkenalkan **GPT-6.2 Cyber** untuk riset kerentanan lewat Daybreak"
   },
   {
-    src: "openai",
-    date: "2026-12-20T09:19:35+08:00",
-    url: "https://github.com/openai/math/blob/main/history.md",
-    text: "OpenAI merilis manuskrip yang **mengklaim bukti** kasus rank konjektur Birch dan Swinnerton-Dyer"
+    "src": "anthropic",
+    "date": "2026-12-21T00:00:00+08:00",
+    "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+    "text": "Anthropic terbitkan **versi 2** konstitusi Claude"
   },
   {
-    src: "deepmind",
-    date: "2026-12-19T13:34:03+08:00",
-    url: "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
-    text: "Google Cloud kenalkan **SpannerCG**, diklaim memangkas token agen coding hingga ^^50%^^"
+    "src": "mistral",
+    "date": "2026-12-21T00:00:00+08:00",
+    "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+    "text": "Mistral buka pratinjau **Voxtral 3.1** untuk transkripsi dan suara"
   },
   {
-    src: "meta",
-    date: "2026-12-19T05:05:38+08:00",
-    url: "https://research.meta.ai/blog/muse-glimmer-1-5",
-    text: "Meta rilis **Muse Glimmer 1.5**, model terbuka 30 miliar parameter untuk perangkat lokal"
+    "src": "openai",
+    "date": "2026-12-20T09:19:35+08:00",
+    "url": "https://github.com/openai/math/blob/main/history.md",
+    "text": "OpenAI merilis manuskrip yang **mengklaim bukti** kasus rank konjektur Birch dan Swinnerton-Dyer"
   },
   {
-    src: "meta",
-    date: "2026-12-19T04:00:47+08:00",
-    url: "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/",
-    text: "Meta rangkum sorotan 2026, termasuk **Muse** dan kacamata AI"
+    "src": "deepmind",
+    "date": "2026-12-19T13:34:03+08:00",
+    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+    "text": "Google Cloud kenalkan **SpannerCG**, diklaim memangkas token agen coding hingga ^^50%^^"
   },
   {
-    src: "deepmind",
-    date: "2026-12-19T00:00:00+08:00",
-    url: "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
-    text: "Google terbitkan tinjauan riset AI 2026 untuk era agen"
+    "src": "meta",
+    "date": "2026-12-19T05:05:38+08:00",
+    "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+    "text": "Meta rilis **Muse Glimmer 1.5**, model terbuka 30 miliar parameter untuk perangkat lokal"
   },
   {
-    src: "anthropic",
-    date: "2026-12-18T17:59:28+08:00",
-    url: "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-    text: "Anthropic perluas pembatasan Claude untuk riset **pretraining** model bahasa"
+    "src": "meta",
+    "date": "2026-12-19T04:00:47+08:00",
+    "url": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/",
+    "text": "Meta rangkum sorotan 2026, termasuk **Muse** dan kacamata AI"
   }
 ];
 
 const FEATURED = [
   {
-    src: "openai",
-    title: "OpenAI buka program Voyager, akses awal ke GPT-Ada untuk mitra terpilih",
-    sum: "OpenAI memperkenalkan Voyager, program untuk perusahaan dan lembaga riset terpilih. Model pertama di dalamnya adalah GPT-Ada, yang belum dibuka sebagai produk umum.",
-    date: "2026-12-21T22:00:00+08:00",
-    url: "https://openai.com/index/voyager/",
-    tag: "Headline"
+    "src": "openai",
+    "date": "2026-12-22T00:00:00+08:00",
+    "title": "ChatGPT for Financial Services diperbarui dengan GPT-6.3 Astra dan pencarian data keuangan",
+    "sum": "OpenAI memperbarui ChatGPT for Financial Services pada 22 Desember 2026. Layanan untuk institusi keuangan ini kini mengandalkan GPT-6.3 Astra, pencarian dokumen yang diperbaiki, penyaringan perusahaan, dan sumber data tambahan. Apa bedanya dengan ChatGPT biasa, dan bagaimana hasil analisisnya sebaiknya diperiksa?",
+    "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+    "tag": "Headline"
   },
   {
-    src: "anthropic",
-    title: "Anthropic luncurkan Claude Opus 5.6 dan Sonnet 5.6 untuk coding dan kerja profesional",
-    sum: "Kedua model dirilis 21 Desember 2026 dan diklaim lebih kuat daripada versi 5.5, dengan harga token yang sama seperti pendahulunya.",
-    date: "2026-12-21T00:00:00+08:00",
-    url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    "src": "openai",
+    "date": "2026-12-21T22:00:00+08:00",
+    "title": "OpenAI buka program Voyager, akses awal ke GPT-Ada untuk mitra terpilih",
+    "sum": "OpenAI memperkenalkan Voyager, program untuk perusahaan dan lembaga riset terpilih. Model pertama di dalamnya adalah GPT-Ada, yang belum dibuka sebagai produk umum.",
+    "url": "https://openai.com/index/voyager/"
   },
   {
-    src: "openai",
-    title: "OpenAI perkenalkan GPT-6.2 Cyber untuk riset kerentanan, aksesnya lewat Daybreak",
-    sum: "Model ini ditujukan untuk mencari kerentanan dan menambal bug terkait. Akses awal diberikan kepada pelanggan terpilih Daybreak Red, termasuk lewat Amazon Bedrock.",
-    date: "2026-12-21T00:00:00+08:00",
-    url: "https://openai.com/index/introducing-gpt-6-2-cyber/"
+    "src": "anthropic",
+    "date": "2026-12-21T00:00:00+08:00",
+    "title": "Riset Anthropic: manusia makin berperan sebagai pengawas agen AI, bukan tergantikan sepenuhnya",
+    "sum": "Laporan internal Anthropic tertanggal 21 Desember 2026 menggambarkan bagaimana pemakaian agen AI menggeser pekerjaan peneliti. Pengeluaran median setara harga API meningkat sekitar 100 kali dibanding Januari, tetapi perusahaan menyatakan belum ada bidang risetnya yang berjalan sepenuhnya otonom.",
+    "url": "https://www.anthropic.com/research/ai-changing-ai-research"
   }
 ];
 
 const NEWS = [
+{
+  "src": "openai",
+  "cat": "produk",
+  "tag": "Produk",
+  "date": "2026-12-22T00:00:00+08:00",
+  "title": "ChatGPT for Financial Services diperbarui dengan GPT-6.3 Astra dan pencarian data keuangan",
+  "sum": "OpenAI memperbarui ChatGPT for Financial Services pada 22 Desember 2026. Layanan untuk institusi keuangan ini kini mengandalkan GPT-6.3 Astra, pencarian dokumen yang diperbaiki, penyaringan perusahaan, dan sumber data tambahan. Apa bedanya dengan ChatGPT biasa, dan bagaimana hasil analisisnya sebaiknya diperiksa?",
+  "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+  "hot": true,
+  "subheads": [
+    "Bukan sekadar chatbot dengan kalkulator",
+    "Satu angka bisa punya lebih dari satu penjelasan",
+    "Mencari informasi yang tersebar di berbagai dokumen",
+    "Menyusun daftar perusahaan tanpa kehilangan konteks",
+    "Dari dokumen hingga lembar kerja",
+    "Bagaimana membaca hasil evaluasi OpenAI",
+    "Siapa yang bisa menggunakan layanan ini?",
+    "Apa yang bisa dipelajari tim keuangan di Indonesia?"
+  ],
+  "body": [
+    "Perbedaan utamanya terletak pada kombinasi model dengan data dan perangkat kerja khusus. GPT-6.3 Astra sendiri merupakan model penalaran yang juga digunakan untuk pekerjaan kompleks di luar dunia finansial. Sementara itu, layanan keuangan ini dirancang agar institusi dapat bekerja dengan dokumen, sumber informasi, dan aplikasi yang relevan bagi analis mereka. Pembaruan tersebut menunjukkan bahwa memilih model AI saja belum cukup. Untuk menghasilkan analisis yang dapat dipertanggungjawabkan, perusahaan juga perlu memastikan informasi yang tersedia untuk model memang sesuai dengan pertanyaannya.",
+    "Bayangkan sebuah perusahaan perjalanan yang mencatat pendapatan lebih tinggi pada akhir tahun. Kenaikan itu dapat berasal dari penjualan paket yang meningkat, perubahan harga, atau transaksi tidak berulang. Untuk menilai kesehatan usahanya, analis perlu memisahkan faktor tersebut, bukan hanya melihat persentase pertumbuhan. Inilah contoh perbedaan antara menghitung angka dan menafsirkan penyebabnya. AI dapat membantu mengumpulkan hipotesis dan menunjuk dokumen pendukung, tetapi kesimpulan tetap perlu diperiksa terhadap laporan asli. Angka nominal yang benar pun bisa menghasilkan kesimpulan keliru jika periodenya berbeda.",
+    "OpenAI mengatakan sistem pencarian baru mengolah dokumen sebelum pertanyaan diajukan sehingga informasi penting lebih mudah ditemukan. Bagi pembaca yang belum terbiasa dengan laporan keuangan, catatan kaki dapat sama pentingnya dengan angka dalam tabel utama. Perubahan kebijakan akuntansi, misalnya, mungkin hanya dijelaskan pada bagian tersebut. Sistem pencarian yang baik membantu menemukan bagian relevan, tetapi pengguna tetap perlu memeriksa apakah dokumen berasal dari periode terbaru. Untuk membuat pekerjaan lebih mudah diaudit, simpan judul dokumen, nomor halaman, periode pelaporan, dan tanggal ketika data diambil.",
+    "Fitur Company Screeners memungkinkan tim membuat daftar perusahaan berdasarkan kriteria tertentu. Dua tambahan data yang diumumkan adalah estimasi konsensus dari LSEG serta profil perusahaan privat dari Grata Intelligence. Dalam praktiknya, sistem semacam itu dapat mempermudah tahap awal riset, bukan menggantikan penilaian kelayakan investasi. Contoh untuk tim bisnis: buat daftar calon mitra berdasarkan industri dan ukuran usaha, lalu periksa kembali apakah perusahaan tersebut beroperasi di pasar yang sesuai. Data yang tidak tersedia harus ditandai sebagai belum diketahui, bukan otomatis dianggap nol atau tidak memenuhi syarat.",
+    "OpenAI juga memperbarui integrasi dengan Excel, Word, dan PowerPoint serta fitur untuk mempersiapkan percakapan melalui email. Pekerjaan berawal dari pertanyaan, berlanjut menjadi tabel, lalu menjadi bahan presentasi. Bagi sebuah institusi, alur tersebut akan lebih bermanfaat jika format dokumen, definisi metrik, dan aturan akses konsisten. Contohnya, angka keuntungan pada presentasi harus berasal dari lembar kerja yang sama dengan laporan analisis. Jika suatu nilai berubah, catat versi perhitungannya. Jangan membiarkan AI membuat angka baru ketika diminta memperpendek sebuah presentasi.",
+    "Dalam pengujian internal OpenAI yang mencakup 56 tugas perbankan investasi, Astra memperoleh nilai rata-rata 50,9%. Perusahaan menyebut model juga membaik pada dua tolok ukur eksternal ketika memakai indeks pencarian yang diperbarui. Hasil tersebut menjelaskan kemampuan dalam kondisi tes tertentu, bukan jaminan ketepatan setiap jawaban dunia nyata. Bahkan skor yang lebih tinggi dari pembanding tidak berarti semua tugas berhasil. Sebelum memanfaatkan AI untuk pekerjaan finansial, uji contoh dokumen yang representatif dan nilai ketelitian angka, kecocokan sumber, serta kemampuan mengakui ketidakpastian.",
+    "Layanan ini tersedia bagi institusi keuangan. Pelanggan Enterprise yang sudah ada dapat meminta akses melalui tim akun. Panduan penyiapan Financial Services menjelaskan pengaturan ruang kerja dan koneksi data. Tidak ada alasan menganggap setiap pelanggan ChatGPT Plus otomatis mendapat seluruh perangkatnya. Untuk dokumen sensitif, pengelola perlu menilai kebijakan internal, hak akses, serta syarat layanan dan distribusi data sebelum mengunggahnya.",
+    "Pelajaran praktisnya adalah mulai dari pekerjaan administratif yang mudah diverifikasi, seperti mengelompokkan laporan dan memeriksa selisih antara anggaran dan realisasi. Buat proses persetujuan terpisah untuk keputusan berisiko tinggi. Ini bukan rekomendasi investasi dan artikel ini tidak didasarkan pada pengujian langsung produk. Nilai pembaruan tersebut terletak pada kemampuannya membantu penelusuran informasi, sementara tanggung jawab untuk memvalidasi analisis dan keputusan tetap berada pada profesional yang berwenang."
+  ],
+  "bodyLinks": [
+    {
+      "text": "GPT-6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+      "text": "Panduan penyiapan Financial Services",
+      "url": "https://help.openai.com/en/articles/20001613-setting-up-and-using-chatgpt-for-financial-services"
+    }
+  ],
+  "publishedAt": "2026-12-22T22:30:42.375Z"
+},
+{
+  "src": "anthropic",
+  "cat": "riset",
+  "tag": "Riset",
+  "date": "2026-12-21T00:00:00+08:00",
+  "title": "Riset Anthropic: manusia makin berperan sebagai pengawas agen AI, bukan tergantikan sepenuhnya",
+  "sum": "Laporan internal Anthropic tertanggal 21 Desember 2026 menggambarkan bagaimana pemakaian agen AI menggeser pekerjaan peneliti. Pengeluaran median setara harga API meningkat sekitar 100 kali dibanding Januari, tetapi perusahaan menyatakan belum ada bidang risetnya yang berjalan sepenuhnya otonom.",
+  "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+  "subheads": [
+    "Apa sebenarnya yang diukur?",
+    "Lebih banyak kode tidak selalu berarti lebih produktif",
+    "Perbedaan membantu dan mengerjakan secara mandiri",
+    "Mengapa manusia masih dibutuhkan?",
+    "Dari lab AI ke pekerjaan harian",
+    "Biaya dan pengawasan harus dihitung bersama",
+    "Kaitan dengan pembatasan riset AI",
+    "Kesimpulan: delegasi bukan melepas tanggung jawab"
+  ],
+  "body": [
+    "Anthropic mengikuti perubahan pekerjaan di tim penelitian, keselamatan, dan inferensi selama 2026. Ukuran pengeluaran dihitung menggunakan tarif API publik atau perkiraan tarif model yang setara, bukan biaya riil yang harus dibayar perusahaan untuk menjalankan infrastrukturnya. Karena itu, kelipatan penggunaan tidak boleh dibaca sebagai tagihan seorang peneliti. Angka tersebut menunjukkan semakin besarnya intensitas penggunaan agen untuk menyelesaikan pekerjaan. Laporan terdahulu mengenai skala tim agen memberikan konteks bahwa banyak agen dapat dipakai bersamaan untuk satu proyek, sehingga satu sesi chat bukan lagi satu-satunya ukuran aktivitas.",
+    "Salah satu tantangan dalam menilai dampak AI adalah menentukan ukuran keluaran yang tepat. Kode yang lebih banyak mungkin berarti lebih banyak fitur, tetapi juga dapat berarti lebih banyak pengulangan atau pekerjaan yang tidak dipakai. Anthropic melaporkan bahwa beberapa indikator aktivitas riset meningkat, dengan besaran yang tidak seragam. Perusahaan belum dapat menetapkan seberapa besar semua aktivitas itu mempercepat kemajuan kemampuan AI. Bagi organisasi lain, temuan ini menjadi alasan untuk mengukur hasil akhir, seperti jumlah tugas selesai yang diterima pemeriksa, bukan hanya jumlah baris kode atau pesan yang dihasilkan.",
+    "Menurut indeks otomasi Anthropic, ada enam tingkatan yang membedakan pekerjaan tanpa AI hingga pekerjaan sepenuhnya mandiri. Pada level empat, agen menangani sebagian besar langkah, sedangkan orang tetap memberi arah dan meninjau hasil. Perusahaan melaporkan sekitar separuh aktivitas riset berada pada tingkat ini pada akhir November. Perusahaan juga menyebut tidak ada bidang yang sepenuhnya otonom. Maknanya, kemampuan menyelesaikan langkah panjang berbeda dengan kemampuan menentukan tujuan, memastikan tujuan itu layak, dan bertanggung jawab terhadap akibatnya. Ketiganya jangan dicampur ketika mengevaluasi kesiapan sebuah sistem.",
+    "Anthropic mengamati perbedaan tingkat otomasi antara pekerjaan dengan sasaran jelas dan pekerjaan yang kriterianya sulit dirumuskan. Dari sudut pandang pengguna, perbedaan ini mudah ditemukan dalam bisnis. Memeriksa format seratus faktur adalah pekerjaan dengan aturan yang dapat dijelaskan. Menentukan apakah suatu layanan harus dihentikan karena tidak menguntungkan memerlukan definisi tujuan, kondisi aktual, pengetahuan pasar, dan pertimbangan risiko. Agen dapat menyiapkan data untuk keduanya. Namun, pekerjaan kedua membutuhkan keputusan yang tidak bisa diserahkan hanya karena sistem mampu menghasilkan penjelasan yang terdengar meyakinkan.",
+    "Contoh penggunaan agen AI yang terukur adalah menangani masukan pelanggan. Satu agen dapat mengelompokkan tiket, agen lain menyusun draf jawaban, dan petugas memeriksa kasus yang menyangkut pengembalian uang atau data pribadi. Buat kategori yang jelas untuk tiket yang boleh diproses otomatis dan yang harus diteruskan kepada manusia. Dengan begitu, perusahaan dapat menguji seberapa banyak waktu yang dihemat tanpa mengorbankan kualitas layanan. Contoh ini adalah ilustrasi penerapan, bukan bagian dari eksperimen Anthropic maupun klaim bahwa semua layanan agen dapat melakukan proses tersebut secara langsung.",
+    "Pemakaian yang meningkat juga mengubah cara mengatur anggaran. Satu tugas dapat memicu beberapa agen dan banyak panggilan model, terutama jika hasil perlu diperiksa lalu dikerjakan ulang. Untuk sebuah tim kecil, biaya per pekerjaan yang diterima lebih berguna daripada biaya satu panggilan API. Ukur jumlah percobaan, waktu penyelesaian, tingkat kesalahan, dan waktu pemeriksaan manusia. Jika kualitas hasil tertentu tidak berubah saat memakai lebih banyak agen, menambah agen belum tentu memberi manfaat. Penggunaan paralel paling masuk akal saat tugas dapat dibagi dan hasilnya bisa digabungkan tanpa konflik.",
+    "Laporan tersebut juga perlu dibaca bersama kebijakan pembatasan riset AI yang diumumkan Anthropic. Perusahaan menyatakan ingin mengimbangi kemajuan kemampuan model dengan pengamanan dan menunda sebagian pekerjaan pengembangan. Ini menunjukkan mengapa peningkatan produktivitas tidak secara otomatis berarti semua bentuk otomasi layak diperluas. Tim yang memanfaatkan agen untuk pekerjaan berisiko perlu aturan akses, mekanisme pemberhentian, dan proses peninjauan yang jelas. Data laporan berasal dari satu pengembang AI dan melibatkan estimasi; pola penggunaannya tidak bisa langsung dianggap mewakili seluruh perusahaan teknologi.",
+    "Bagi pemimpin usaha, pertanyaan yang lebih berguna bukan berapa banyak agen yang dapat dijalankan sekaligus, melainkan tugas mana yang memiliki hasil terukur dan batas kewenangan yang jelas. Mulailah dengan tugas semacam itu, kumpulkan bukti hasil sebenarnya, lalu tentukan tahap yang masih memerlukan manusia. Laporan ini tidak memberikan bukti bahwa profesi peneliti atau pekerja pengetahuan telah tergantikan. Ia memperlihatkan perubahan cara pekerjaan riset dikoordinasikan serta pentingnya menjaga tanggung jawab dan pengawasan ketika kapasitas agen bertambah."
+  ],
+  "bodyLinks": [
+    {
+      "text": "Laporan terdahulu mengenai skala tim agen",
+      "url": "https://www.anthropic.com/institute/scaling-agents"
+    },
+    {
+      "text": "kebijakan pembatasan riset AI",
+      "story": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    }
+  ],
+  "publishedAt": "2026-12-22T22:30:42.375Z"
+},
 {
   src: "openai",
   cat: "produk",
@@ -780,46 +861,45 @@ const NEWS = [
 
 const TIMELINE = [
   {
-    date: "2026-12-21T22:00:00+08:00",
-    title: "OpenAI Buka Program Voyager",
-    desc: "Program ini memberi mitra terpilih akses awal ke GPT-Ada.",
-    url: "https://openai.com/index/voyager/"
+    "date": "2026-12-22T00:00:00+08:00",
+    "title": "OpenAI Perbarui ChatGPT for Financial Services",
+    "desc": "Pencarian dokumen dan alat penyaringan perusahaan diperbarui.",
+    "url": "https://openai.com/index/chatgpt-financial-services-updates/"
   },
   {
-    date: "2026-12-21T14:00:00+08:00",
-    title: "GPT-Ada Dipakai dalam Dua Preprint Fisika",
-    desc: "Fisikawan memakai GPT-Ada untuk model alam semesta yang mengembang dan simulasi partikel.",
-    url: "https://openai.com/index/gpt-ada-physics/"
+    "date": "2026-12-21T22:00:00+08:00",
+    "title": "OpenAI Buka Program Voyager",
+    "desc": "Program ini memberi mitra terpilih akses awal ke GPT-Ada.",
+    "url": "https://openai.com/index/voyager/"
   },
   {
-    date: "2026-12-21T00:00:00+08:00",
-    title: "Anthropic Luncurkan Claude Opus 5.6 dan Sonnet 5.6",
-    desc: "Kedua model diklaim lebih kuat daripada versi 5.5 untuk coding dan kerja profesional.",
-    url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    "date": "2026-12-21T14:00:00+08:00",
+    "title": "GPT-Ada Dipakai dalam Dua Preprint Fisika",
+    "desc": "Fisikawan memakai GPT-Ada untuk model alam semesta yang mengembang dan simulasi partikel.",
+    "url": "https://openai.com/index/gpt-ada-physics/"
   },
   {
-    date: "2026-12-21T00:00:00+08:00",
-    title: "OpenAI Perkenalkan GPT-6.2 Cyber",
-    desc: "Akses awal model riset kerentanan ini diberikan lewat Daybreak.",
-    url: "https://openai.com/index/introducing-gpt-6-2-cyber/"
+    "date": "2026-12-21T00:00:00+08:00",
+    "title": "Anthropic Laporkan Perubahan Peran Peneliti dalam Riset AI",
+    "desc": "Agen makin sering mengerjakan tugas dengan pengawasan manusia.",
+    "url": "https://www.anthropic.com/research/ai-changing-ai-research"
   },
   {
-    date: "2026-12-21T00:00:00+08:00",
-    title: "Anthropic Terbitkan Konstitusi Claude Versi 2",
-    desc: "Versi baru menambah aturan kerja otonom bersama agen AI lain.",
-    url: "https://www.anthropic.com/news/updating-claudes-constitution"
+    "date": "2026-12-21T00:00:00+08:00",
+    "title": "Anthropic Luncurkan Claude Opus 5.6 dan Sonnet 5.6",
+    "desc": "Kedua model diklaim lebih kuat daripada versi 5.5 untuk coding dan kerja profesional.",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
   },
   {
-    date: "2026-12-21T00:00:00+08:00",
-    title: "Mistral Buka Pratinjau Voxtral 3.1",
-    desc: "Empat model audio untuk transkripsi dan pembacaan teks menjadi suara.",
-    url: "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family"
+    "date": "2026-12-21T00:00:00+08:00",
+    "title": "OpenAI Perkenalkan GPT-6.2 Cyber",
+    "desc": "Akses awal model riset kerentanan ini diberikan lewat Daybreak.",
+    "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
   },
   {
-    date: "2026-12-20T09:19:35+08:00",
-    title: "OpenAI Rilis Manuskrip Klaim Bukti Birch dan Swinnerton-Dyer",
-    url: "https://github.com/openai/math/blob/main/history.md",
-    outlet: "GitHub",
-    desc: "Empat manuskrip bertanggal 19 Desember 2026 mencakup kasus rank konjektur itu untuk kurva eliptik atas bilangan rasional."
+    "date": "2026-12-21T00:00:00+08:00",
+    "title": "Anthropic Terbitkan Konstitusi Claude Versi 2",
+    "desc": "Versi baru menambah aturan kerja otonom bersama agen AI lain.",
+    "url": "https://www.anthropic.com/news/updating-claudes-constitution"
   }
 ];
