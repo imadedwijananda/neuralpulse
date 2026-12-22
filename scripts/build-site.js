@@ -79,7 +79,7 @@ ${structured ? '<script type="application/ld+json">' + json(structured) + '</scr
 <body class="reading-page">
 <header class="reading-header"><div class="reading-wrap reading-nav">
 <a class="brand" href="/" aria-label="Beranda Neural Pulse"><span class="brand-mark"></span>Neural Pulse</a>
-<nav aria-label="Menu"><a href="/radar">AI Radar</a><a href="/berita">Semua berita</a><a href="/#berlangganan">Newsletter</a></nav>
+<nav aria-label="Menu"><a href="/radar">AI Radar</a><a href="/berita">Semua berita</a><a class="language-switch" lang="en" hreflang="en" aria-label="Read in English (machine translation)" href="https://translate.google.com/translate?sl=id&amp;tl=en&amp;u=${html(encodeURIComponent(canonical))}">🌐 EN</a><a href="/#berlangganan">Newsletter</a></nav>
 </div></header>
 <main class="reading-wrap reading-main">${main}</main>
 <footer class="reading-footer"><div class="reading-wrap"><a href="/">Neural Pulse</a><span>Portal berita AI dalam bahasa Indonesia.</span></div></footer>

@@ -479,3 +479,7 @@ a.tick-item:focus-visible{outline:2px solid var(--accent);outline-offset:4px;bor
 .tl-item:hover .tl-src{color:var(--accent);}
 .tl-item:hover .tl-title a{color:#7ab8ff;}
 .curator-note{font-size:.82rem;color:var(--text-mute);line-height:1.5;margin:-8px 0 22px;max-width:640px;}
+
+/* English machine-translation entry point */
+.language-switch { display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; font-size:13px; font-weight:600; border:1px solid rgba(160,160,180,.35); border-radius:999px; padding:7px 11px; text-decoration:none; }
+.language-switch:focus-visible { outline:2px solid #56d8ff; outline-offset:3px; }
