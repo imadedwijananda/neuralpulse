@@ -153,7 +153,7 @@ for (const item of NEWS) {
 }
 radarArticles.sort((a,b) => Date.parse(b.date) - Date.parse(a.date) || a.route.localeCompare(b.route));
 const radarRecent = radarArticles.slice(0,60);
-const radarDescription = `Pantau ${Object.keys(SOURCES).length} lab AI dalam satu halaman. Ringkasan pilihan redaksi dari sumber resmi dan rujukan yang telah dikurasi, bukan linimasa media sosial langsung.`;
+const radarDescription = "Pantau linimasa publik perusahaan AI di X dalam satu halaman.";
 function radarCard(a, heading) {
   return `<article class="radar-card" data-radar-card data-company="${html(a.src)}" data-category="${html(a.cat)}">
     <p class="radar-meta"><strong>${html(SOURCES[a.src].name)}</strong><span>${html(a.category)}</span><time datetime="${html(a.date)}">${html(dateLabel(a.date))}</time></p>
@@ -163,24 +163,11 @@ function radarCard(a, heading) {
   </article>`;
 }
 const options = (list) => list.map(([id,label])=>`<option value="${html(id)}">${html(label)}</option>`).join('');
-const radarHome = `<div class="wrap"><div class="radar-panel">
-  <div class="radar-heading"><div><div class="eyebrow">Pantau rilis AI</div><h2 id="radar-home-title">AI Radar</h2>
-  <p>Pindai pembaruan pilihan dari ${Object.keys(SOURCES).length} lab AI, lalu baca yang paling relevan buatmu.</p></div>
-  <a href="/radar" class="radar-more">Buka AI Radar →</a></div>
-  <div class="radar-grid">${radarRecent.slice(0,3).map(a=>radarCard(a,'h3')).join('')}</div>
-</div></div>`;
-const radarMain = `<nav class="reading-crumb" aria-label="Lokasi"><a href="/">Beranda</a><span aria-hidden="true">/</span><span>AI Radar</span></nav>
-<section class="reading-card" data-radar aria-labelledby="radar-page-title">
-<p class="reading-category">Pantau rilis AI</p><h1 id="radar-page-title">AI Radar</h1>
-<p class="radar-lead">${html(radarDescription)} Lihat hingga 60 update terbaru atau buka <a href="/berita">arsip berita</a>.</p>
-<div class="radar-filters" data-radar-filters hidden>
-<label for="radar-company">Perusahaan atau lab<select id="radar-company"><option value="">Semua lab</option>${options(Object.entries(SOURCES).map(([id,s])=>[id,s.name]))}</select></label>
-<label for="radar-category">Jenis update<select id="radar-category"><option value="">Semua jenis</option>${options(Object.entries(categories))}</select></label>
-<button type="button" data-radar-reset>Reset filter</button></div>
-<p class="radar-status" data-radar-status role="status">${radarRecent.length} update</p>
-<p class="radar-empty" data-radar-empty hidden>Tidak ada update yang cocok dengan filter ini.</p>
-<div class="radar-grid">${radarRecent.map(a=>radarCard(a,'h2')).join('')}</div>
-</section><script src="/radar.js" defer></script>`;
+const xAccounts = [['OpenAI','OpenAI'],['Anthropic','AnthropicAI'],['Google DeepMind','GoogleDeepMind'],['Meta AI','AIatMeta'],['xAI','xai'],['Mistral AI','MistralAI'],['DeepSeek','deepseek_ai'],['Hugging Face','huggingface'],['Microsoft AI','MicrosoftAI'],['NVIDIA AI','NVIDIAAI']];
+const xCards = xAccounts.map(([name,handle]) => `<article class="radar-card"><h3>${html(name)}</h3><p><a href="https://x.com/${handle}" target="_blank" rel="noopener noreferrer">@${handle} · Lihat profil X ↗</a></p><a class="twitter-timeline" data-theme="dark" data-height="420" href="https://twitter.com/${handle}">Buka linimasa ${html(name)} di X</a></article>`).join('');
+const xFeed = `<p class="radar-lead">Pantau linimasa publik perusahaan AI di satu halaman. Urutan dan ketersediaan postingan mengikuti widget X; jika tidak tampil, gunakan tautan profil.</p><div class="radar-grid">${xCards}</div><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>`;
+const radarHome = `<div class="wrap"><div class="radar-panel"><div class="radar-heading"><div><div class="eyebrow">SOCIAL MEDIA · X</div><h2 id="radar-home-title">AI Radar — Updates on X</h2></div><a href="/radar" class="radar-more">Buka AI Radar →</a></div>${xFeed}</div></div>`;
+const radarMain = `<section class="reading-card" aria-labelledby="radar-page-title"><h1 id="radar-page-title">AI Radar — Updates on X</h1>${xFeed}</section>`;
 
 fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(path.join(out,'berita'),{recursive:true});
