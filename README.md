@@ -103,3 +103,12 @@ MIT — lihat [LICENSE](LICENSE).
 ## Halaman artikel dan SEO
 
 `node scripts/build-site.js` menyiapkan `dist/` dengan beranda, arsip, artikel HTML, robots.txt, dan sitemap.xml. Vercel menjalankannya pada tiap deploy; folder build tidak di-commit. Fungsi `/api/newsletter-feed` tetap terpisah. Simpan entri NEWS lama agar URL yang sudah dibagikan tidak hilang.
+
+## AI Radar V2
+
+- `radar-cache.json`: persistent snapshot, versioned in Git; latest valid post per official handle. An error or no result never deletes the previous valid post.
+- `scripts/radar-cache.js`: account list, normalization and restricted media URLs.
+- `scripts/sync-radar.js`: server-only REST adapter reads `WEIR_API_KEY` from its environment, checks the free grant before any billed calls, one request (one result) per account, no retries. It is explicitly invoked only, never from a page visitor or every deployment. Use `node scripts/sync-radar.js` in a trusted server/CI environment with the key, then validate, commit the resulting snapshot and deploy. A Vercel runtime filesystem is not persistent; do not run this as a public Vercel function.
+- Daily publisher: Dots/Weir connected API at 07:00 Asia/Makassar, commits only changed snapshot to main (Vercel Git deploy), with a strict free-credit gate. The actual grant is obtained from the account; target max 20 credits per day, 620 per 31 days. No paid packs or automatic purchases. No token in repository or browser. If the API is unavailable, last good snapshot stays live.
+- Brand images in `assets/radar/` are identification marks from the official sites or official GitHub account; the verified X account avatar is preferred when available. No affiliation implied.
+- Tests: `node scripts/test-radar.js && node scripts/validate-data.js --strict && node scripts/build-site.js`.

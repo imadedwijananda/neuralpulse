@@ -142,32 +142,29 @@ function articleBody(a) {
 }
 const link = a => `<li><a href="${html(a.route)}">${html(a.title)}</a><span>${html(a.category)} · ${html(dateLabel(a.date))}</span></li>`;
 
-const radarArticles = [];
-const radarSeen = new Set();
-for (const item of NEWS) {
-  const key = sourceUrl(item.url)?.href;
-  const article = entries.get(key);
-  if (!article || !SOURCES[article.src] || radarSeen.has(key)) continue;
-  radarSeen.add(key);
-  radarArticles.push(article);
+const {ACCOUNTS,readCache,mediaUrl}=require('./radar-cache');
+const radarCache=readCache();
+const radarDescription = "Satu postingan publik terbaru dari 10 perusahaan AI di X, diperbarui setiap hari pukul 07.00 WITA.";
+const localDate = iso => new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Makassar'}).format(new Date(iso))+' WITA';
+const safeTime = iso => Number.isFinite(Date.parse(iso));
+const synced = Object.values(radarCache.posts).filter(p=>safeTime(p.checkedAt)).map(p=>p.checkedAt).sort().at(-1);
+const radarIntro = '<p class="radar-lead">Pantau unggahan resmi 10 perusahaan AI dalam satu halaman. Snapshot harian pukul 07.00 WITA; bukan linimasa real-time.</p><p class="radar-status" role="status">'+(synced?'Sinkron berhasil terakhir: '+html(localDate(synced)) : 'Menunggu sinkronisasi pertama dari X.')+(radarCache.status!=='ok'?' · Sumber sementara terbatas; data terakhir yang tersedia dipertahankan.':'')+'</p>';
+function xCard([name,handle]) {
+  const p=radarCache.posts[handle.toLowerCase()];
+  const valid=p && /^\d{5,25}$/.test(p.id) && safeTime(p.publishedAt) && typeof p.text==='string';
+  const avatar=valid&&mediaUrl(p.avatar) || (fs.existsSync(path.join(root,'assets/radar',handle.toLowerCase()+'.png'))?'/assets/radar/'+handle.toLowerCase()+'.png':null);
+  const logo=avatar?'<img class="radar-logo" src="'+html(avatar)+'" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer">':'<span class="radar-logo radar-initial" aria-hidden="true">'+html(name.slice(0,2).toUpperCase())+'</span>';
+  const source='https://x.com/'+handle;
+  const media=valid&&Array.isArray(p.media)?p.media.slice(0,4).map(m=>{
+    const v=mediaUrl(m.video), i=mediaUrl(m.image);
+    return v?'<video controls playsinline preload="none" '+(i?'poster="'+html(i)+'" ':'')+'src="'+html(v)+'" aria-label="Video postingan X"></video>':i?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+html(i)+'" alt="Media postingan '+html(name)+'">':'';
+  }).join(''):'';
+  return '<article class="radar-card radar-x-card" data-account="'+html(handle)+'"><div class="radar-brand">'+logo+'<div><h3>'+html(name)+'</h3><a href="'+source+'" target="_blank" rel="noopener noreferrer">@'+html(handle)+'</a></div><span class="radar-x-mark" aria-label="X">𝕏</span></div>'+
+  (valid?'<time class="radar-post-date" datetime="'+html(p.publishedAt)+'">'+html(localDate(p.publishedAt))+'</time><p class="radar-post-text">'+html(p.text)+'</p>'+(media?'<div class="radar-media">'+media+'</div>':'')+'<div class="radar-actions"><a href="'+source+'/status/'+html(p.id)+'" target="_blank" rel="noopener noreferrer">Buka postingan asli ↗</a></div>':'<p class="radar-summary">Postingan belum tersedia dari sinkronisasi X.</p><div class="radar-actions"><a href="'+source+'" target="_blank" rel="noopener noreferrer">Lihat profil resmi ↗</a></div>')+'</article>';
 }
-radarArticles.sort((a,b) => Date.parse(b.date) - Date.parse(a.date) || a.route.localeCompare(b.route));
-const radarRecent = radarArticles.slice(0,60);
-const radarDescription = "Pantau linimasa publik perusahaan AI di X dalam satu halaman.";
-function radarCard(a, heading) {
-  return `<article class="radar-card" data-radar-card data-company="${html(a.src)}" data-category="${html(a.cat)}">
-    <p class="radar-meta"><strong>${html(SOURCES[a.src].name)}</strong><span>${html(a.category)}</span><time datetime="${html(a.date)}">${html(dateLabel(a.date))}</time></p>
-    <${heading}><a href="${html(a.route)}">${html(a.title)}</a></${heading}>
-    <p class="radar-summary">${html(a.summary)}</p>
-    <div class="radar-actions"><a href="${html(a.route)}">Baca penjelasan</a><a href="${html(a.source.href)}">Sumber: ${html(a.outlet)}</a></div>
-  </article>`;
-}
-const options = (list) => list.map(([id,label])=>`<option value="${html(id)}">${html(label)}</option>`).join('');
-const xAccounts = [['OpenAI','OpenAI'],['Anthropic','AnthropicAI'],['Google DeepMind','GoogleDeepMind'],['Meta AI','AIatMeta'],['xAI','xai'],['Mistral AI','MistralAI'],['DeepSeek','deepseek_ai'],['Hugging Face','huggingface'],['Microsoft AI','MicrosoftAI'],['NVIDIA AI','NVIDIAAI']];
-const xCards = xAccounts.map(([name,handle]) => `<article class="radar-card"><h3>${html(name)}</h3><p><a href="https://x.com/${handle}" target="_blank" rel="noopener noreferrer">@${handle} · Lihat profil X ↗</a></p><a class="twitter-timeline" data-theme="dark" data-height="420" href="https://twitter.com/${handle}">Buka linimasa ${html(name)} di X</a></article>`).join('');
-const xFeed = `<p class="radar-lead">Pantau linimasa publik perusahaan AI di satu halaman. Urutan dan ketersediaan postingan mengikuti widget X; jika tidak tampil, gunakan tautan profil.</p><div class="radar-grid">${xCards}</div><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>`;
+const xFeed = radarIntro+'<div class="radar-grid radar-x-grid">'+ACCOUNTS.map(xCard).join('')+'</div>';
 const radarHome = `<div class="wrap"><div class="radar-panel"><div class="radar-heading"><div><div class="eyebrow">SOCIAL MEDIA · X</div><h2 id="radar-home-title">AI Radar — Updates on X</h2></div><a href="/radar" class="radar-more">Buka AI Radar →</a></div>${xFeed}</div></div>`;
-const radarMain = `<section class="reading-card" aria-labelledby="radar-page-title"><h1 id="radar-page-title">AI Radar — Updates on X</h1>${xFeed}</section>`;
+const radarMain = `<section class="reading-card" aria-labelledby="radar-page-title"><div class="eyebrow">AI RADAR V2 · SOCIAL MEDIA</div><h1 id="radar-page-title">AI Radar — Updates on X</h1>${xFeed}</section>`;
 
 fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(path.join(out,'berita'),{recursive:true});
