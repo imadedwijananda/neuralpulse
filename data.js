@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = '2026-12-23T06:38:00+08:00';
+const LAST_UPDATED = '2026-12-24T06:30:08+08:00';
 
 const SOURCES = {
   "openai": {
@@ -146,6 +146,12 @@ const HERO_STATS = [
 
 const TICKER = [
   {
+    "src": "openai",
+    "date": "2026-12-23T00:00:00+08:00",
+    "text": "OpenAI demonstrasikan **GPT-Ada** untuk adegan animasi 3D yang dapat diedit.",
+    "url": "https://openai.com/index/animating-worlds/"
+  },
+  {
     "src": "deepmind",
     "date": "2026-12-22T22:02:46+08:00",
     "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
@@ -162,6 +168,12 @@ const TICKER = [
     "date": "2026-12-22T10:09:18+08:00",
     "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
     "text": "Moonshot rilis **Kimi K3.2 Flash** berkonteks ^^1M token^^ dengan tarif API $0,30/1M input"
+  },
+  {
+    "src": "mistral",
+    "date": "2026-12-22T00:00:00+08:00",
+    "text": "Mistral bentuk **Discovery** untuk mengembangkan AI dan instrumen riset ilmiah.",
+    "url": "https://mistral.ai/news/mistral-discovery/"
   },
   {
     "src": "openai",
@@ -204,22 +216,25 @@ const TICKER = [
     "date": "2026-12-21T00:00:00+08:00",
     "url": "https://www.anthropic.com/news/updating-claudes-constitution",
     "text": "Anthropic terbitkan **versi 2** konstitusi Claude"
-  },
-  {
-    "src": "mistral",
-    "date": "2026-12-21T00:00:00+08:00",
-    "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
-    "text": "Mistral buka pratinjau **Voxtral 3.1** untuk transkripsi dan suara"
-  },
-  {
-    "src": "openai",
-    "date": "2026-12-20T09:19:35+08:00",
-    "url": "https://github.com/openai/math/blob/main/history.md",
-    "text": "OpenAI merilis manuskrip yang **mengklaim bukti** kasus rank konjektur Birch dan Swinnerton-Dyer"
   }
 ];
 
 const FEATURED = [
+  {
+    "src": "openai",
+    "title": "OpenAI demonstrasikan GPT-Ada untuk animasi 3D yang dapat diedit ulang",
+    "sum": "OpenAI memperlihatkan penggunaan GPT-Ada untuk membantu seniman membuat dan menyunting adegan animasi 3D. Demonstrasi ini masih bagian dari riset dan akses awal Voyager, bukan peluncuran alat animasi untuk seluruh pengguna.",
+    "date": "2026-12-23T00:00:00+08:00",
+    "url": "https://openai.com/index/animating-worlds/",
+    "tag": "Headline"
+  },
+  {
+    "src": "mistral",
+    "title": "Mistral Discovery dibentuk untuk mengembangkan AI dan alat riset ilmiah terbuka",
+    "sum": "Mistral AI mengumumkan tim penelitian Mistral Discovery pada 22 Desember 2026. Fokusnya meliputi kolaborasi ahli sains, model untuk penalaran ilmiah, dan pengembangan metode simulasi yang dapat diperiksa komunitas peneliti.",
+    "date": "2026-12-22T00:00:00+08:00",
+    "url": "https://mistral.ai/news/mistral-discovery/"
+  },
   {
     "src": "deepmind",
     "title": "Google DeepMind Rilis Sistem Pengawasan Keamanan Real-Time untuk Agen AI Otonom",
@@ -227,24 +242,98 @@ const FEATURED = [
     "date": "2026-12-22T22:02:46+08:00",
     "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
     "tag": "Headline"
-  },
-  {
-    "src": "openai",
-    "title": "OpenAI Wajibkan Safety Case untuk Setiap Riset Inferensi Lewat Control Room",
-    "sum": "Setiap pekerjaan riset inferensi di OpenAI kini wajib memiliki safety case yang disetujui sebelum boleh berjalan, disertai publikasi dokumen safety case frontier yang disunting.",
-    "date": "2026-12-22T20:00:00+08:00",
-    "url": "https://openai.com/index/openai-safety-cases-update/"
-  },
-  {
-    "src": "moonshot",
-    "title": "Moonshot Luncurkan Kimi K3.2 Flash, Model Cepat Berkonteks 1 Juta Token",
-    "sum": "Model Flash pertama Moonshot AI hadir dengan konteks 1 juta token, input gambar dan video bawaan, serta tarif API 0,30 dolar AS per juta token masukan.",
-    "date": "2026-12-22T10:09:18+08:00",
-    "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
   }
 ];
 
 const NEWS = [
+  {
+    "src": "openai",
+    "cat": "riset",
+    "tag": "Kreatif",
+    "date": "2026-12-23T00:00:00+08:00",
+    "title": "OpenAI demonstrasikan GPT-Ada untuk animasi 3D yang dapat diedit ulang",
+    "sum": "OpenAI memperlihatkan penggunaan GPT-Ada untuk membantu seniman membuat dan menyunting adegan animasi 3D. Demonstrasi ini masih bagian dari riset dan akses awal Voyager, bukan peluncuran alat animasi untuk seluruh pengguna.",
+    "url": "https://openai.com/index/animating-worlds/",
+    "body": [
+      "Pada 23 Desember 2026, OpenAI memperkenalkan serangkaian demonstrasi animasi yang dikembangkan bersama manusia menggunakan model AI tingkat lanjut. GPT-Ada membantu menghasilkan kode dan mengoperasikan perangkat 3D profesional untuk membangun objek, lingkungan, cahaya, gerak kamera, dan karakter. Hal menarik dari pengumuman ini adalah hasilnya bukan sekadar rekaman video yang sudah jadi. Seniman dapat mengubah bagian-bagian adegan secara terpisah. Dengan demikian, sebuah adegan tidak harus dibangun ulang dari awal setiap kali sutradara meminta revisi. OpenAI menyebut pengembangan ini sebagai pratinjau riset, bukan produk animasi siap pakai yang tersedia untuk semua orang.",
+      "Untuk memahami bedanya, bayangkan dua jenis pekerjaan. Pada generator video, revisi objek bisa mengharuskan pembuatan ulang klip. Dalam alur produksi berbasis adegan 3D, objek dan pengaturan yang membuat gambar akhir tersimpan sebagai komponen. Kreator dapat mengubah posisi kamera tanpa mengganti bentuk karakter, menyesuaikan material permukaan tanpa mengubah jalur gerak, atau mempertahankan latar lama ketika memperbaiki ekspresi tokoh. Pendekatan kedua membuka peluang revisi yang lebih terkendali, meski tetap membutuhkan file proyek yang terstruktur dengan baik.",
+      "OpenAI juga menunjukkan contoh bagaimana kode dapat digunakan untuk mengatur perilaku fisik dalam adegan, seperti kain yang bergerak mengikuti gaya lingkungan. Kreator tidak selalu harus mendeskripsikan setiap bingkai secara terpisah apabila gerakan dapat dihitung oleh sistem simulasi. Namun simulasi tidak otomatis menjamin hasil yang diinginkan. Animator tetap perlu memperhatikan benturan objek, gerakan yang terlihat tidak alami, serta konsistensi visual dari satu pengambilan gambar ke berikutnya. Untuk produksi profesional, yang dinilai bukan hanya keindahan satu klip pendek, melainkan apakah hasil tersebut bisa dipertahankan dalam puluhan atau ratusan adegan.",
+      "Penjelasan OpenAI juga membahas penggunaan dunia 3D yang sama untuk lebih dari satu format. Dalam demonstrasi pengembangan gim sebelumnya, OpenAI memperlihatkan bagaimana bahan produksi film CRITTERZ digunakan untuk membuat prototipe permainan yang bisa dijelajahi. Secara praktis, hubungan ini menarik bagi studio yang ingin menyusun animasi, gim, atau pengalaman interaktif dalam satu proyek. Meski demikian, aset film belum tentu langsung memenuhi kebutuhan gim. Pengembang masih harus memeriksa ukuran file, beban grafis, sistem kendali, interaksi pemain, dan bagaimana performanya di perangkat yang menjadi sasaran. Prototipe bukan bukti bahwa kebutuhan produksi lengkap sudah terpenuhi.",
+      "Sebagai ilustrasi bagi studio animasi Indonesia, sebuah tim kecil dapat memulai dari storyboard, lembar desain karakter, serta referensi warna yang telah disetujui. Setelah adegan pertama terbentuk, mereka bisa menguji tiga variasi pencahayaan sambil mempertahankan karakter yang sama. Jika klien memilih salah satunya, tim dapat menggunakan keputusan tersebut untuk memperbaiki adegan berikutnya. Nilai bisnisnya terletak pada seberapa banyak iterasi yang dapat dilakukan dengan biaya dan waktu yang masuk akal. Contoh ini merupakan kemungkinan alur kerja, bukan hasil pengujian GPT-Ada oleh Neural Pulse atau jaminan bahwa sistem akan memenuhi jadwal produksi tertentu.",
+      "Pengumuman ini juga mengingatkan pentingnya penyuntingan suara. OpenAI memperlihatkan penataan efek suara sesuai tindakan di adegan, dengan pengaturan yang dapat disempurnakan manusia. Dalam film, perbedaan waktu antara gerakan visual dan efek suara kecil dapat mengubah kesan kualitas keseluruhan. Tim produksi sebaiknya tetap memisahkan hasil suara, musik, dialog, dan efek menjadi bagian yang mudah ditinjau. Hal lain yang perlu diperhatikan ialah hak penggunaan materi referensi, lisensi aset, izin suara pemeran, serta keamanan desain yang belum dirilis. Kemampuan alat AI tidak otomatis memberikan hak untuk menggunakan konten milik pihak lain.",
+      "GPT-Ada sendiri diperkenalkan dalam program OpenAI Voyager, yang memberikan akses awal kepada sejumlah mitra terpilih. Artinya, kreator belum boleh menganggap kemampuan ini sudah tersedia melalui paket ChatGPT yang mereka miliki atau harga API biasa. Belum ada kepastian publik dari pengumuman animasi mengenai biaya per adegan, kebutuhan perangkat, format ekspor yang dijamin kompatibel, maupun jadwal akses luas. Pertanyaan tersebut penting sebelum sebuah studio mengubah perangkat lunak produksi atau menerima proyek berdasarkan asumsi penghematan biaya. Sebagai persiapan, tim dapat mempertahankan standar penyimpanan aset dan peninjauan manusia yang sudah digunakan sekarang.",
+      "Kesimpulannya, perkembangan ini memperlihatkan arah AI kreatif yang melampaui pembuatan cuplikan video. Apabila pengaturan adegan terus dapat diakses dan ditinjau, teknologi tersebut berpotensi menjadi alat kerja di tengah proses produksi, bukan hanya pembuat hasil akhir. Indikator yang layak diperhatikan pada tahap berikutnya adalah keterbukaan akses, kualitas hasil ketika proyek semakin kompleks, konsistensi antaradegan, dan kemampuan kreator memperbaiki kesalahan tanpa kehilangan kontrol. Sampai ada pengujian lebih luas, demonstrasi OpenAI tetap perlu dipahami sesuai konteksnya sebagai penelitian yang menjanjikan."
+    ],
+    "subheads": [
+      "",
+      "Mengapa adegan yang bisa diedit berbeda",
+      "Simulasi dan kualitas produksi",
+      "Hubungan antara film dan gim",
+      "Contoh bagi studio kecil",
+      "Suara, hak cipta, dan review kreatif",
+      "Siapa yang bisa mengakses GPT-Ada?",
+      "Yang patut dipantau"
+    ],
+    "bodyLinks": [
+      {
+        "text": "demonstrasi pengembangan gim sebelumnya",
+        "url": "https://openai.com/index/next-generation-game-development/"
+      },
+      {
+        "text": "program OpenAI Voyager",
+        "story": "https://openai.com/index/voyager/"
+      }
+    ],
+    "publishedAt": "2026-12-24T06:30:08+08:00"
+  },
+  {
+    "src": "mistral",
+    "cat": "riset",
+    "tag": "Sains",
+    "date": "2026-12-22T00:00:00+08:00",
+    "title": "Mistral Discovery dibentuk untuk mengembangkan AI dan alat riset ilmiah terbuka",
+    "sum": "Mistral AI mengumumkan tim penelitian Mistral Discovery pada 22 Desember 2026. Fokusnya meliputi kolaborasi ahli sains, model untuk penalaran ilmiah, dan pengembangan metode simulasi yang dapat diperiksa komunitas peneliti.",
+    "url": "https://mistral.ai/news/mistral-discovery/",
+    "body": [
+      "Mistral AI membentuk Mistral Discovery sebagai tim riset yang mempertemukan pakar disiplin ilmiah, peneliti AI dan insinyur. Menurut Mistral, tim beranggotakan sekitar dua belas ilmuwan. Agendanya bukan hanya meningkatkan kemampuan model bahasa untuk menjawab pertanyaan sains. Mistral juga ingin mengembangkan instrumen komputasi yang membantu meneliti fenomena fisik, termasuk melalui simulasi. Perusahaan menekankan keterbukaan metode dan kerja sama dengan komunitas ilmiah. Namun pembentukan tim tidak berarti seluruh teknologi yang direncanakan sudah tersedia atau terbukti efektif untuk setiap bidang penelitian.",
+      "Perbedaan antara AI yang membantu kegiatan akademik dan AI yang menjadi bagian dari instrumen penelitian layak dipahami. Dalam kegiatan sehari-hari, model bahasa biasanya berguna untuk merangkum literatur, menjelaskan istilah, atau membantu memperbaiki kode. Instrumen penelitian memiliki tugas lain, misalnya memperkirakan bagaimana suatu sistem berubah ketika parameter tertentu diubah. Hasil perhitungan semacam itu harus dapat dibandingkan dengan teori, eksperimen, atau metode numerik yang sudah dikenal. Jika sebuah model menghasilkan jawaban yang tampak meyakinkan tetapi tidak dapat diuji, jawaban tersebut tidak cukup untuk dijadikan kesimpulan ilmiah.",
+      "Mistral menyebut penelitian terhadap materi kuantum sebagai salah satu contoh arah kerja timnya. Sebuah manuskrip awal tentang spektroskopi materi kuantum di arXiv membahas penggunaan representasi keadaan kuantum berbasis jaringan saraf untuk menghitung sifat eksitasi pada sistem fisik. Makalah tersebut memberikan metode dan pengujian terhadap model yang dijelaskan penulisnya. Bagi pembaca awam, penting membedakan manuskrip awal atau preprint dengan hasil yang telah melalui peninjauan sejawat. Publikasi metode membuat penelitian lebih mudah diperiksa, tetapi tidak serta-merta meniadakan kemungkinan kesalahan. Peneliti independen tetap perlu memeriksa asumsi, batas penerapan, dan apakah hasil dapat direproduksi.",
+      "Kerja sama dengan lembaga penelitian juga mendapat perhatian. Dalam pengumuman terpisah pada Oktober 2026, CERN menjelaskan bahwa lembaga tersebut dan Mistral menandatangani pernyataan niat untuk membangun kemitraan pengembangan model fisika partikel. Tujuannya meliputi pemanfaatan data simulasi tumbukan partikel dari Large Hadron Collider untuk mendukung berbagai pekerjaan analisis. Proyek tersebut masih berupa sasaran pengembangan. Bagi lembaga ilmiah, daya tarik pendekatan ini bukan sekadar sebuah model yang dapat berbicara tentang fisika, tetapi kemungkinan untuk membantu mengolah data penelitian dalam skala besar dengan cara yang dapat diuji secara sistematis.",
+      "Mistral Discovery juga berhubungan dengan perkembangan model Mistral 5 Nano dan Flash, yang diumumkan sebelumnya sebagai model dengan bobot terbuka dalam tahap pratinjau publik. Menurut dokumentasi resmi, model tersebut dilatih dengan arsitektur Mixture-of-Experts dan mendukung masukan teks maupun gambar. Bobot terbuka berarti parameter hasil pelatihan dapat diakses berdasarkan ketentuan lisensi yang berlaku. Ini berbeda dari jaminan bahwa seluruh data pelatihan atau proses pengembangannya terbuka. Laboratorium yang ingin menggunakan model secara mandiri perlu memeriksa lisensi, kebutuhan memori, perangkat keras, dan biaya komputasi nyata, bukan hanya mengandalkan angka jumlah parameter aktif.",
+      "Untuk mahasiswa dan dosen di Indonesia, implikasinya bisa lebih luas daripada penggunaan chatbot. Sebagai contoh, kelompok riset material yang sedang membandingkan beberapa simulasi dapat memakai AI untuk membantu menyiapkan skrip analisis dan merapikan dokumentasi eksperimen. Mereka lalu menjalankan perhitungan yang sama dengan parameter tercatat serta memeriksa hasil melalui pendekatan pembanding. Dengan cara ini, AI menjadi bantuan untuk mempercepat siklus pekerjaan tanpa menggantikan metode verifikasi. Contoh tersebut merupakan ilustrasi kemungkinan penerapan, bukan klaim bahwa Mistral Discovery sudah memberikan akses tertentu atau menyelesaikan masalah penelitian bagi kampus Indonesia.",
+      "Pendekatan terbuka juga memiliki sisi praktis yang sering terlupakan. Reproduksi riset memerlukan lebih dari file model yang dapat diunduh. Versi perangkat lunak, data yang diperbolehkan, konfigurasi komputasi, pilihan parameter, serta aturan evaluasi perlu dicatat. Jika dua tim memakai perangkat dan pengaturan berbeda, mereka dapat memperoleh hasil berbeda meski memulai dari model yang sama. Selain itu, bahan penelitian yang bersifat rahasia tidak boleh otomatis dikirim ke layanan eksternal ketika aturan lembaga belum memperbolehkannya. Karena itu, biaya total dan tata kelola data sebaiknya menjadi pertimbangan sejak tahap perencanaan.",
+      "Perkembangan Mistral Discovery patut diikuti karena menempatkan kolaborasi ilmiah dan instrumen komputasi sebagai prioritas tersendiri. Akan tetapi, ukuran keberhasilannya bukan sekadar banyaknya angka benchmark yang dikutip dalam pengumuman perusahaan. Publik perlu menilai apakah alat yang dikembangkan dapat diperiksa, apakah peneliti lain dapat menjalankan ulang metode tersebut, dan apakah hasilnya benar-benar menambah kemampuan mempelajari masalah yang relevan. Bagi pembaca yang tertarik mencoba AI untuk riset, langkah terbaik saat ini adalah mengidentifikasi satu pekerjaan nyata yang dapat diverifikasi, mencatat batasnya, dan menilai hasil sebelum memperluas penggunaan."
+    ],
+    "subheads": [
+      "",
+      "Bukan hanya chatbot untuk ilmuwan",
+      "Contoh riset materi kuantum",
+      "Kemitraan ilmiah",
+      "Model terbuka dan kebutuhan komputasi",
+      "Peluang untuk kampus Indonesia",
+      "Apa yang perlu dicatat dalam eksperimen",
+      "Tolok ukur yang lebih bermakna"
+    ],
+    "bodyLinks": [
+      {
+        "text": "manuskrip awal tentang spektroskopi materi kuantum",
+        "url": "https://arxiv.org/abs/2612.08449"
+      },
+      {
+        "text": "CERN menjelaskan",
+        "url": "https://home.cern/cern-and-mistral-join-forces-to-accelerate-ai-for-science/"
+      },
+      {
+        "text": "Mistral 5 Nano dan Flash",
+        "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
+      },
+      {
+        "text": "model dengan bobot terbuka",
+        "story": "https://mistral.ai/news/mistral-5/"
+      }
+    ],
+    "publishedAt": "2026-12-24T06:30:08+08:00"
+  },
   {
     "src": "deepmind",
     "cat": "riset",
@@ -939,6 +1028,12 @@ const NEWS = [
 
 const TIMELINE = [
   {
+    "date": "2026-12-23T00:00:00+08:00",
+    "title": "OpenAI demonstrasikan GPT-Ada untuk animasi 3D yang dapat diedit ulang",
+    "desc": "GPT-Ada diperlihatkan membantu produksi animasi 3D yang dapat diedit, melalui pratinjau riset Voyager.",
+    "url": "https://openai.com/index/animating-worlds/"
+  },
+  {
     "date": "2026-12-22T22:02:46+08:00",
     "title": "Google DeepMind Rilis Pengawas Keamanan Agen AI",
     "desc": "Sistem hibrida memeriksa tindakan agen secara real-time di Antigravity dan Gemini.",
@@ -958,6 +1053,12 @@ const TIMELINE = [
   },
   {
     "date": "2026-12-22T00:00:00+08:00",
+    "title": "Mistral Discovery dibentuk untuk mengembangkan AI dan alat riset ilmiah terbuka",
+    "desc": "Tim Mistral Discovery menggabungkan keahlian sains dan AI untuk riset serta metode simulasi terbuka.",
+    "url": "https://mistral.ai/news/mistral-discovery/"
+  },
+  {
+    "date": "2026-12-22T00:00:00+08:00",
     "title": "OpenAI Perbarui ChatGPT for Financial Services",
     "desc": "Pencarian dokumen dan alat penyaringan perusahaan diperbarui.",
     "url": "https://openai.com/index/chatgpt-financial-services-updates/"
@@ -967,17 +1068,5 @@ const TIMELINE = [
     "title": "OpenAI Buka Program Voyager",
     "desc": "Program ini memberi mitra terpilih akses awal ke GPT-Ada.",
     "url": "https://openai.com/index/voyager/"
-  },
-  {
-    "date": "2026-12-21T14:00:00+08:00",
-    "title": "GPT-Ada Dipakai dalam Dua Preprint Fisika",
-    "desc": "Fisikawan memakai GPT-Ada untuk model alam semesta yang mengembang dan simulasi partikel.",
-    "url": "https://openai.com/index/gpt-ada-physics/"
-  },
-  {
-    "date": "2026-12-21T00:00:00+08:00",
-    "title": "Anthropic Laporkan Perubahan Peran Peneliti dalam Riset AI",
-    "desc": "Agen makin sering mengerjakan tugas dengan pengawasan manusia.",
-    "url": "https://www.anthropic.com/research/ai-changing-ai-research"
   }
 ];
