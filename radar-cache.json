@@ -1,6 +1,111 @@
 {
   "version": 1,
-  "attemptedAt": "2026-12-22T03:55:00.000Z",
-  "status": "unavailable",
-  "posts": {}
+  "attemptedAt": "2026-12-23T23:04:40.761Z",
+  "status": "partial",
+  "posts": {
+    "openai": {
+      "id": "2135793003688288338",
+      "text": "What you are about to see was created collaboratively between humans and GPT-Ada, one of our Voyager models.\n\nhttps://t.co/RJcWuzqyjP https://t.co/0SALyl93PJ",
+      "publishedAt": "2026-12-23T17:41:47.000Z",
+      "url": "https://x.com/OpenAI/status/2135793003688288338",
+      "avatar": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_normal.jpg",
+      "media": [
+        {
+          "type": "video",
+          "image": "https://pbs.twimg.com/amplify_video_thumb/2135792941818134528/img/gFjYsEa3wAd_AzUA.jpg",
+          "video": "https://video.twimg.com/amplify_video/2135792941818134528/vid/avc1/1920x1080/63LMOkNBX18BA962.mp4?tag=29"
+        }
+      ],
+      "checkedAt": "2026-12-23T23:04:40.761Z"
+    },
+    "anthropicai": {
+      "id": "2135847190467641383",
+      "text": "Mathematician David Jordan has been working with us to formalize his field, quantum topology (which used to be almost entirely unrepresented in Lean).\n\nIn this post, he describes the methods that produced this library of high-quality formal mathematics.\n\nhttps://t.co/POe7de2Eqf",
+      "publishedAt": "2026-12-23T21:17:06.000Z",
+      "url": "https://x.com/AnthropicAI/status/2135847190467641383",
+      "avatar": "https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_normal.jpg",
+      "media": [],
+      "checkedAt": "2026-12-23T23:04:40.761Z"
+    },
+    "googledeepmind": {
+      "id": "2135813347052536029",
+      "text": "In 2026, we made @Antigravity more useful for everyday research: helping teams analyze papers, decode chemical data, design potential new medicines, and study human DNA. 🧵 https://t.co/KpYJ7dSM5i",
+      "publishedAt": "2026-12-23T19:02:38.000Z",
+      "url": "https://x.com/GoogleDeepMind/status/2135813347052536029",
+      "avatar": "https://pbs.twimg.com/profile_images/1695024885070737408/-M-HSH5P_normal.jpg",
+      "media": [
+        {
+          "type": "animated_gif",
+          "image": null,
+          "video": "https://video.twimg.com/tweet_video/HaPuU8wXEAA0kSB.mp4"
+        }
+      ],
+      "checkedAt": "2026-12-23T23:04:40.761Z"
+    },
+    "aiatmeta": {
+      "id": "2135817281938887162",
+      "text": "RT @CuriousRefuge: Check out \"The Goldfish,\" our latest short here at Curious Refuge, made with @AIatMeta's new Muse Video 2. This short wa…",
+      "publishedAt": "2026-12-23T19:18:16.000Z",
+      "url": "https://x.com/AIatMeta/status/2135817281938887162",
+      "avatar": "https://pbs.twimg.com/profile_images/2102933421458665472/o_KTIjw3_normal.png",
+      "media": [],
+      "checkedAt": "2026-12-23T23:04:40.761Z"
+    },
+    "mistralai": {
+      "id": "2135646884492714155",
+      "text": "Dear Santa,\n\nNever mind.\n\nThe Max plan is here: https://t.co/npGRDD5cyA",
+      "publishedAt": "2026-12-23T08:01:10.000Z",
+      "url": "https://x.com/MistralAI/status/2135646884492714155",
+      "avatar": "https://pbs.twimg.com/profile_images/2135687915556466688/EASMtSUv_normal.jpg",
+      "media": [],
+      "checkedAt": "2026-12-23T23:04:40.761Z"
+    },
+    "deepseek_ai": {
+      "id": "2132452693746864478",
+      "text": "🚀 DeepSeek-V4.1-Flash-1214 is here! More autonomy. Less effort.\n\nNow live across Web, App & API, with stronger agentic capabilities and faster task completion. API calls remain unchanged.\n\nV4.1-Flash-1214 systematically addresses key limitations of its predecessor and dramatically reduces end-to-end task time through parallel tool calls at comparable output lengths. On benchmarks, it now rivals open-source models several times its size in overall performance, though a gap remains with leading proprietary models.\n\n1/5",
+      "publishedAt": "2026-12-14T12:28:35.000Z",
+      "url": "https://x.com/deepseek_ai/status/2132452693746864478",
+      "avatar": "https://pbs.twimg.com/profile_images/1717417613775757312/Uk1zNOj4_normal.jpg",
+      "media": [
+        {
+          "type": "photo",
+          "image": "https://pbs.twimg.com/media/HZf9DpVakAADeK4.png?name=orig",
+          "video": null
+        },
+        {
+          "type": "photo",
+          "image": "https://pbs.twimg.com/media/HZf9EkIa0AAoWRk.jpg?name=orig",
+          "video": null
+        }
+      ],
+      "checkedAt": "2026-12-23T23:04:40.761Z"
+    },
+    "huggingface": {
+      "id": "2135707377122857276",
+      "text": "RT @adithya_s_k: FineEnvs just crossed 1 MILLION downloads! 🚀\n\n&gt; We started FineEnvs to bridge the gap between how frontier labs approach R…",
+      "publishedAt": "2026-12-23T12:01:32.000Z",
+      "url": "https://x.com/huggingface/status/2135707377122857276",
+      "avatar": "https://pbs.twimg.com/profile_images/1991559933473497089/mbrRS49P_normal.jpg",
+      "media": [],
+      "checkedAt": "2026-12-23T23:04:40.761Z"
+    },
+    "microsoftai": {
+      "id": "2135055662061420927",
+      "text": "RT @fal: Latest speech models from @MicrosoftAI are now available on fal\n\n- Generate expressive, natural-sounding speech across 28 locales.…",
+      "publishedAt": "2026-12-21T16:51:51.000Z",
+      "url": "https://x.com/MicrosoftAI/status/2135055662061420927",
+      "avatar": "https://pbs.twimg.com/profile_images/2112590524376825856/xbY9DiiU_normal.jpg",
+      "media": [],
+      "checkedAt": "2026-12-23T23:04:40.761Z"
+    },
+    "nvidiaai": {
+      "id": "2135487821628752302",
+      "text": "A voice agent that can take direction. 🗣️\n\n@ZyphraAI’s ZONOS3-Small brings speech generation, transcription, and audio understanding into one open model.\n\nCongrats to the Zyphra team on the launch! 👏",
+      "publishedAt": "2026-12-22T21:29:06.000Z",
+      "url": "https://x.com/NVIDIAAI/status/2135487821628752302",
+      "avatar": "https://pbs.twimg.com/profile_images/2055340743552831488/me-KUIug_normal.png",
+      "media": [],
+      "checkedAt": "2026-12-23T23:04:40.761Z"
+    }
+  }
 }
