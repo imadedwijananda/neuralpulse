@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = "2026-12-24T06:42:00+08:00";
+const LAST_UPDATED = "2026-12-25T06:28:43+08:00";
 
 const SOURCES = {
   "openai": {
@@ -153,6 +153,13 @@ const TICKER = [
     "outlet": "The Verge"
   },
   {
+    "src": "openai",
+    "date": "2026-12-24T00:00:00+08:00",
+    "text": "OpenAI hadirkan **Sound Generation** di ChatGPT dan Codex untuk proyek kreatif.",
+    "url": "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015",
+    "outlet": "OpenAI Developer Community"
+  },
+  {
     "src": "deepmind",
     "text": "**Google DeepMind:** 100.000+ engineer uji **Gemini Neon & Helium**; Helium hemat ^^>40%^^ token keluaran",
     "date": "2026-12-23T03:20:00+08:00",
@@ -211,12 +218,6 @@ const TICKER = [
     "date": "2026-12-21T14:00:00+08:00",
     "url": "https://openai.com/index/gpt-ada-physics/",
     "text": "Fisikawan pakai **GPT-Ada** untuk dua masalah lama di fisika"
-  },
-  {
-    "src": "anthropic",
-    "date": "2026-12-21T00:00:00+08:00",
-    "url": "https://www.anthropic.com/research/ai-changing-ai-research",
-    "text": "Anthropic laporkan pergeseran peran manusia dalam **riset AI**"
   }
 ];
 
@@ -249,6 +250,49 @@ const FEATURED = [
 ];
 
 const NEWS = [
+  {
+    "src": "openai",
+    "cat": "produk",
+    "tag": "Produk",
+    "date": "2026-12-24T00:00:00+08:00",
+    "title": "OpenAI Hadirkan Sound Generation di ChatGPT dan Codex untuk Proyek Kreatif",
+    "sum": "OpenAI memperkenalkan pembuatan audio dari teks untuk efek suara, suasana, musik instrumental, dan narasi dalam proyek kreatif. Fitur ini tersedia melalui web dan desktop untuk pelanggan berbayar, tetapi belum melalui API.",
+    "url": "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015",
+    "outlet": "OpenAI Developer Community",
+    "subheads": [
+      "Apa yang berubah bagi kreator?",
+      "Empat kebutuhan suara dalam satu proyek",
+      "Contoh alur kerja video pendek",
+      "Batas fitur dan akses",
+      "Periksa hasil sebelum dipublikasikan",
+      "Pertimbangan bagi tim kecil",
+      "Mengapa pembaruan ini penting"
+    ],
+    "body": [
+      "Pada pengumuman 24 Desember 2026, OpenAI menjelaskan bahwa ChatGPT dan Codex kini dapat menggunakan model khusus pembuat suara. Model tersebut tidak hanya membacakan teks, tetapi juga menghasilkan lapisan audio untuk video, animasi dan permainan. Pengguna bisa menjelaskan suasana yang diinginkan serta menentukan kapan bunyi tertentu muncul. OpenAI menyebut kombinasi kemampuan tersebut dengan pemahaman visual GPT-6.3 Astra membantu menyesuaikan bunyi dengan peristiwa dalam adegan. Artinya, kreator dapat mulai merancang suara ketika menyusun visual, bukan baru memikirkannya setelah seluruh video selesai. Ini adalah penambahan kemampuan produksi media, berbeda dari sekadar berbicara dengan asisten melalui mikrofon.",
+      "Secara praktis, ada empat jenis kebutuhan audio yang berbeda. Efek suara memberi penekanan pada kejadian tertentu, misalnya pintu terbuka dalam sebuah animasi. Ambience menggambarkan suasana tempat seperti lingkungan taman atau ruangan yang ramai. Musik instrumental membangun nuansa emosional tanpa vokal, sedangkan narasi menyampaikan informasi kepada penonton. Dalam sebuah video promosi, keempatnya tidak harus digunakan sekaligus. Untuk video tutorial, misalnya, suara narasi yang jelas jauh lebih penting daripada musik yang dramatis. Pilihan kreatif sebaiknya mengikuti tujuan video, bukan jumlah efek yang dapat dihasilkan. Terlalu banyak bunyi justru dapat membuat pesan utama sulit dipahami.",
+      "Bayangkan tim pemasaran sebuah hotel di Bali sedang menyiapkan video vertikal berdurasi pendek. Tim bisa menentukan terlebih dahulu urutan gambar: lobi, kolam renang, kamar, lalu halaman informasi pemesanan. Susun naskah pendek yang sesuai durasi dan cantumkan kapan setiap bagian perlu terdengar. Setelah itu, tinjau apakah penekanan suara mengikuti perpindahan gambar dan apakah narasi tetap menjadi fokus. Ini adalah ilustrasi alur kerja, bukan hasil pengujian produk oleh Neural Pulse. Proses serupa dapat dipakai untuk video edukasi, prototipe permainan atau materi demonstrasi perangkat lunak. Untuk revisi, catat bagian yang terlalu keras, terlalu panjang atau tidak tepat waktu agar perubahan lebih terarah dibanding meminta seluruh video dibuat ulang.",
+      "Menurut panduan resmi pembuatan suara, akses tersedia secara global melalui web dan aplikasi desktop pada paket berbayar. Di ChatGPT, fitur memerlukan mode Work dengan penalaran lebih tinggi, bukan Instant. OpenAI juga menyatakan kemampuan ini belum tersedia melalui API, sehingga pengembang belum dapat menganggapnya sebagai layanan otomatis untuk produk sendiri. Batas pemakaian tetap berlaku. Dokumentasi menjelaskan pula bahwa model berfokus pada audio baru dari teks, bukan menyunting rekaman yang sudah dimiliki. Dukungan kloning suara, lagu dengan vokal, serta pembuatan musik yang meniru gaya artis tertentu tidak tersedia. Jika tombol atau kemampuan itu tidak muncul di perangkat, periksa platform, mode dan akses akun sebelum menyimpulkan bahwa seluruh fitur rusak.",
+      "Dalam Sound System Card yang diterbitkan pada 23 Desember, OpenAI turut membahas risiko audio yang terdengar meyakinkan. Narasi sintetik tetap harus ditinjau oleh manusia karena pilihan kata, penekanan, dan intonasi dapat mengubah makna. Bagi bisnis, langkah yang masuk akal adalah memastikan naskah tidak menjanjikan hal yang belum pasti, nama merek diucapkan dengan benar, serta informasi harga dan kontak sesuai sumber resmi. Jangan membuat suara seolah berasal dari individu nyata tanpa izin. Jika proyek membutuhkan aset pihak ketiga, pastikan hak penggunaan aset tersebut jelas. Periksa juga hasil akhir melalui pengeras suara ponsel, bukan hanya headphone, karena penonton media sosial kerap memakai perangkat yang berbeda.",
+      "Untuk tim kreatif kecil, nilai ekonominya belum tentu berasal dari menghapus semua pekerjaan audio. Penghematan mungkin muncul saat membuat beberapa rancangan awal, menguji berbagai suasana, atau menyelaraskan rencana suara dengan visual sebelum melibatkan editor. Namun, jumlah percobaan, waktu revisi dan standar kualitas proyek akan memengaruhi biaya sebenarnya. Sebelum menerapkannya secara rutin, tetapkan ukuran keberhasilan sederhana: apakah pesan mudah didengar, apakah hasil layak dipublikasikan, dan apakah waktu pengerjaan berkurang dibanding proses sebelumnya. Catat kebutuhan pemakaian serta batas yang terlihat di akun. Fitur dalam langganan bukan berarti pemakaian tanpa batas, dan akses aplikasi berbeda dari lisensi atau akses untuk otomatisasi komersial melalui API.",
+      "Neural Pulse melihat pengumuman ini sebagai bagian dari pergeseran asisten AI menuju lingkungan produksi multimodal. Sebelumnya, demonstrasi GPT-Ada untuk animasi yang dapat diedit menunjukkan bagaimana model AI berperan dalam proses visual. Pembuatan suara memperluas pilihan kreator, tetapi tidak menjadikan semua hasil otomatis siap tayang. Pemahaman cerita, pemeriksaan kualitas dan tanggung jawab publikasi tetap penting. Bagi pembaca yang ingin mengikuti perkembangan ini, dokumentasi produk adalah rujukan lebih baik daripada mengandalkan video demonstrasi saja, terutama untuk membedakan kemampuan yang tersedia sekarang dari rencana pengembangan berikutnya."
+    ],
+    "bodyLinks": [
+      {
+        "text": "panduan resmi pembuatan suara",
+        "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+      },
+      {
+        "text": "Sound System Card",
+        "url": "https://deploymentsafety.openai.com/sound"
+      },
+      {
+        "text": "demonstrasi GPT-Ada untuk animasi yang dapat diedit",
+        "story": "https://openai.com/index/animating-worlds/"
+      }
+    ],
+    "publishedAt": "2026-12-25T06:28:43+08:00"
+  },
   {
     "src": "anthropic",
     "cat": "policy",
@@ -1130,6 +1174,13 @@ const TIMELINE = [
     "outlet": "The Verge"
   },
   {
+    "date": "2026-12-24T00:00:00+08:00",
+    "title": "OpenAI Hadirkan Sound Generation",
+    "desc": "Model khusus pembuat audio dari teks tersedia pada web dan desktop ChatGPT berbayar, belum lewat API.",
+    "url": "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015",
+    "outlet": "OpenAI Developer Community"
+  },
+  {
     "date": "2026-12-23T03:20:00+08:00",
     "title": "Google DeepMind Paparkan Post-Training Gemini Neon & Helium",
     "desc": "Lebih dari 100.000 engineer Google beralih ke alur kerja agen-pertama; Helium hemat lebih dari 40% token keluaran dibanding Hydrogen.",
@@ -1158,11 +1209,5 @@ const TIMELINE = [
     "title": "NVIDIA Rilis Nemotron-Labs Dory2.0 4B Open Weights",
     "desc": "Model bahasa berulang 4B ini meningkatkan skor AIME25 dari 74,8 menjadi 94,6 saat dijalankan hingga empat putaran inferensi.",
     "url": "https://research.nvidia.com/labs/nemotron/dory2.0/"
-  },
-  {
-    "date": "2026-12-22T10:09:18+08:00",
-    "title": "Moonshot AI Luncurkan Kimi K3.2 Flash",
-    "desc": "Model kecil pertama Moonshot dengan konteks 1 juta token, dukungan video, dan biaya efisien.",
-    "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
   }
 ];
