@@ -85,7 +85,7 @@
 .radar-video{grid-column:1/-1;min-width:0;display:grid;gap:8px}
 .radar-video-trigger{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:152px;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(145,211,255,.23);border-radius:10px;background:radial-gradient(ellipse at 50% 20%,#173557,#080c17 74%);color:#fff!important;text-decoration:none;text-align:center;padding:12px;font-weight:650}
 .radar-media .radar-video-poster{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-height:none;object-fit:cover;opacity:.52}
-.radar-video-trigger:has(.radar-video-poster)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,rgba(4,7,15,.7))}
+.radar-video-trigger::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,rgba(4,7,15,.7))}
 .radar-video-play{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(9,20,39,.85);font-size:1.25rem;padding-left:3px}
 .radar-video-label{font-size:.9rem}.radar-video-provider{font-size:.72rem;color:#c1d6e8}
 .radar-video-trigger:focus-visible,.radar-video-trigger:hover{outline:2px solid #8edbff;outline-offset:2px}
@@ -94,3 +94,18 @@
 .radar-video-status{font-size:.78rem;line-height:1.4;color:var(--text-dim,#b4c6bf)}
 .radar-video-fallback{font-size:.78rem;color:#91d3ff;text-decoration:underline;text-underline-offset:3px;min-height:28px;display:inline-flex;align-items:center}
 .radar-video [hidden]{display:none!important}
+
+/* Mobile Radar: the tap target is a native button. Player lives outside the swipe carousel. */
+button.radar-video-trigger{width:100%;max-width:100%;font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(145,211,255,.18);z-index:0}
+.radar-video-trigger>*{pointer-events:none}
+.radar-video-trigger .radar-video-poster{z-index:-1}
+.radar-video-player{box-sizing:border-box;position:fixed;margin:auto;inset:0;color:#f5f5f7;background:#121927;width:min(calc(100% - 28px),550px);max-width:calc(100% - 28px);max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:16px;border:1px solid #46618a;border-radius:18px;box-shadow:0 16px 55px rgba(0,0,0,.6);z-index:9999}
+.radar-video-player:not([open]){display:none}
+.radar-video-player::backdrop{background:rgba(0,0,0,.82)}
+.radar-video-player-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.radar-video-player-header h2{font-size:1.05rem;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.radar-video-player-close{flex:0 0 44px;width:44px;height:44px;color:#f5f5f7;background:#253247;border:1px solid #56729b;border-radius:11px;font-size:1.45rem;line-height:1;cursor:pointer;touch-action:manipulation}
+.radar-video-player-body{width:100%;min-width:0;min-height:100px;overflow:hidden}
+.radar-video-player-body iframe,.radar-video-player-body .twitter-video,.radar-video-player-body twitter-widget{max-width:100%!important;min-width:0!important;margin-inline:auto!important}
+.radar-video-player-status{font-size:.85rem;color:#b6c8de;line-height:1.55;margin:10px 0}
+.radar-video-player-link{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;border:1px solid #426e9f;border-radius:10px;color:#a6d9ff;background:#182a42;text-decoration:none;font-weight:650;padding:8px 12px;margin-top:12px;touch-action:manipulation}
