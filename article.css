@@ -65,7 +65,7 @@
  .radar-home .radar-card{scroll-snap-align:start}
 }
 
-/* Radar V2: lightweight snapshots, with no third-party script or visitor API calls. */
+/* Radar V2: lightweight snapshots, with no visitor API calls; X embeds load only on request. */
 .radar-x-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:14px}
 .radar-x-card{padding:18px;gap:14px;background:linear-gradient(155deg,rgba(145,211,255,.075),rgba(255,255,255,.025));border-color:rgba(145,211,255,.15)}
 .radar-brand{display:flex;align-items:center;gap:11px;min-width:0}
@@ -80,3 +80,17 @@
 .radar-media img,.radar-media video{width:100%;max-height:300px;object-fit:contain;border-radius:10px;background:#08090c;min-width:0}
 .radar-x-card .radar-actions{border-top:1px solid rgba(145,211,255,.13);padding-top:12px}
 @media(max-width:520px){.radar-x-grid{grid-template-columns:1fr}.radar-x-card{padding:15px}.radar-brand h3{font-size:1rem}}
+
+/* Official X video player: never load an SDK or media file until a viewer requests it. */
+.radar-video{grid-column:1/-1;min-width:0;display:grid;gap:8px}
+.radar-video-trigger{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:152px;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(145,211,255,.23);border-radius:10px;background:radial-gradient(ellipse at 50% 20%,#173557,#080c17 74%);color:#fff!important;text-decoration:none;text-align:center;padding:12px;font-weight:650}
+.radar-media .radar-video-poster{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-height:none;object-fit:cover;opacity:.52}
+.radar-video-trigger:has(.radar-video-poster)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,rgba(4,7,15,.7))}
+.radar-video-play{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(9,20,39,.85);font-size:1.25rem;padding-left:3px}
+.radar-video-label{font-size:.9rem}.radar-video-provider{font-size:.72rem;color:#c1d6e8}
+.radar-video-trigger:focus-visible,.radar-video-trigger:hover{outline:2px solid #8edbff;outline-offset:2px}
+.radar-video-embed{min-width:0;width:100%;overflow:hidden;border-radius:10px;color:inherit}
+.radar-video-embed iframe,.radar-video-embed .twitter-video{max-width:100%!important;min-width:0!important}
+.radar-video-status{font-size:.78rem;line-height:1.4;color:var(--text-dim,#b4c6bf)}
+.radar-video-fallback{font-size:.78rem;color:#91d3ff;text-decoration:underline;text-underline-offset:3px;min-height:28px;display:inline-flex;align-items:center}
+.radar-video [hidden]{display:none!important}
