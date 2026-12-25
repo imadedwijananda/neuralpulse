@@ -22,23 +22,28 @@ function buildTools({root,out,page,html,json,site}){
   const [category,name,url,price,desc,audience,added='2026-12-25',...extra]=line.split('|');
   const u=new URL(url);const id=slug(name);
   if(!groups[category]||!pricing[price]||!desc||!audience||!id||seen.has(id)||u.protocol!=='https:'||u.username||u.password||extra.length||!/^\d{4}-\d{2}-\d{2}$/.test(added)||!Number.isFinite(Date.parse(added)))throw Error('Invalid tool row: '+(i+1));
-  seen.add(id);return {category,name,url:u.href,price,desc,audience,id,added};
+  seen.add(id);
+  // Prefer bundled brand marks; fetch an official-domain favicon only when no local mark exists.
+  const localLogo=fs.existsSync(path.join(root,'assets/tools',id+'.svg'));
+  const logo=localLogo?'/assets/tools/'+id+'.svg':'https://www.google.com/s2/favicons?sz=128&domain='+encodeURIComponent(u.hostname);
+  const initials=name.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  return {category,name,url:u.href,price,desc,audience,id,added,logo,initials,logoSource:localLogo?'local':'favicon'};
  });
  const routes=[];
  const detail=t=>base+'/tool/'+t.id;
  const esc=html;
  const chips=(active='')=>'<nav class="td-chips" aria-label="Kategori AI Tools">'+[['', 'Semua tools'],...Object.entries(groups)].map(([id,label])=>'<a '+(active===id?'aria-current="page" ':'')+'href="'+base+(id?'/category/'+id:'')+'">'+esc(label)+'</a>').join('')+'</nav>';
  const official=t=>'<a class="td-external" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">Situs resmi ↗</a>';
- const initial=t=>'<span class="td-icon" data-category="'+t.category+'" aria-hidden="true">'+esc(t.name.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase())+'</span>';
+ const initial=t=>'<span class="td-icon" data-category="'+t.category+'" aria-hidden="true"><span class="td-initial">'+esc(t.initials)+'</span><img class="td-logo" src="'+esc(t.logo)+'" alt="" width="50" height="50" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-tool-logo data-logo-source="'+t.logoSource+'"></span>';
  const badge=t=>'<span class="td-price" data-price="'+t.price+'">'+pricing[t.price]+'</span>';
  function card(t){return '<article class="td-card" data-tool="'+t.id+'" data-category="'+t.category+'" data-price="'+t.price+'" data-added="'+t.added+'" data-search="'+esc([t.name,t.desc,t.audience,groups[t.category]].join(' ').toLowerCase())+'"><div class="td-card-head">'+initial(t)+'<div>'+badge(t)+'<h2><a href="'+detail(t)+'">'+esc(t.name)+'</a></h2></div><button type="button" class="td-fav" data-fav="'+t.id+'" aria-label="Simpan '+esc(t.name)+'" aria-pressed="false" hidden>☆</button></div><p>'+esc(t.desc)+'</p><small>'+esc(groups[t.category])+' · '+esc(t.audience)+'</small><div class="td-card-actions"><a href="'+detail(t)+'">Lihat detail →</a>'+official(t)+'</div></article>';}
  const crumb=label=>'<nav class="reading-crumb" aria-label="Lokasi"><a href="/">Beranda</a> / <a href="'+base+'">AI Tools</a>'+ (label?' / '+esc(label):'')+'</nav>';
  const subnav=()=>'<nav class="td-subnav" aria-label="Jelajahi direktori"><a href="'+base+'/free">AI Tools gratis</a><a href="'+base+'/latest">Terbaru ditambahkan</a><a href="'+base+'/compare">Bandingkan tools</a><a href="'+base+'/submit">Ajukan tool</a></nav>';
- const note='<p class="td-note">Kategori harga indikatif, bukan harga real-time. Paket, kuota gratis, lisensi, dan akses menurut negara dapat berubah; periksa situs resmi. Open source tidak selalu berarti tanpa biaya operasional.</p>';
+ const note='<p class="td-note">Kategori harga indikatif, bukan harga real-time. Paket, kuota gratis, lisensi, dan akses menurut negara dapat berubah; periksa situs resmi. Open source tidak selalu berarti tanpa biaya operasional. Logo ditampilkan untuk identifikasi, bukan tanda dukungan atau afiliasi.</p>';
  const intro=(title,desc)=>'<div class="td-hero"><div class="eyebrow">NEURAL PULSE · AI TOOLS</div><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p>'+subnav()+'</div>';
  function emit(route,title,description,main,structured){
   const filename=path.join(out,route.slice(1)+'.html');fs.mkdirSync(path.dirname(filename),{recursive:true});
-  const rendered=page({title,description,route,main:'<div class="td">'+main+'</div>'}).replace('</head>','<link rel="stylesheet" href="/tools-directory.css"><script defer src="/tools-directory.js"></script>'+(structured?'<script type="application/ld+json">'+json(structured)+'</script>':'')+'</head>').replace('body class="reading-page"','body class="reading-page td-page"');
+  const rendered=page({title,description,route,main:'<div class="td">'+main+'</div>'}).replace('</head>','<link rel="stylesheet" href="/tools-directory.css?v=2"><script defer src="/tools-directory.js?v=2"></script>'+(structured?'<script type="application/ld+json">'+json(structured)+'</script>':'')+'</head>').replace('body class="reading-page"','body class="reading-page td-page"');
   fs.writeFileSync(filename,rendered);routes.push(route);
  }
  function listing(route,title,desc,items,active){
@@ -61,3 +66,4 @@ function buildTools({root,out,page,html,json,site}){
  return {routes,count:tools.length,categories:Object.keys(groups).length};
 }
 module.exports=buildTools;
+

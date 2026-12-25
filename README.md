@@ -122,3 +122,7 @@ MIT — lihat [LICENSE](LICENSE).
 Kategori yang berlaku: chatbot, image, video, audio, coding, automation, marketing, productivity, research, website. Harga: free, freemium, paid, open-source, varies. Gunakan tanggal penambahan yang sebenarnya untuk entri baru. Jangan memasukkan API key atau informasi rahasia. Harga hanya indikatif; verifikasi situs resmi saat memperbarui data.
 
 Jalankan `node scripts/build-site.js` untuk menghasilkan halaman kategori, detail, indeks, gratis, alat terbaru, perbandingan, dan pengajuan. Favorit tersimpan lokal di browser; pengajuan berasal dari GitHub Issues publik dan harus dimoderasi. Tidak ada API atau database tambahan.
+
+
+#### Logo direktori
+Aset logo brand yang tersedia di `assets/tools/<tool-id>.svg` digunakan langsung saat build. Lihat `assets/tools/SOURCES.md` dan pemberitahuan lisensi upstream untuk atribusi. Jika tidak tersedia, direktori memakai favicon domain situs resmi melalui cache favicon Google (tanpa API key/layanan berbayar); permintaan gambar dilakukan saat mendekati viewport dengan no-referrer. Jika gambar gagal dimuat, kartu menampilkan inisial sebagai fallback. Logo hanya untuk identifikasi, bukan afiliasi atau verifikasi produk.

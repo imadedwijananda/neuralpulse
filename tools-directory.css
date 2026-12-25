@@ -51,3 +51,13 @@
 .td a:focus-visible,.td button:focus-visible,.td input:focus-visible,.td select:focus-visible{outline:2px solid #77bbff;outline-offset:3px}
 @media(max-width:850px){.td-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.td-grid{grid-template-columns:1fr}.td-card{padding:16px}.td-hero{padding:22px 17px}.td-page .reading-nav{align-items:flex-start;flex-direction:column;padding:12px 0}.td-page .reading-nav nav{justify-content:flex-start}.td-controls{padding:12px}.td-chips a,.td-subnav a{font-size:.8rem}}
+
+
+/* Brand icon tiles: uniform dimensions and legible monochrome marks on a light surface. */
+.td-icon{position:relative;overflow:hidden;flex:0 0 50px;width:50px;height:50px;border-radius:12px}
+.td-initial{grid-area:1/1}
+.td-logo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;padding:9px;background:#f3f4f8;opacity:0;pointer-events:none}
+.td-icon[data-logo-loaded] .td-logo{opacity:1}
+.td-detail .td-icon{flex-basis:64px;width:64px;height:64px;border-radius:15px}
+.td-detail .td-logo{padding:12px}
+.td-compare .td-card-head h2{margin:0}

@@ -1,5 +1,16 @@
 'use strict';
 (() => {
+ // Keep initials visible until the image actually loads. Also handle cached images.
+ function bindLogo(img){
+  const tile=img.closest('.td-icon');
+  if(!tile)return;
+  function loaded(){if(img.naturalWidth>0)tile.setAttribute('data-logo-loaded','');}
+  function failed(){tile.removeAttribute('data-logo-loaded');}
+  img.addEventListener('load',loaded);
+  img.addEventListener('error',failed);
+  if(img.complete){if(img.naturalWidth>0)loaded();else failed();}
+ }
+ document.querySelectorAll('[data-tool-logo]').forEach(bindLogo);
  const key='np-ai-tools-favorites-v1';
  let fav=new Set();
  try {const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))fav=new Set(saved.filter(x=>typeof x==='string'));}catch{}
@@ -33,9 +44,15 @@
    const byId=new Map(data.map(t=>[t.id,t]));
    const params=new URLSearchParams(location.search);const selected=(params.get('tools')||'').split(',').filter((id,i,a)=>byId.has(id)&&a.indexOf(id)===i).slice(0,3);
    selectors.forEach((s,i)=>{s.value=selected[i]||'';});
+   function createLogo(t){
+    const tile=element('span','','td-icon');tile.setAttribute('aria-hidden','true');tile.dataset.category=t.category;
+    const letters=element('span',t.initials||t.name.slice(0,2).toUpperCase(),'td-initial');tile.append(letters);
+    if(t.logo){const img=element('img','','td-logo');img.alt='';img.width=50;img.height=50;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.dataset.toolLogo='';img.dataset.logoSource=t.logoSource||'favicon';tile.append(img);bindLogo(img);img.src=t.logo;}
+    return tile;
+   }
    function render(){
     const ids=[...new Set(selectors.map(s=>s.value).filter(Boolean))];output.replaceChildren();empty.hidden=ids.length>0;
-    for(const id of ids){const t=byId.get(id);if(!t)continue;const a=element('article','','td-card'),h=element('h2',t.name),dl=element('dl');a.append(h);
+    for(const id of ids){const t=byId.get(id);if(!t)continue;const a=element('article','','td-card'),h=element('h2',t.name),dl=element('dl');const header=element('div','','td-card-head');header.append(createLogo(t),h);a.append(header);
      for(const [k,v] of [['Kategori',t.categoryLabel],['Kegunaan',t.desc],['Untuk siapa',t.audience],['Model harga',t.priceLabel]])dl.append(element('dt',k),element('dd',v));
      const link=element('a','Lihat detail →');link.href=t.detail;a.append(dl,link);output.append(a);}
     const u=new URL(location.href);if(ids.length)u.searchParams.set('tools',ids.join(','));else u.searchParams.delete('tools');try{history.replaceState(null,'',u);}catch{}
@@ -45,3 +62,4 @@
   }).catch(()=>{empty.textContent='Data perbandingan tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi.';});
  }
 })();
+
