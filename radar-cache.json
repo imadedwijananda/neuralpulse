@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "attemptedAt": "2026-12-23T23:04:40.761Z",
+  "attemptedAt": "2026-12-25T22:58:12.680Z",
   "status": "partial",
   "posts": {
     "openai": {
@@ -16,7 +16,7 @@
           "video": "https://video.twimg.com/amplify_video/2135792941818134528/vid/avc1/1920x1080/63LMOkNBX18BA962.mp4?tag=29"
         }
       ],
-      "checkedAt": "2026-12-23T23:04:40.761Z"
+      "checkedAt": "2026-12-25T22:58:12.680Z"
     },
     "anthropicai": {
       "id": "2135847190467641383",
@@ -25,22 +25,22 @@
       "url": "https://x.com/AnthropicAI/status/2135847190467641383",
       "avatar": "https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_normal.jpg",
       "media": [],
-      "checkedAt": "2026-12-23T23:04:40.761Z"
+      "checkedAt": "2026-12-25T22:58:12.680Z"
     },
     "googledeepmind": {
-      "id": "2135813347052536029",
-      "text": "In 2026, we made @Antigravity more useful for everyday research: helping teams analyze papers, decode chemical data, design potential new medicines, and study human DNA. 🧵 https://t.co/KpYJ7dSM5i",
-      "publishedAt": "2026-12-23T19:02:38.000Z",
-      "url": "https://x.com/GoogleDeepMind/status/2135813347052536029",
+      "id": "2136144985380864079",
+      "text": "Gemini Helium choreographed a live holiday dance with four tiny bots.\n\nUsing the new Human-Robot Interaction plugin in Google @Antigravity, you can turn audio tracks into beat-synced moves. https://t.co/Fx9fMMw83v",
+      "publishedAt": "2026-12-24T17:00:26.000Z",
+      "url": "https://x.com/GoogleDeepMind/status/2136144985380864079",
       "avatar": "https://pbs.twimg.com/profile_images/1695024885070737408/-M-HSH5P_normal.jpg",
       "media": [
         {
-          "type": "animated_gif",
-          "image": null,
-          "video": "https://video.twimg.com/tweet_video/HaPuU8wXEAA0kSB.mp4"
+          "type": "video",
+          "image": "https://pbs.twimg.com/amplify_video_thumb/2136144772284702720/img/Ak-U37wjF6DRsJkE.jpg",
+          "video": "https://video.twimg.com/amplify_video/2136144772284702720/vid/avc1/1280x720/bl2Jc43svNXgzpHy.mp4?tag=29"
         }
       ],
-      "checkedAt": "2026-12-23T23:04:40.761Z"
+      "checkedAt": "2026-12-25T22:58:12.680Z"
     },
     "aiatmeta": {
       "id": "2135817281938887162",
@@ -49,16 +49,22 @@
       "url": "https://x.com/AIatMeta/status/2135817281938887162",
       "avatar": "https://pbs.twimg.com/profile_images/2102933421458665472/o_KTIjw3_normal.png",
       "media": [],
-      "checkedAt": "2026-12-23T23:04:40.761Z"
+      "checkedAt": "2026-12-25T22:58:12.680Z"
     },
     "mistralai": {
-      "id": "2135646884492714155",
-      "text": "Dear Santa,\n\nNever mind.\n\nThe Max plan is here: https://t.co/npGRDD5cyA",
-      "publishedAt": "2026-12-23T08:01:10.000Z",
-      "url": "https://x.com/MistralAI/status/2135646884492714155",
+      "id": "2136113685974421903",
+      "text": "Spare a thought for the coding agents who won't get the holidays off. \n\nOne week after Mistral 5, we are releasing a better harness for Vibe. \nNano: 31 → 42\nFlash: 43 → 47 \n\nScores on the Artificial Analysis Coding Agent Index. https://t.co/6XEoniSrvD",
+      "publishedAt": "2026-12-24T14:56:04.000Z",
+      "url": "https://x.com/MistralAI/status/2136113685974421903",
       "avatar": "https://pbs.twimg.com/profile_images/2135687915556466688/EASMtSUv_normal.jpg",
-      "media": [],
-      "checkedAt": "2026-12-23T23:04:40.761Z"
+      "media": [
+        {
+          "type": "photo",
+          "image": "https://pbs.twimg.com/media/HaTyNS1WIAADj17.jpg?name=orig",
+          "video": null
+        }
+      ],
+      "checkedAt": "2026-12-25T22:58:12.680Z"
     },
     "deepseek_ai": {
       "id": "2132452693746864478",
@@ -78,16 +84,16 @@
           "video": null
         }
       ],
-      "checkedAt": "2026-12-23T23:04:40.761Z"
+      "checkedAt": "2026-12-25T22:58:12.680Z"
     },
     "huggingface": {
-      "id": "2135707377122857276",
-      "text": "RT @adithya_s_k: FineEnvs just crossed 1 MILLION downloads! 🚀\n\n&gt; We started FineEnvs to bridge the gap between how frontier labs approach R…",
-      "publishedAt": "2026-12-23T12:01:32.000Z",
-      "url": "https://x.com/huggingface/status/2135707377122857276",
+      "id": "2135998360364707905",
+      "text": "RT @SergioPaniego: https://t.co/4JzY0JBvHt",
+      "publishedAt": "2026-12-24T07:17:48.000Z",
+      "url": "https://x.com/huggingface/status/2135998360364707905",
       "avatar": "https://pbs.twimg.com/profile_images/1991559933473497089/mbrRS49P_normal.jpg",
       "media": [],
-      "checkedAt": "2026-12-23T23:04:40.761Z"
+      "checkedAt": "2026-12-25T22:58:12.680Z"
     },
     "microsoftai": {
       "id": "2135055662061420927",
@@ -96,7 +102,7 @@
       "url": "https://x.com/MicrosoftAI/status/2135055662061420927",
       "avatar": "https://pbs.twimg.com/profile_images/2112590524376825856/xbY9DiiU_normal.jpg",
       "media": [],
-      "checkedAt": "2026-12-23T23:04:40.761Z"
+      "checkedAt": "2026-12-25T22:58:12.680Z"
     },
     "nvidiaai": {
       "id": "2135487821628752302",
