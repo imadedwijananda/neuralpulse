@@ -126,3 +126,9 @@ Jalankan `node scripts/build-site.js` untuk menghasilkan halaman kategori, detai
 
 #### Logo direktori
 Aset logo brand yang tersedia di `assets/tools/<tool-id>.svg` digunakan langsung saat build. Lihat `assets/tools/SOURCES.md` dan pemberitahuan lisensi upstream untuk atribusi. Jika tidak tersedia, direktori memakai favicon domain situs resmi melalui cache favicon Google (tanpa API key/layanan berbayar); permintaan gambar dilakukan saat mendekati viewport dengan no-referrer. Jika gambar gagal dimuat, kartu menampilkan inisial sebagai fallback. Logo hanya untuk identifikasi, bukan afiliasi atau verifikasi produk.
+
+
+### AI Model Leaderboard
+`/leaderboard` dan tujuh halaman kategori menampilkan top 10 snapshot masing-masing benchmark Arena. Data awal diambil dari papan peringkat/model resmi Arena dan dataset Arena; setiap kategori punya tanggal sumber, skor asli, dan tautan. Dataset berlisensi CC BY 4.0; skor tampilan dibulatkan dan tidak digabung lintas benchmark.
+
+`node scripts/sync-leaderboard.js` mencoba mengambil split `latest` dataset publik Arena melalui Hugging Face Dataset Viewer tanpa API key. Hanya snapshot valid dan tidak lebih lama yang diterima; kategori yang gagal mempertahankan data terakhir. Workflow GitHub Actions dijadwalkan tiap hari pukul 07.10 WITA (23.10 UTC hari sebelumnya), menyimpan perubahan saja dan memicu build produksi melalui integrasi Git jika tersedia. GitHub Actions dan Vercel harus mengizinkan workflow dan deployment commit bot. Untuk pembaruan manual jalankan sync, build, lalu commit `leaderboard-data.json`. Tidak diperlukan layanan API berbayar baru.

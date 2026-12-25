@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "boards": [
+    {
+      "id":"text","date":"2026-12-23",
+      "source":"https://arena.ai/leaderboard/chat/text/models/gemini-4-neon-xhigh-m0ck",
+      "rows":[
+        [1,"GPT-6.3 Astra (Max)","openai",1552],[2,"Gemini 4 Carbon (High)","google",1528],[3,"Gemini 4 Argon (High)","google",1523],[4,"Gemini 4 Neon (xHigh)","google",1517],[5,"Muse Wonder (Max)","meta",1513],[6,"Claude Fable 5.2 (Max)","anthropic",1505],[7,"Claude Fable 5 (High)","anthropic",1504],[8,"Claude Opus 4.6 (High)","anthropic",1503],[9,"Claude Opus 5.5 (High)","anthropic",1503],[10,"Claude Opus 4.7 (High)","anthropic",1501]
+      ]
+    },
+    {
+      "id":"coding","date":"2026-12-24",
+      "source":"https://arena.ai/leaderboard/chat/text/coding/models/gemini-4-argon-high-0p8w",
+      "rows":[
+        [1,"GPT-6.3 Astra (Max)","openai",1584],[2,"Gemini 4 Argon (High)","google",1558],[3,"Gemini 4 Carbon (High)","google",1558],[4,"Gemini 4 Neon (xHigh)","google",1553],[5,"Muse Wonder (Max)","meta",1551],[6,"Claude Opus 4.7 (High)","anthropic",1551],[7,"Claude Fable 5 (High)","anthropic",1551],[8,"GPT-6 Astra (Max)","openai",1550],[9,"Claude Opus 4.6 (High)","anthropic",1547],[10,"Claude Opus 4.7","anthropic",1547]
+      ]
+    },
+    {
+      "id":"math","date":"2026-12-23",
+      "source":"https://arena.ai/leaderboard/chat/text/math/models/gpt-6.3-astra-max-uaqj",
+      "rows":[
+        [1,"GPT-6.3 Astra (Max)","openai",1581],[2,"Gemini 4 Argon (High)","google",1532],[3,"Claude Fable 5.1 (Max)","anthropic",1527],[4,"Gemini 4 Neon (xHigh)","google",1526],[5,"Gemini 4 Carbon (High)","google",1524],[6,"Claude Opus 5 (High)","anthropic",1521],[7,"Claude Fable 5 (High)","anthropic",1521],[8,"Gemini 4 Hydrogen (xHigh)","google",1520],[9,"Claude Opus 4.6 (High)","anthropic",1516],[10,"Claude Opus 5 (Max)","anthropic",1514]
+      ]
+    },
+    {
+      "id":"writing","date":"2026-12-23",
+      "source":"https://arena.ai/leaderboard/chat/text/creative-writing/models/gpt-6.3-astra-max-uaqj",
+      "rows":[
+        [1,"GPT-6.3 Astra (Max)","openai",1547],[2,"Gemini 4 Carbon (High)","google",1545],[3,"Claude Fable 5.2 (Max)","anthropic",1527],[4,"Gemini 4 Argon (High)","google",1526],[5,"Gemini 4 Neon (xHigh)","google",1519],[6,"Claude Opus 5.5 (High)","anthropic",1515],[7,"Gemini Helium (xHigh)","google",1504],[8,"Claude Fable 5 (High)","anthropic",1502],[9,"Gemini 4 Hydrogen (xHigh)","google",1502],[10,"Claude Opus 4.6 (High)","anthropic",1498]
+      ]
+    },
+    {
+      "id":"vision","date":"2026-12-23",
+      "source":"https://arena.ai/leaderboard/chat/vision/models/gpt-6.3-astra-max-uaqj",
+      "rows":[
+        [1,"GPT-6.3 Astra (Max)","openai",1364],[2,"Claude Fable 5 (High)","anthropic",1309],[3,"Muse Wonder (Max)","meta",1308],[4,"Claude Fable 5.2 (Max)","anthropic",1299],[5,"Claude Opus 4.6 (High)","anthropic",1298],[6,"Claude Opus 4.7 (High)","anthropic",1298],[7,"Claude Opus 4.7","anthropic",1297],[8,"Muse Spark","meta",1295],[9,"Qwen3.8-Max","alibaba",1294],[10,"Gemini 3.7 Flash (High)","google",1293]
+      ]
+    },
+    {
+      "id":"image","date":"2026-12-16",
+      "source":"https://arena.ai/leaderboard/image/text-to-image/models/gpt-image-2.5-sunburst-yl6e",
+      "rows":[
+        [1,"GPT-Image-2.5 Sunburst","openai",1428],[2,"GPT-Image-2.6 Sunburst (Medium)","openai",1415],[3,"GPT-Image-2.5 Flare","openai",1399],[4,"GPT-Image-2 (Medium)","openai",1380],[5,"MAI-Image-2.7","microsoft",1378],[6,"GPT-Image-2.6 Flare (Medium)","openai",1376],[7,"Muse Image 2","meta",1368],[8,"Gemini Nano Banana 3","google",1341],[9,"MAI-Image-2.6","microsoft",1329],[10,"Grok Imagine Image 2.0","xai",1318]
+      ]
+    },
+    {
+      "id":"video","date":"2026-12-21",
+      "source":"https://arena.ai/leaderboard/video/text-to-video/models/muse-video-2-ugk5",
+      "rows":[
+        [1,"Muse Video 2","meta",1612],[2,"Dreamina Seedance 2.6 (720p)","bytedance",1583],[3,"Gemini Omni 1.2 Flash","google",1539],[4,"Gemini Omni 1.1 Flash","google",1513],[5,"Gemini Omni Flash","google",1511],[6,"kling-4.0-20261103","kuaishou",1507],[7,"Grok Imagine Video 1.5","xai",1487],[8,"Dreamina Seedance 2.5 (720p)","bytedance",1487],[9,"Dreamina Seedance 2.0 (720p)","bytedance",1479],[10,"Wan 3.0","alibaba",1476]
+      ]
+    },
+    {
+      "id":"agent","date":"2026-12-23",
+      "source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
+      "rows":[
+        [1,"Claude Fable 5.2 (Max)","anthropic",1449.029253,"Proprietary",15316],[2,"GPT-6.3 Astra (Max)","openai",1395.010677,"Proprietary",9099],[3,"Claude Opus 5.5 (Max)","anthropic",1387.635715,"Proprietary",10107],[4,"Claude Opus 5.6 (High)","anthropic",1364.711227,"Proprietary",13773],[5,"Claude Sonnet 5.6 (Max)","anthropic",1340.914687,"Proprietary",12003],[6,"Gemini 4 Neon (xHigh)","google",1336.028461,"Proprietary",15676],[7,"Gemini 4 Carbon (High)","google",1314.239688,"Proprietary",61646],[8,"GPT-6.3 Astra (Medium)","openai",1310.610573,"Proprietary",5851],[9,"Claude Sonnet 5.5 (Max)","anthropic",1290.061596,"Proprietary",6104],[10,"Claude Opus 5.5 (High)","anthropic",1287.101151,"Proprietary",21175]
+      ]
+    }
+  ]
+}

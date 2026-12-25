@@ -1,0 +1,33 @@
+name: Sync AI model leaderboard
+on:
+  schedule:
+    - cron: '10 23 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: neuralpulse-leaderboard
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Refresh public Arena dataset snapshot
+        run: node scripts/sync-leaderboard.js
+      - name: Validate full site
+        run: node scripts/build-site.js
+      - name: Commit updated snapshots only
+        run: |
+          if git diff --quiet -- leaderboard-data.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add leaderboard-data.json
+          git commit -m "chore: refresh AI model leaderboard snapshot"
+          git push origin HEAD:main
