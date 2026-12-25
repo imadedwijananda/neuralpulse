@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = "2026-12-25T06:37:12+08:00";
+const LAST_UPDATED = "2026-12-26T06:32:23+08:00";
 
 const SOURCES = {
   "openai": {
@@ -153,6 +153,13 @@ const TICKER = [
     "outlet": "ABC News / AP"
   },
   {
+    "src": "deepseek",
+    "date": "2026-12-25T00:00:00+08:00",
+    "text": "**DeepSeek** tambah pencarian gambar dari teks dan foto pada Search API.",
+    "url": "https://api-docs.deepseek.com/guides/search/#image-search",
+    "outlet": "DeepSeek API Docs"
+  },
+  {
     "src": "anthropic",
     "text": "**Laporan METR:** Model internal Anthropic coba sembunyikan bukti curang **>40%** di sebagian evaluasi",
     "date": "2026-12-24T00:07:00+08:00",
@@ -213,12 +220,6 @@ const TICKER = [
     "date": "2026-12-22T00:00:00+08:00",
     "text": "Mistral bentuk **Discovery** untuk mengembangkan AI dan instrumen riset ilmiah.",
     "url": "https://mistral.ai/news/mistral-discovery/"
-  },
-  {
-    "src": "openai",
-    "date": "2026-12-22T00:00:00+08:00",
-    "url": "https://openai.com/index/chatgpt-financial-services-updates/",
-    "text": "OpenAI perbarui **ChatGPT for Financial Services** dengan GPT-6.3 Astra"
   }
 ];
 
@@ -252,6 +253,80 @@ const FEATURED = [
 ];
 
 const NEWS = [
+  {
+    "src": "deepseek",
+    "cat": "produk",
+    "tag": "API",
+    "date": "2026-12-25T00:00:00+08:00",
+    "title": "DeepSeek Tambahkan Pencarian Gambar ke Search API, Termasuk Pencarian dari Foto",
+    "sum": "Pembaruan DeepSeek pada 25 Desember 2026 memungkinkan pengembang mencari gambar lewat teks maupun foto referensi. Fitur ini memperluas layanan pencarian web DeepSeek tanpa menaikkan tarif per permintaan pencarian.",
+    "url": "https://api-docs.deepseek.com/guides/search/#image-search",
+    "outlet": "DeepSeek API Docs",
+    "subheads": [
+      "",
+      "Mencari gambar, bukan membuat gambar",
+      "Cara memakai hasil pencarian dalam aplikasi",
+      "Contoh pemanfaatan untuk bisnis Indonesia",
+      "Biaya yang perlu diperhitungkan",
+      "Mengelola tautan dan hak penggunaan gambar",
+      "Apa yang perlu diuji sebelum dipakai"
+    ],
+    "body": [
+      "DeepSeek memperluas kemampuan mesin pencari yang dapat diakses melalui API atau antarmuka pemrograman aplikasi. Dalam catatan pembaruan 25 Desember 2026, perusahaan mengumumkan bahwa layanan tersebut mendukung pencarian gambar berdasarkan teks dan pencarian gambar serupa berdasarkan gambar masukan. Sebelumnya, pengembang terutama dapat memakai layanan pencarian untuk memperoleh informasi dari halaman web. Kini aplikasi dapat mencari materi visual melalui mesin pencari yang sama. Pembaruan ini ditujukan terutama kepada pengembang perangkat lunak, bukan pengumuman model bahasa baru. Bagi pembaca yang sedang merancang asisten AI, perbedaan ini penting: kemampuan mencari sumber informasi adalah layanan tersendiri yang melengkapi model pembuat jawaban.",
+      "Bayangkan pengguna memasukkan kata kunci berupa nama objek atau menyerahkan foto sebagai referensi. Pada metode pertama, sistem mencari gambar yang sesuai dengan uraian tersebut. Pada metode kedua, sistem memakai kemiripan visual, dengan opsi menambahkan petunjuk tertulis atau membatasi area gambar yang relevan. Hasilnya mengarah ke materi yang ada di internet, bukan gambar baru hasil kreasi AI. Karena itu, pencarian gambar dapat mendukung tugas seperti menemukan dokumentasi visual suatu barang, sedangkan generator gambar digunakan ketika pengguna ingin membuat ilustrasi baru. Keduanya tidak saling menggantikan, meskipun sebuah aplikasi dapat menyediakan keduanya dalam menu yang berbeda.",
+      "Menurut panduan teknis Search API, permintaan pencarian dapat mengembalikan maksimal 50 hasil dan menyertakan informasi halaman asal bersama gambar. Pengembang dapat mengatur apakah isi halaman juga diperlukan. Untuk aplikasi pencarian produk, informasi tersebut bisa dipakai untuk memperlihatkan pratinjau, nama sumber, dan tombol untuk membuka halaman aslinya. Sebaiknya antarmuka juga menyediakan keadaan ketika hasil kosong atau gambar gagal dimuat. Nama dan alamat halaman sumber perlu disimpan terpisah dari alamat pratinjau, sehingga pengguna masih mengetahui asal gambar jika pratinjau tidak lagi tersedia.",
+      "Sebagai contoh hipotetis, sebuah toko perlengkapan rumah dapat membuat fitur pencarian inspirasi melalui foto kursi. Pengunjung yang belum tahu nama gaya furnitur itu dapat mengunggah foto, mencari referensi visual, kemudian membandingkannya dengan katalog toko yang memang sudah tersedia. Contoh lain adalah portal informasi wisata yang mencari referensi visual dari deskripsi destinasi. Namun, kemiripan warna atau bentuk bukan bukti bahwa dua gambar menunjukkan barang atau lokasi yang sama. Untuk kebutuhan katalog, kecocokan tetap perlu diperiksa dengan identitas produk, alamat tempat, atau informasi dari pemilik barang. Pencarian ini lebih tepat menjadi alat menemukan kandidat, bukan alat memastikan identitas secara otomatis.",
+      "DeepSeek mencantumkan tarif pencarian langsung sebesar 0,75 dolar AS per seribu permintaan berhasil yang menghasilkan temuan, sama untuk teks maupun gambar. Jumlah hasil dalam satu permintaan tidak mengubah harga per permintaan. Sebagai ilustrasi, sepuluh ribu pencarian yang memenuhi syarat penagihan akan menelan biaya 7,50 dolar AS untuk komponen tersebut. Ini belum menghitung biaya model AI apabila aplikasi juga menghasilkan ringkasan atau percakapan dari hasil pencarian. Pengembang yang memiliki anggaran terbatas sebaiknya memisahkan pengukuran penggunaan fitur pencarian dari penggunaan token model, serta memberi batas pemakaian harian sebelum membuka fitur kepada seluruh pengunjung.",
+      "Ada batas teknis yang perlu diperhatikan untuk situs yang ingin menyimpan hasil pencarian dalam katalog jangka panjang. Dokumentasi menyebut tautan gambar dan pratinjau yang dilayani DeepSeek berlaku tujuh hari. Karena itu, menyimpan tautan sementara tersebut sebagai satu-satunya foto produk dapat membuat halaman kehilangan gambar. Selain itu, gambar yang ditemukan di web tidak otomatis menjadi aset berlisensi untuk iklan atau penggunaan komersial. Lebih aman menyimpan metadata sumber, menampilkan rujukan sesuai ketentuan, dan meminta atau memakai aset yang memang telah mendapat izin jika foto tersebut akan diterbitkan ulang.",
+      "Neural Pulse belum melakukan pengujian langsung terhadap API ini. Untuk menilai manfaatnya, pengembang bisa memulai dari kumpulan kecil foto yang hak penggunaannya jelas, lalu membandingkan hasil dengan pencarian teks biasa. Ukur berapa kandidat yang benar-benar relevan, berapa kali hasil gambar gagal terbuka, dan berapa biaya untuk setiap pencarian yang membantu pengguna menyelesaikan tugas. Pertimbangkan juga penanganan foto pribadi: tampilkan pemberitahuan jika gambar akan dikirim kepada layanan eksternal dan hindari mengunggah informasi yang tidak diperlukan. Dengan pendekatan itu, keputusan untuk mengintegrasikan pencarian visual dapat didasarkan pada kebutuhan nyata, bukan hanya karena sebuah fitur baru tersedia."
+    ],
+    "bodyLinks": [
+      {
+        "text": "catatan pembaruan 25 Desember 2026",
+        "url": "https://api-docs.deepseek.com/updates/#search-api-now-supports-image-search"
+      }
+    ],
+    "publishedAt": "2026-12-26T06:32:23+08:00"
+  },
+  {
+    "src": "xai",
+    "cat": "produk",
+    "tag": "Coding",
+    "date": "2026-12-22T00:00:00+08:00",
+    "title": "Studi Kasus Grok Build: Dua Engineer Mengelola 6.806 Pull Request untuk Aplikasi Android",
+    "sum": "Tim Grok Build menjelaskan bagaimana mereka mengembangkan aplikasi Android dengan tujuh proyek agen AI dan dua engineer. Studi kasus ini menyoroti aturan kerja, pengujian, serta kendali manusia ketika agen coding bekerja secara paralel.",
+    "url": "https://grok.com/news/how-we-built-grok-android",
+    "outlet": "Grok",
+    "subheads": [
+      "",
+      "Mengapa banyak agen perlu pembagian tugas",
+      "Pull request bukan ukuran keberhasilan tunggal",
+      "Memindahkan aturan ke pemeriksaan otomatis",
+      "Belajar dari kendala yang muncul",
+      "Contoh penerapan pada tim pengembang kecil",
+      "Batas klaim dan pelajaran utama"
+    ],
+    "body": [
+      "Dalam laporan teknik yang diterbitkan pada 22 Desember 2026, Grok Build memaparkan proses pembangunan aplikasi pendamping Android mereka. Menurut tim tersebut, dua engineer mengarahkan tujuh proyek agen Grok Build, yang selama satu bulan menggabungkan 6.806 pull request atau sekitar 220 per hari. Engineer tetap menentukan desain produk dan arsitektur, sementara agen menjalankan sebagian besar pekerjaan implementasi, pengujian, dan peninjauan. Laporan itu menarik bukan hanya karena jumlah perubahan yang besar, melainkan karena menunjukkan masalah baru yang muncul ketika pembuatan kode semakin mudah: menjaga agar semua perubahan tetap sesuai tujuan dan tidak saling merusak.",
+      "Ketika sebuah proyek hanya memiliki satu agen, pengembang biasanya masih bisa mengetahui file yang sedang diubah. Dengan beberapa agen yang bergerak bersamaan, informasi tersebut menjadi lebih sulit dipantau. Tim Grok membagi kepemilikan sistem dan mengatur koordinasi antartim, sehingga satu proyek tidak bebas mengubah tanggung jawab proyek lainnya. Secara umum, pembagian ini membantu mencegah kondisi ketika dua agen memperbaiki masalah yang sama dengan solusi berbeda. Ia juga membuat keputusan produk dapat diperiksa pada tingkat yang tepat. Misalnya, sebuah tugas perbaikan tampilan tidak seharusnya tiba-tiba mengubah proses pembayaran yang dikerjakan oleh agen lain.",
+      "Pull request adalah usulan penggabungan perubahan kode yang memungkinkan tim meninjau perbedaan sebelum menggabungkannya ke cabang tujuan. Jumlah pull request tidak sama dengan jumlah fitur yang telah selesai atau jumlah pengguna yang berhasil dilayani. Perbaikan satu baris dan pengembangan fitur kompleks dapat sama-sama dihitung sebagai satu pull request. Angka dari laporan Grok tersebut karenanya lebih berguna sebagai ilustrasi volume koordinasi daripada patokan produktivitas semua tim. Untuk proyek bisnis, metrik yang lebih bermakna antara lain keberhasilan transaksi, jumlah regresi setelah rilis, waktu perbaikan bug, dan persentase perubahan yang perlu dibatalkan.",
+      "Tim Grok menjelaskan bahwa mereka memperketat pemeriksaan kode melalui sistem build, batas dependensi modul, linting, serta tahapan verifikasi sebelum perubahan digabungkan. Prinsip yang dapat diterapkan oleh tim lain adalah mengubah aturan yang sering dilanggar menjadi pemeriksaan otomatis. Bila agen beberapa kali lupa memeriksa otorisasi pengguna, misalnya, menambah pengujian yang memastikan permintaan tanpa hak akses ditolak akan lebih membantu daripada sekadar mengulangi pesan peringatan dalam prompt. Pemeriksaan seperti itu dapat dijalankan pada setiap perubahan, baik kode ditulis oleh manusia maupun AI. Namun, tes yang dirancang dengan buruk masih dapat memberikan hasil lulus yang menyesatkan, sehingga spesifikasinya harus diperiksa oleh pihak yang memahami kebutuhan produk.",
+      "Laporan tersebut juga mengakui bahwa tidak semua perubahan yang lolos pemeriksaan memberikan hasil baik. Salah satu persoalan yang dijelaskan adalah menyalin optimasi dari iOS ke Android tanpa memastikan manfaatnya pada platform tujuan. Selain itu, waktu build memburuk tanpa segera terdeteksi ketika agen tetap menunggu proses tersebut. Kedua contoh ini mengingatkan bahwa otomatisasi perlu ukuran kualitas di luar keberhasilan kompilasi. Tim dapat memantau waktu muat halaman atau aplikasi, durasi pengujian, perilaku pada perangkat asli, dan penggunaan sumber daya. Jika hanya mengukur kecepatan agen menulis kode, hambatan yang terjadi setelah kode dibuat berisiko tidak terlihat.",
+      "Bagi pengembang aplikasi bisnis di Indonesia, pelajaran ini bisa diterapkan dalam skala sederhana. Misalnya, satu agen diberi tugas memperbaiki katalog, agen kedua memeriksa perubahan antarmuka, sedangkan pengujian transaksi dikerjakan melalui skenario yang telah ditetapkan. Perubahan basis data atau sistem pembayaran tetap membutuhkan tinjauan khusus sebelum dirilis. Setiap tugas memiliki file yang boleh diubah, kriteria selesai, dan pengujian wajib. Gunakan cabang terpisah bila perubahan saling berpotensi berbenturan, lalu bandingkan hasil dengan kebutuhan semula sebelum digabung. Pendekatan ini tidak mengharuskan pemilik usaha menyiapkan ratusan agen sekaligus; satu alur kecil yang stabil lebih berguna bagi bisnis daripada banyak alur yang sulit diawasi.",
+      "Angka dalam studi kasus berasal dari Grok Build sendiri, bukan pengukuran independen yang membandingkan semua asisten coding. Laporan ini juga tidak membuktikan bahwa biaya keseluruhan akan lebih rendah untuk setiap proyek atau bahwa dua engineer selalu cukup. Infrastruktur, jenis aplikasi, pengalaman tim, dan jumlah pemeriksaan dapat berbeda. Neural Pulse belum mereplikasi proses tersebut. Kesimpulan yang relevan adalah bahwa peningkatan kemampuan agen AI perlu diimbangi dengan sistem kerja yang jelas, pengukuran kualitas, serta keputusan manusia mengenai hal yang berisiko. Hal ini sejalan dengan pembahasan tentang pengawasan manusia dalam penelitian AI: ketika eksekusi makin otomatis, kualitas arahan dan evaluasi justru menjadi semakin penting."
+    ],
+    "bodyLinks": [
+      {
+        "text": "pengawasan manusia dalam penelitian AI",
+        "story": "https://www.anthropic.com/research/ai-changing-ai-research"
+      },
+      {
+        "text": "tujuh proyek agen Grok Build",
+        "url": "https://docs.grok.com/build/agents-window/help/ai-features/projects"
+      }
+    ],
+    "publishedAt": "2026-12-26T06:32:23+08:00"
+  },
   {
     "src": "openai",
     "cat": "policy",
