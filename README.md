@@ -112,3 +112,13 @@ MIT — lihat [LICENSE](LICENSE).
 - Daily publisher: Dots/Weir connected API at 07:00 Asia/Makassar, commits only changed snapshot to main (Vercel Git deploy), with a strict free-credit gate. The actual grant is obtained from the account; target max 20 credits per day, 620 per 31 days. No paid packs or automatic purchases. No token in repository or browser. If the API is unavailable, last good snapshot stays live.
 - Brand images in `assets/radar/` are identification marks from the official sites or official GitHub account; the verified X account avatar is preferred when available. No affiliation implied.
 - Tests: `node scripts/test-radar.js && node scripts/validate-data.js --strict && node scripts/build-site.js`.
+
+
+### AI Tools Directory
+
+`/ai-tools` dibangun bersama arsip berita. Ubah `tools-data.tsv` untuk menambah atau mengoreksi alat. Format setiap baris:
+`kategori|nama|URL resmi HTTPS|model harga|deskripsi fungsi|target pengguna|tanggal tambahan YYYY-MM-DD (opsional untuk seed)`.
+
+Kategori yang berlaku: chatbot, image, video, audio, coding, automation, marketing, productivity, research, website. Harga: free, freemium, paid, open-source, varies. Gunakan tanggal penambahan yang sebenarnya untuk entri baru. Jangan memasukkan API key atau informasi rahasia. Harga hanya indikatif; verifikasi situs resmi saat memperbarui data.
+
+Jalankan `node scripts/build-site.js` untuk menghasilkan halaman kategori, detail, indeks, gratis, alat terbaru, perbandingan, dan pengajuan. Favorit tersimpan lokal di browser; pengajuan berasal dari GitHub Issues publik dan harus dimoderasi. Tidak ada API atau database tambahan.

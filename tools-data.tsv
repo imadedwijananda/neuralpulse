@@ -1,0 +1,100 @@
+chatbot|ChatGPT|https://chatgpt.com/|freemium|Asisten serbaguna untuk bertanya, menulis, merangkum dan mencari ide.|Pelajar, pekerja, pemilik bisnis
+chatbot|Claude|https://claude.ai/|freemium|Membantu menyunting tulisan, membaca dokumen panjang dan memecahkan masalah.|Penulis, analis, profesional
+chatbot|Google Gemini|https://gemini.google.com/|freemium|Asisten multimodal untuk ide, pertanyaan dan pekerjaan dengan ekosistem Google.|Pengguna Google, pelajar
+chatbot|Microsoft Copilot|https://copilot.microsoft.com/|freemium|Asisten percakapan untuk ide, ringkasan dan pertanyaan sehari-hari.|Pengguna Microsoft, umum
+chatbot|Perplexity|https://www.perplexity.ai/|freemium|Mesin jawaban AI yang menampilkan referensi untuk ditelusuri kembali.|Pembaca berita, peneliti
+chatbot|Grok|https://grok.com/|freemium|Asisten AI untuk percakapan, analisis dan menjelajahi informasi.|Pembaca teknologi, umum
+chatbot|DeepSeek|https://chat.deepseek.com/|free|Asisten percakapan dengan kemampuan penalaran dan bantuan kode.|Pelajar, pengembang
+chatbot|Le Chat|https://chat.mistral.ai/|freemium|Asisten AI dari Mistral untuk tanya jawab dan penulisan.|Umum, profesional
+chatbot|Meta AI|https://www.meta.ai/|free|Asisten Meta untuk percakapan, ide dan pembuatan konten sederhana.|Pengguna media sosial
+chatbot|Poe|https://poe.com/|freemium|Akses beberapa bot AI dalam satu antarmuka dengan kuota berbeda.|Pengguna yang ingin mencoba model
+chatbot|You.com|https://you.com/|freemium|Asisten berbasis pencarian untuk menyelidiki topik dan menyusun jawaban.|Profesional, pelajar
+chatbot|HuggingChat|https://huggingface.co/chat/|free|Antarmuka percakapan untuk menjelajahi model AI terbuka yang tersedia.|Penggemar model terbuka
+image|Midjourney|https://www.midjourney.com/|paid|Membuat ilustrasi dan konsep visual dari deskripsi teks.|Desainer, kreator
+image|Adobe Firefly|https://firefly.adobe.com/|freemium|Menghasilkan gambar serta membantu mengisi dan menyunting area visual.|Desainer, marketer
+image|Ideogram|https://ideogram.ai/|freemium|Membuat visual yang berguna untuk poster dan komposisi dengan teks.|Desainer, pemilik UMKM
+image|Leonardo AI|https://leonardo.ai/|freemium|Menghasilkan aset kreatif dengan pengaturan gaya dan alur visual.|Ilustrator, kreator game
+image|Canva AI|https://www.canva.com/|freemium|Asisten desain di Canva untuk membuat visual dan materi promosi.|UMKM, admin media sosial
+image|Recraft|https://www.recraft.ai/|freemium|Membantu membuat ilustrasi dan grafis termasuk aset vektor.|Desainer grafis
+image|Krea|https://www.krea.ai/|freemium|Eksperimen gambar, peningkatan resolusi dan desain dengan AI.|Kreator visual
+image|Playground|https://playground.com/|freemium|Mendesain grafis dan visual dari template serta instruksi teks.|Kreator, usaha kecil
+image|Photoroom|https://www.photoroom.com/|freemium|Mengedit latar foto produk dan membuat visual katalog jualan.|Penjual online
+image|FLUX|https://blackforestlabs.ai/|varies|Keluarga model generasi gambar untuk integrasi dan penggunaan melalui layanan pendukung.|Pengembang, seniman
+video|Runway|https://runwayml.com/|freemium|Membuat dan menyunting klip video dengan model generatif.|Video kreator, filmmaker
+video|Kling AI|https://klingai.com/|freemium|Membuat klip bergerak dari gambar atau instruksi teks.|Kreator video
+video|Luma Dream Machine|https://lumalabs.ai/dream-machine|freemium|Menghasilkan klip dengan gerak kamera dan adegan visual.|Filmmaker, kreator
+video|Pika|https://pika.art/|freemium|Membuat video pendek dan efek kreatif dari prompt.|Kreator sosial media
+video|HeyGen|https://www.heygen.com/|freemium|Membuat video presenter dan avatar untuk penjelasan atau promosi.|Pemasar, trainer
+video|Synthesia|https://www.synthesia.io/|freemium|Membuat video pelatihan dengan presenter virtual.|HR, pengajar, perusahaan
+video|Hailuo AI|https://hailuoai.video/|freemium|Mengubah deskripsi atau gambar menjadi klip generatif.|Kreator video
+video|Google Flow|https://labs.google/fx/tools/flow|paid|Alat pembuatan film AI untuk mengatur klip, adegan dan aset visual.|Filmmaker, kreator
+video|Descript|https://www.descript.com/|freemium|Menyunting audio dan video melalui transkrip teks.|Podcaster, editor
+video|OpusClip|https://www.opus.pro/|freemium|Memotong video panjang menjadi klip pendek untuk media sosial.|Kreator, tim konten
+audio|ElevenLabs|https://elevenlabs.io/|freemium|Menghasilkan narasi teks ke suara dan membantu dubbing.|Podcaster, tim video
+audio|Suno|https://suno.com/|freemium|Layanan generasi musik dengan instruksi kreatif dan gaya.|Kreator musik
+audio|Udio|https://www.udio.com/|freemium|Alat eksplorasi ide musik dengan model generatif.|Kreator musik
+audio|Adobe Podcast|https://podcast.adobe.com/|freemium|Membantu memperjelas hasil rekaman suara dan mengurangi gangguan.|Podcaster, jurnalis
+audio|Murf|https://murf.ai/|freemium|Membuat narasi sintetis untuk presentasi dan video.|Trainer, kreator
+audio|AIVA|https://www.aiva.ai/|freemium|Membantu mengeksplorasi komposisi musik dengan AI.|Komposer, kreator
+audio|Krisp|https://krisp.ai/|freemium|Mengurangi kebisingan rapat dan membantu mencatat percakapan.|Tim remote, profesional
+audio|Speechify|https://speechify.com/|freemium|Membacakan dokumen atau teks menjadi audio.|Pelajar, pembaca
+coding|GitHub Copilot|https://github.com/features/copilot|freemium|Asisten penulisan kode dan penjelasan fungsi di editor.|Pengembang
+coding|Cursor|https://cursor.com/|freemium|Editor kode AI untuk memahami dan mengubah proyek perangkat lunak.|Pengembang
+coding|Windsurf|https://windsurf.com/|freemium|Editor AI untuk bekerja dengan konteks beberapa file kode.|Pengembang
+coding|Claude Code|https://code.claude.com/|paid|Agen coding yang berjalan di terminal dan membantu pekerjaan repositori.|Pengembang
+coding|OpenAI Codex|https://openai.com/codex/|varies|Agen untuk membantu menulis, meninjau dan menguji kode.|Pengembang, tim produk
+coding|Gemini Code Assist|https://codeassist.google/|freemium|Asisten kode dari Google untuk editor dan pengembangan aplikasi.|Pengembang
+coding|Amazon Q Developer|https://aws.amazon.com/q/developer/|freemium|Membantu coding dan pekerjaan pengembangan pada AWS.|Pengembang cloud
+coding|Tabnine|https://www.tabnine.com/|paid|Asisten kode yang berfokus pada alur pengembangan tim.|Tim engineering
+coding|Continue|https://www.continue.dev/|open-source|Alat coding terbuka yang dapat dikonfigurasi memakai model pilihan.|Pengembang
+coding|Aider|https://aider.chat/|open-source|Asisten coding berbasis terminal dengan integrasi Git.|Pengembang
+coding|Cline|https://cline.bot/|open-source|Agen coding terbuka yang dapat membaca dan mengubah file lewat editor.|Pengembang
+coding|Ollama|https://ollama.com/|open-source|Menjalankan model bahasa yang kompatibel pada perangkat sendiri.|Penggemar AI lokal, pengembang
+automation|n8n|https://n8n.io/|varies|Membangun workflow untuk menghubungkan layanan dan agen AI.|Tim operasi, pengembang
+automation|Make|https://www.make.com/|freemium|Membuat otomasi visual antaraplikasi tanpa banyak kode.|UMKM, tim operasi
+automation|Zapier|https://zapier.com/|freemium|Menghubungkan aplikasi kerja dan menjalankan otomatisasi berbasis pemicu.|Tim bisnis
+automation|Pipedream|https://pipedream.com/|freemium|Menghubungkan API dan membangun workflow dengan kode atau komponen.|Pengembang, tim operasi
+automation|Dify|https://dify.ai/|varies|Membangun aplikasi LLM dan workflow dengan antarmuka visual.|Tim produk, pengembang
+automation|Flowise|https://flowiseai.com/|varies|Perancang visual untuk alur LLM dan agen yang bisa dihosting sendiri.|Pengembang
+automation|Langflow|https://www.langflow.org/|open-source|Merakit pipeline AI dengan komponen visual dan model pilihan.|Pengembang
+automation|CrewAI|https://www.crewai.com/|varies|Kerangka kerja untuk mengoordinasikan beberapa agen menjalankan tugas.|Pengembang, tim AI
+automation|LangChain|https://www.langchain.com/|open-source|Kerangka kerja untuk mengintegrasikan model, alat dan sumber data.|Pengembang AI
+automation|Botpress|https://botpress.com/|freemium|Membangun chatbot dan agen layanan dengan alat visual.|Tim layanan pelanggan
+automation|Voiceflow|https://www.voiceflow.com/|freemium|Merancang dan menguji percakapan asisten untuk berbagai kanal.|Tim layanan, desainer
+automation|Activepieces|https://www.activepieces.com/|varies|Mengotomasi aplikasi kerja melalui alur visual dan konektor.|Tim operasi, UMKM
+marketing|Jasper|https://www.jasper.ai/|paid|Membantu tim menulis kampanye selaras dengan panduan merek.|Tim pemasaran
+marketing|Copy.ai|https://www.copy.ai/|varies|Mendukung alur penulisan dan pekerjaan pemasaran serta penjualan.|Tim sales, marketing
+marketing|Writesonic|https://writesonic.com/|varies|Membantu penyusunan konten pemasaran dan optimasi pencarian.|Penulis, marketer
+marketing|Surfer|https://surferseo.com/|paid|Menganalisis konten dan membantu merancang optimasi SEO.|Editor, spesialis SEO
+marketing|Semrush|https://www.semrush.com/|paid|Riset pemasaran digital, kata kunci dan alat bantu konten AI.|Tim SEO, agency
+marketing|AdCreative.ai|https://www.adcreative.ai/|paid|Membantu menghasilkan variasi materi kreatif iklan.|Pengiklan, agency
+marketing|Predis.ai|https://predis.ai/|varies|Membantu membuat ide dan desain untuk posting media sosial.|Admin media sosial
+marketing|Buffer AI Assistant|https://buffer.com/ai-assistant|freemium|Menyusun dan mengadaptasi tulisan untuk platform sosial.|Kreator, marketer
+productivity|Notion AI|https://www.notion.com/product/ai|varies|Membantu menyusun dokumen, merangkum catatan dan mencari informasi kerja.|Tim, mahasiswa
+productivity|Grammarly|https://www.grammarly.com/|freemium|Memberi saran tata bahasa, kejelasan dan penulisan.|Penulis, profesional
+productivity|DeepL|https://www.deepl.com/|freemium|Menerjemahkan teks dan meningkatkan penulisan lintas bahasa.|Pelajar, bisnis
+productivity|Gamma|https://gamma.app/|freemium|Membantu mengubah ide menjadi presentasi dan dokumen visual.|Presenter, tim sales
+productivity|Otter.ai|https://otter.ai/|freemium|Membuat transkrip dan catatan rapat dari percakapan.|Tim kerja, mahasiswa
+productivity|Fireflies.ai|https://fireflies.ai/|freemium|Membantu merekam, merangkum dan mencari isi rapat.|Tim bisnis
+productivity|Fathom|https://fathom.video/|freemium|Membantu menyiapkan catatan dan ringkasan rapat virtual.|Tim sales, profesional
+productivity|ClickUp Brain|https://clickup.com/brain|varies|Asisten AI untuk tugas dan pengetahuan dalam workspace ClickUp.|Tim proyek
+productivity|Microsoft 365 Copilot|https://www.microsoft.com/en-us/microsoft-365/copilot|paid|Asisten kerja di aplikasi Microsoft 365 untuk pelanggan yang memenuhi syarat.|Perusahaan, profesional
+productivity|Beautiful.ai|https://www.beautiful.ai/|paid|Membantu menata presentasi dengan layout otomatis.|Tim bisnis, presenter
+research|NotebookLM|https://notebooklm.google.com/|freemium|Menyusun ringkasan dan menjawab pertanyaan berdasarkan sumber pengguna.|Pelajar, peneliti
+research|Elicit|https://elicit.com/|freemium|Membantu mencari publikasi dan mengekstrak informasi penelitian.|Peneliti
+research|Consensus|https://consensus.app/|freemium|Mencari jawaban dari literatur ilmiah dengan bantuan AI.|Pelajar, akademisi
+research|Scite|https://scite.ai/|paid|Membantu memahami bagaimana makalah ilmiah dikutip.|Peneliti, akademisi
+research|ResearchRabbit|https://www.researchrabbit.ai/|free|Menelusuri hubungan antarartikel dan publikasi ilmiah.|Peneliti
+research|Semantic Scholar|https://www.semanticscholar.org/|free|Mesin pencarian ilmiah untuk menjelajahi makalah dan kutipan.|Mahasiswa, peneliti
+research|SciSpace|https://scispace.com/|freemium|Membantu membaca dan memahami makalah ilmiah.|Mahasiswa, peneliti
+research|Connected Papers|https://www.connectedpapers.com/|freemium|Membuat peta keterkaitan literatur untuk eksplorasi topik.|Peneliti
+website|Lovable|https://lovable.dev/|freemium|Membantu membuat aplikasi web dari instruksi teks.|Founder, pembuat produk
+website|Bolt|https://bolt.new/|freemium|Membangun prototipe aplikasi web melalui percakapan dan editor.|Founder, pengembang
+website|v0|https://v0.dev/|freemium|Menghasilkan antarmuka dan membantu membangun aplikasi web.|Desainer, pengembang
+website|Replit|https://replit.com/|freemium|Lingkungan coding di browser dengan asisten pembuatan aplikasi.|Pengembang, pemula
+website|Base44|https://base44.com/|freemium|Membuat aplikasi bisnis dengan instruksi bahasa sehari-hari.|Founder, UMKM
+website|Framer|https://www.framer.com/|freemium|Membuat situs visual dan halaman pemasaran dengan bantuan AI.|Desainer, marketer
+website|Wix AI|https://www.wix.com/|freemium|Membantu membuat situs bisnis dengan pembuat website visual.|UMKM, profesional
+website|Durable|https://durable.co/|paid|Membantu menyiapkan situs bisnis dengan pembuat website AI.|UMKM
+website|Webflow AI|https://webflow.com/ai|varies|Membantu pembuatan dan pengelolaan situs melalui platform Webflow.|Desainer web, tim marketing
+website|Hostinger AI Website Builder|https://www.hostinger.com/ai-website-builder|paid|Membuat situs dengan bantuan AI di layanan hosting.|Pemilik bisnis, pemula

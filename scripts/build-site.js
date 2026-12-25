@@ -79,7 +79,7 @@ ${structured ? '<script type="application/ld+json">' + json(structured) + '</scr
 <body class="reading-page">
 <header class="reading-header"><div class="reading-wrap reading-nav">
 <a class="brand" href="/" aria-label="Beranda Neural Pulse"><span class="brand-mark"></span>Neural Pulse</a>
-<nav aria-label="Menu"><a href="/radar">AI Radar</a><a href="/berita">Semua berita</a><a class="language-switch" lang="en" hreflang="en" aria-label="Read in English (machine translation)" href="https://translate.google.com/translate?sl=id&amp;tl=en&amp;u=${html(encodeURIComponent(canonical))}">🌐 EN</a><a href="/#berlangganan">Newsletter</a></nav>
+<nav aria-label="Menu"><a href="/radar">AI Radar</a><a href="/ai-tools">AI Tools</a><a href="/berita">Semua berita</a><a class="language-switch" lang="en" hreflang="en" aria-label="Read in English (machine translation)" href="https://translate.google.com/translate?sl=id&amp;tl=en&amp;u=${html(encodeURIComponent(canonical))}">🌐 EN</a><a href="/#berlangganan">Newsletter</a></nav>
 </div></header>
 <main class="reading-wrap reading-main">${main}</main>
 <footer class="reading-footer"><div class="reading-wrap"><a href="/">Neural Pulse</a><span>Portal berita AI dalam bahasa Indonesia.</span></div></footer>
@@ -171,7 +171,7 @@ const radarMain = `<section class="reading-card" aria-labelledby="radar-page-tit
 
 fs.rmSync(out,{recursive:true,force:true});
 fs.mkdirSync(path.join(out,'berita'),{recursive:true});
-for (const file of ['styles.css','article.css','analytics.css','analytics.js','radar.js','radar-video.js','radar-player.js','data.js','app.js','manifest.webmanifest','sw.js','favicon.ico','assets','icons']) {
+for (const file of ['styles.css','article.css','tools-directory.css','tools-directory.js','analytics.css','analytics.js','radar.js','radar-video.js','radar-player.js','data.js','app.js','manifest.webmanifest','sw.js','favicon.ico','assets','icons']) {
   fs.cpSync(path.join(root,file),path.join(out,file),{recursive:true});
 }
 for (const a of articles) {
@@ -192,6 +192,7 @@ fs.writeFileSync(path.join(out,'berita.html'),page({title:'Arsip Berita AI',desc
   main:`<section class="reading-card"><p class="reading-category">Neural Pulse</p><h1>Arsip Berita AI</h1><ul class="reading-list">${articles.map(link).join('')}</ul></section>`}));
 fs.writeFileSync(path.join(out,'radar.html'),page({title:'AI Radar',description:clipping(radarDescription),route:'/radar',main:radarMain}));
 const linkmap = Object.fromEntries([...entries].map(([key,a])=>[key,a.route]));
+const directory = require('./build-tools')({root,out,page,html,json,site});
 const sourceIndex = fs.readFileSync(path.join(root,'index.html'),'utf8');
 function replaceExact(s, token, replacement) {
   if (!s.includes(token)) throw new Error('Penanda build tidak ditemukan: '+token);
@@ -199,12 +200,16 @@ function replaceExact(s, token, replacement) {
 }
 let home = replaceExact(sourceIndex,'<!-- ARTICLE_LIST -->', `<ul class="reading-list">${articles.slice(0,12).map(link).join('')}</ul>`);
 home = replaceExact(home,'<!-- RADAR_PREVIEW -->',radarHome);
+home = replaceExact(home,'<!-- TOOLS_COUNT -->',String(directory.count));
+home = replaceExact(home,'<!-- TOOLS_CATEGORIES -->',String(directory.categories));
 home = replaceExact(home,'<!-- ARTICLE_ROUTE_MAP -->',`<script>window.NP_ARTICLE_ROUTES = Object.freeze(${json(linkmap)});</script>`);
 home = replaceExact(home,'<!-- ANALYTICS_HEAD -->',analyticsHead);
 home = replaceExact(home,'<!-- ANALYTICS_BODY -->',analyticsBody);
 fs.writeFileSync(path.join(out,'index.html'),home);
-const paths = ['/','/berita','/radar',...articles.map(a=>a.route)];
+const paths = ['/','/berita','/radar',...articles.map(a=>a.route),...directory.routes];
+console.log(directory.count+' AI tools dalam '+directory.categories+' kategori.');
 fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   paths.map(route=>'<url><loc>'+html(site+route)+'</loc></url>').join('\n')+'\n</urlset>\n');
 fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+site+'/sitemap.xml\n');
 console.log(articles.length+' halaman berita dibuat; '+paths.length+' URL masuk sitemap.');
+
