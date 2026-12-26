@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = "2026-12-26T06:32:23+08:00";
+const LAST_UPDATED = "2026-12-27T06:36:31+08:00";
 
 const SOURCES = {
   "openai": {
@@ -253,6 +253,100 @@ const FEATURED = [
 ];
 
 const NEWS = [
+  {
+    "src": "anthropic",
+    "cat": "produk",
+    "tag": "Update",
+    "date": "2026-12-22T03:35:06+08:00",
+    "title": "Claude Code 2.1.354 Tambah Transfer File ke Konektor dan Kontrol Akses Folder",
+    "sum": "Anthropic memperbarui Claude Code dengan transfer file untuk konektor yang mendukungnya, permintaan izin membaca folder tertentu, serta perubahan pengaturan model. Pembaruan ini berguna bagi tim yang memakai agen coding bersama aplikasi bisnis, tetapi tetap membutuhkan batas akses yang jelas.",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+    "body": [
+      "Catatan rilis Claude Code versi 2.1.354, yang terbit 21 Desember 2026 waktu UTC, menunjukkan bahwa pengembangan alat coding berbasis AI tidak hanya berpusat pada kualitas model bahasa. Perubahan pada cara agen mengirim file, meminta izin, mengingat pengaturan dan bekerja di beberapa sesi juga menentukan apakah perangkat ini cocok dipakai untuk proyek nyata. Versi tersebut memasukkan Opus 5.6 dan Sonnet 5.6, dua model yang sudah diperkenalkan Anthropic secara terpisah. Namun bagi pengguna yang menggabungkan terminal, editor kode dan layanan eksternal, ada sejumlah perubahan lain yang lebih langsung terasa pada alur kerja.",
+      "Menurut catatan rilis, Claude Code kini dapat mengirim file lokal ke konektor yang mendukung fitur tersebut dari terminal, VS Code, dan aplikasi desktop, bukan dari mode noninteraktif -p. Claude meminta persetujuan sebelum pengiriman file pertama pada masing-masing konektor. Untuk paket Team dan Enterprise, pemilik organisasi harus mengaktifkan fasilitas transfer file. File yang ditawarkan konektor juga dapat disimpan melalui mekanisme unduhan yang didukung. Panduan konektor MCP menjelaskan persyaratan transfer dan aturan persetujuannya. MCP, atau Model Context Protocol, merupakan cara standar menghubungkan aplikasi AI dengan sumber data dan alat lain; dukungan membaca data tidak dengan sendirinya berarti semua konektor bisa menerima unggahan.",
+      "Contoh penggunaan yang masuk akal adalah tim desain yang memiliki spesifikasi antarmuka dalam berkas lokal dan ingin menautkannya ke dokumen kerja bersama. Agen bisa membantu menyiapkan transfer jika konektornya menyediakan fungsi yang sesuai. Ini bukan alasan untuk membuka seluruh folder proyek. Sebelum mengirim, pengguna sebaiknya memeriksa nama dan isi file, akun penerima, akses berbagi serta apakah dokumen mengandung data pelanggan atau rahasia perusahaan. Untuk menguji alurnya, gunakan file contoh tanpa informasi sensitif. Setelah transfer, periksa bahwa dokumen muncul di tujuan yang benar, bukan hanya mengandalkan jawaban agen bahwa pekerjaan selesai.",
+      "Perubahan lain dalam versi 2.1.354 adalah opsi sandbox.filesystem.ask. Sandbox membatasi bagian komputer yang dapat diakses program atau perintah. Opsi baru ini memungkinkan folder tertentu tetap tertutup bagi perintah dalam sandbox sampai pengguna memberikan izin melalui prompt. Secara praktis, pengembang dapat membedakan kode aplikasi yang boleh dibaca dengan direktori yang sengaja dilindungi. Dokumentasi pengaturan Claude Code menjelaskan bahwa pengaturan pribadi, proyek, dan organisasi memiliki cakupan dan prioritas berbeda. Persetujuan akses pada satu tugas sebaiknya tidak dianggap izin untuk semua tindakan atau semua tujuan pengiriman.",
+      "Anthropic juga menambahkan pemberitahuan ketika suatu percakapan dilanjutkan di terminal lain atau aplikasi desktop sementara sesi yang sama masih terbuka. Kedua sesi tersebut tidak dapat melihat pekerjaan satu sama lain secara langsung. Bagi pengembang yang bergantian memakai CLI, editor dan agen cloud, konsekuensinya sederhana: sebelum melanjutkan modifikasi, periksa kondisi repositori, perubahan yang belum disimpan dan branch aktif. Dua sesi yang sama-sama terlihat lancar dapat tetap bekerja berdasarkan keadaan kode berbeda. Simpan perubahan penting dan koordinasikan satu pemilik tugas per area agar tidak menimpa hasil pekerjaan.",
+      "Pengaturan model turut berubah. Catatan rilis menyebut Opus 5.6 dan Sonnet 5.6 menjadi pilihan bawaan untuk sebagian besar paket dan penyedia, dengan konteks hingga satu juta token. Pilihan model tersimpan sebelumnya bisa beralih ke versi baru sesuai konfigurasi akun. Pengaturan effort pada versi baru mulai dari medium; tingkat yang digunakan sebelumnya belum tentu dibawa. Ada pengecualian untuk organisasi Enterprise, beberapa wilayah dan jalur penyedia layanan. Dokumen konfigurasi model menunjukkan cara melihat model aktif serta mengubah pilihan. Jangan mengasumsikan bahwa pembaruan klien otomatis mengubah semua model yang dipakai organisasi.",
+      "Bagi tim kecil, nilai utama pembaruan ini dapat diukur tanpa benchmark khusus: apakah agen mengurangi langkah manual, mempertahankan batas akses dan menghasilkan perubahan yang bisa ditinjau? Mulailah dengan satu tugas yang rendah risiko, misalnya menyimpan laporan pengujian tanpa kredensial dan meminta agen merangkum perubahan kode. Catat hasil, waktu dan kesalahan, lalu uji kembali setelah memperbarui aplikasi. Versi klien berbeda dari paket berlangganan dan tarif API, sehingga cek biaya serta ketersediaan pada akun sebelum mengubah konfigurasi. Neural Pulse belum menguji pembaruan ini secara langsung; uraian fitur berasal dari catatan rilis dan dokumentasi resmi."
+    ],
+    "subheads": [
+      "",
+      "Transfer file melalui konektor",
+      "Contoh alur kerja yang lebih aman",
+      "Kontrol akses folder",
+      "Bekerja di beberapa sesi",
+      "Periksa kembali model aktif",
+      "Cara menilai manfaatnya"
+    ],
+    "bodyLinks": [
+      {
+        "text": "Panduan konektor MCP",
+        "url": "https://code.claude.com/docs/en/mcp"
+      },
+      {
+        "text": "Dokumentasi pengaturan Claude Code",
+        "url": "https://code.claude.com/docs/en/settings"
+      },
+      {
+        "text": "Dokumen konfigurasi model",
+        "url": "https://code.claude.com/docs/en/model-config"
+      },
+      {
+        "text": "dua model yang sudah diperkenalkan Anthropic",
+        "story": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      }
+    ],
+    "publishedAt": "2026-12-27T06:36:31+08:00"
+  },
+  {
+    "src": "deepmind",
+    "cat": "produk",
+    "tag": "Kreatif",
+    "date": "2026-12-23T00:00:00+08:00",
+    "title": "Google Rangkum Kolaborasi AI dengan Kreator Jepang, dari Produksi Film hingga Museum",
+    "sum": "Google pada 23 Desember 2026 memaparkan kolaborasinya dengan industri kreatif Jepang, termasuk penggunaan Veo dalam produksi visual, eksperimen seni bersama universitas dan museum, serta pengalaman gim. Google juga menekankan transparansi konten melalui teknologi penanda digital SynthID.",
+    "url": "https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-responsible-2026/",
+    "outlet": "Google",
+    "body": [
+      "Penggunaan AI generatif dalam industri kreatif sering dibicarakan dari sisi kecepatan menghasilkan gambar atau video. Google memberikan sudut pandang lain dalam tinjauan akhir tahun yang ditulis Shinji Okuyama, Country Manager Google Jepang. Tulisan tersebut merangkum kemitraan Google dengan penyiar televisi, universitas seni, pengembang gim dan museum. Ini bukan pengumuman model baru atau peluncuran seluruh proyek pada Desember. Alih-alih, pembaca bisa melihat bagaimana teknologi seperti Gemini dan Veo dipakai dalam proses kreatif berbeda, serta bagaimana Google membingkai tanggung jawab terhadap karya dan hak kreator.",
+      "Dalam produksi visual, Google menyebut Tokyo Broadcasting System memakai teknologi media generatifnya, termasuk Veo, pada serial drama dan film VIVANT. Veo adalah model yang menghasilkan video dari masukan pengguna. Google tidak menguraikan jumlah adegan, anggaran yang dihemat atau bagaimana hak atas hasil produksi diatur. Karena itu, belum ada dasar untuk menyimpulkan bahwa AI menggantikan kru produksi atau menurunkan biaya dengan persentase tertentu. Contoh tersebut lebih berguna dibaca sebagai tanda bahwa alat generatif mulai masuk ke proses produksi profesional, dengan kebutuhan hasil yang dapat diseleksi dan disesuaikan oleh manusia.",
+      "Di pendidikan seni, program Create with AI bersama Tokyo University of the Arts memberikan kesempatan mahasiswa mengeksplorasi hubungan antara gagasan, teknologi dan pengalaman penonton. Dokumentasi program tersebut terbit pada Agustus 2026 dan memberi contoh karya yang mengolah foto, data, interaksi dan instalasi. Salah satu proyek menggabungkan pembacaan data dari sampul buku dengan sistem interaktif agar pengunjung dapat menyusun puisi dari judul buku. Proyek lain menggunakan percakapan dengan AI dalam perancangan karya media. Ini memperlihatkan perbedaan antara menghasilkan konten sekali saja dan membangun sistem yang memungkinkan pengunjung ikut membentuk pengalaman.",
+      "Google juga menyebut kolaborasi dengan Square Enix untuk pengalaman seperti Gemini Quest. Menurut perusahaan, tujuan pendekatannya adalah menambah pengalaman gim seraya menghormati desain karakter dan dunia cerita yang sudah dikenal. Detail teknis maupun persyaratan akses tidak dijabarkan dalam tinjauan Desember tersebut. Di bidang museum, eksperimen Moving Paintings bersama Fukuda Art Museum mengajak pengunjung melihat karya dalam koleksi yang dianimasikan menggunakan Veo. Halaman eksperimen itu bertanggal September 2025. Maka proyek museum adalah contoh kolaborasi yang sudah ada, bukan produk yang baru diluncurkan pada akhir 2026.",
+      "Selain kemampuan generatif, aspek penting dalam artikel Google adalah SynthID, teknologi yang menanamkan penanda digital pada konten yang dihasilkan atau diedit oleh sistem yang mendukungnya. Penanda ini dirancang agar tidak mengganggu tampilan atau suara karya. Google sebelumnya menjelaskan perluasan SynthID Detector pada Oktober 2026 untuk pemeriksaan gambar, video dan audio dari Google dan mitra yang didukung. Pemeriksaan seperti ini membantu pengguna memahami asal-usul media. Namun ketiadaan penanda tidak membuktikan bahwa suatu gambar pasti asli: konten bisa berasal dari alat yang tidak menggunakan teknologi tersebut. Penanda juga bukan bukti bahwa sebuah konten memiliki izin penggunaan komersial.",
+      "Bagi studio kecil, desainer atau pengelola media di Indonesia, ada pelajaran praktis dari contoh ini. Pisahkan eksperimen AI dari produksi final. Misalnya, buat rancangan visual untuk menjelaskan sudut pengambilan gambar dalam proyek video wisata, lalu gunakan rekaman yang sah untuk menampilkan properti dan fasilitas nyata ketika hasilnya ditujukan sebagai iklan. Untuk karya yang memakai karakter, foto orang atau materi milik klien, pastikan izin penggunaan sesuai kebutuhan. Dokumentasikan sumber bahan, model yang dipakai, perubahan oleh editor, dan keputusan persetujuan akhir sebelum hasil dipublikasikan. Langkah ini menjaga kepercayaan pembaca maupun pelanggan.",
+      "Pada akhirnya, kolaborasi kreatif tersebut menunjukkan bahwa nilai AI tidak hanya muncul ketika sebuah model dapat menghasilkan media baru, melainkan ketika kreator memahami cara mengarahkannya dan memiliki kendali atas hasilnya. Google menyatakan akan terus berdialog dengan mitra di Jepang pada 2027 dan sesudahnya. Pernyataan itu merupakan arah kerja perusahaan, bukan jaminan program identik akan tersedia di Indonesia. Bagi pembaca yang ingin mulai memakai AI, prioritas yang lebih masuk akal adalah memilih satu kebutuhan nyata, menetapkan aturan penggunaan aset, dan menguji hasilnya sebelum memperluas proses. Kualitas karya, keterbukaan terhadap audiens, serta hak kreator tetap menjadi pertimbangan utama."
+    ],
+    "subheads": [
+      "",
+      "AI dalam produksi visual",
+      "Kampus sebagai ruang eksperimen",
+      "Gim dan museum",
+      "Apa gunanya penanda digital?",
+      "Pelajaran bagi kreator Indonesia",
+      "Kendali manusia tetap penting"
+    ],
+    "bodyLinks": [
+      {
+        "text": "Dokumentasi program tersebut",
+        "url": "https://blog.google/intl/ja-jp/company-news/outreach-initiatives/create-with-ai-ai/"
+      },
+      {
+        "text": "eksperimen Moving Paintings",
+        "url": "https://artsandculture.google.com/experiment/vwGt6nKBuhLotg"
+      },
+      {
+        "text": "perluasan SynthID Detector",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synth-id-ai-content/"
+      },
+      {
+        "text": "teknologi seperti Gemini dan Veo",
+        "story": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+      }
+    ],
+    "publishedAt": "2026-12-27T06:36:31+08:00"
+  },
+
   {
     "src": "deepseek",
     "cat": "produk",
