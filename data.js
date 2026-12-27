@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = "2026-12-27T06:36:31+08:00";
+const LAST_UPDATED = "2026-12-28T06:30:17+08:00";
 
 const SOURCES = {
   "openai": {
@@ -253,6 +253,130 @@ const FEATURED = [
 ];
 
 const NEWS = [
+{
+  "src": "deepmind",
+  "cat": "policy",
+  "tag": "Policy",
+  "date": "2026-12-27T22:50:31+08:00",
+  "publishedAt": "2026-12-28T06:30:17+08:00",
+  "title": "Google DeepMind Mulai Terapkan Pengamanan Gemini untuk Mencegah Penyalahgunaan Kriptografi",
+  "sum": "Google DeepMind mengumumkan pada 27 Desember 2026 bahwa pengamanan khusus mulai diterapkan pada Gemini Carbon dan Neon. Perusahaan juga berencana mempertegas kebijakan penggunaan AI agar model tidak digunakan untuk melemahkan kriptografi yang banyak dipakai, sembari mempertahankan dukungan bagi keamanan defensif dan pendidikan.",
+  "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+  "body": [
+    "Pengumuman Google DeepMind ini penting bagi pengguna AI yang mengandalkan Gemini untuk pemrograman maupun penelitian keamanan informasi. Perusahaan menyatakan telah mulai menerapkan pengamanan pada dua model terbarunya, Carbon dan Neon, dengan sasaran memperkecil risiko penyalahgunaan terhadap sistem kriptografi yang digunakan luas. Google juga menyampaikan niat memperjelas larangan tersebut dalam kebijakan penggunaan AI generatif. Pengumuman itu bukan rilis model baru dan tidak menyebutkan bahwa setiap aplikasi Gemini sudah menerima perubahan pada waktu yang sama.",
+    "Kriptografi merupakan kumpulan metode yang membantu melindungi kerahasiaan, keaslian, dan keutuhan informasi. Contoh yang dekat dengan kehidupan sehari-hari adalah koneksi antara browser dan situs, komunikasi privat, serta verifikasi pembaruan perangkat lunak. Ketika perlindungan tersebut lemah, konsekuensinya dapat meluas jauh di luar satu perusahaan teknologi. Perkembangan AI dan komputasi kuantum membuat organisasi perlu meninjau kesiapan sistemnya, termasuk bagaimana mereka menjaga dokumen sensitif yang harus tetap terlindungi selama bertahun-tahun. Namun pengumuman Google tidak menyatakan bahwa seluruh koneksi internet menjadi tidak aman.",
+    "Google menjelaskan bahwa pekerja keamanan defensif tetap dapat menggunakan Gemini untuk membantu memperkuat perangkat lunak, melakukan peninjauan keamanan, dan mendukung perpindahan menuju kriptografi pascakuantum. Pembelajaran di bidang kriptografi dan pekerjaan memeriksa pembuktian matematika juga tetap didukung menurut perusahaan. Google mengakui kemungkinan sistem pengamanan sesekali menolak permintaan yang sebenarnya tidak berbahaya. Seberapa sering hal itu terjadi pada pengguna, serta bagaimana pengalaman dari berbagai kelompok peneliti, belum dipaparkan dengan angka dalam pengumuman ini.",
+    "Perubahan tersebut menggambarkan dilema teknologi dengan kegunaan ganda. Pengetahuan yang bermanfaat bagi seseorang untuk memeriksa dan memperkuat sistem juga dapat disalahgunakan untuk merugikan pihak lain. Pembatasan perlu mempertimbangkan apa yang bisa terjadi jika hasil AI dipakai di luar konteks awal. Di sisi lain, keamanan tidak semata-mata dinilai dari banyaknya penolakan. Penolakan keliru pada pekerjaan yang sah dapat menghambat penelitian atau proses perbaikan. Karena itulah kemampuan model, kebijakan penggunaan, dan kualitas pengamanan sebaiknya dievaluasi bersama.",
+    "Bagi pengelola website atau aplikasi, perhatian praktisnya bukan mencari cara agar agen melewati pembatasan baru tersebut. Langkah yang lebih bernilai adalah memahami pihak mana yang mengelola keamanan pada masing-masing lapisan layanan. Misalnya, penyedia hosting biasanya menangani sebagian konfigurasi infrastruktur, sedangkan tim pengembang masih bertanggung jawab menangani dependensi aplikasi dan akses data. Catat produk dan layanan yang dipakai, siapa pemilik akses administratif, serta jadwal pembaruan. Tanyakan kepada vendor bagaimana mereka menangani perubahan standar keamanan sebelum memutuskan perubahan besar.",
+    "Pembaca yang ingin memahami konteks jangka panjang dapat mempelajari penjelasan NIST tentang kriptografi pascakuantum. Istilah tersebut mengacu pada pendekatan kriptografi yang dirancang untuk menghadapi perkembangan kemampuan komputer kuantum. Lembaga standar Amerika Serikat itu telah menerbitkan standar baru pada 2024. Perpindahan ke standar tersebut merupakan pekerjaan lintas infrastruktur, aplikasi, dan vendor, sehingga organisasi membutuhkan perencanaan, bukan penggantian algoritma mendadak pada seluruh sistem. Panduan NIST membantu memahami ruang lingkup migrasi, tetapi tidak secara otomatis menetapkan tenggat hukum untuk setiap bisnis di Indonesia.",
+    "Di sisi pengguna agen AI, tugas yang memengaruhi sistem produksi sebaiknya tetap melalui peninjauan manusia. Perubahan kode perlu diuji, dicatat, dan disetujui oleh pihak yang bertanggung jawab sebelum diterapkan. Pembatasan pada satu model juga tidak menggantikan pengamanan akses, pemisahan lingkungan uji dan produksi, maupun pengelolaan kredensial. Sebelumnya Google DeepMind membahas sistem pengawasan keamanan agen AI yang memeriksa tindakan agen sebelum dijalankan. Kedua langkah ini menunjukkan bahwa penyedia model semakin memperhatikan penggunaan AI sebagai pelaksana tindakan, bukan sekadar penjawab pertanyaan.",
+    "Kesimpulannya, Google sedang memperkuat batas penggunaan Gemini untuk sebuah risiko keamanan tertentu. Dukungan terhadap pendidikan dan aktivitas defensif tetap menjadi tujuan yang dinyatakan perusahaan, meski pelaksanaan di lapangan belum tentu selalu sempurna. Pengumuman itu patut dipahami sebagai bagian dari upaya menjaga kepercayaan terhadap layanan AI yang makin mampu melakukan pekerjaan teknis. Neural Pulse belum menguji perubahan pembatasan ini secara langsung; kami merangkum pengumuman resmi dan konteks standar publik tanpa menyimpulkan tingkat efektivitas yang belum dibuktikan."
+  ],
+  "subheads": [
+    "",
+    "Mengapa kriptografi penting?",
+    "Aktivitas defensif tetap didukung",
+    "Tantangan penggunaan ganda",
+    "Apa yang perlu diperhatikan pemilik bisnis?",
+    "Persiapan menghadapi perubahan standar",
+    "Pengawasan manusia tetap penting",
+    "Apa artinya bagi pengguna Gemini?"
+  ],
+  "bodyLinks": [
+    {
+      "text": "penjelasan NIST tentang kriptografi pascakuantum",
+      "url": "https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography"
+    },
+    {
+      "text": "sistem pengawasan keamanan agen AI",
+      "story": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+    }
+  ]
+},
+{
+  "src": "openai",
+  "cat": "riset",
+  "tag": "Riset",
+  "date": "2026-12-23T00:00:00+08:00",
+  "title": "OpenAI Perbarui Data Riset AI: Eksperimen Meningkat, Biaya Setara API Turun",
+  "sum": "Pembaruan laporan OpenAI pada 23 Desember 2026 menunjukkan peningkatan kemampuan model internal dan perubahan cara peneliti menggunakan agen AI. Data ini menarik bagi tim teknologi, tetapi tidak membuktikan bahwa AI sudah mampu menggantikan peneliti atau mengembangkan dirinya sendiri secara mandiri.",
+  "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+  "body": [
+    "OpenAI memperbarui laporan riset yang awalnya diterbitkan pada November. Tambahan data Desember mencakup tujuh model internal yang sebelumnya belum dipublikasikan serta rilis publik terbarunya. Berdasarkan indeks kemampuan model milik perusahaan, skor tertinggi model OpenAI naik sekitar sembilan poin sepanjang 2025 dan 22 poin sepanjang 2026. Ini merupakan ukuran yang dilaporkan perusahaan, bukan pemeringkatan independen terbaru. Pembaruan ini berbeda dari pengumuman peluncuran model: pembaca tidak mendapatkan akses baru ke tujuh model internal tersebut hanya karena hasil pengukurannya diumumkan.",
+    "Pertama, penting memahami makna skor itu. OpenAI menyebut indeksnya OECI, yang menggabungkan hasil benchmark publik dengan pengujian internal perusahaan. Metodenya mengambil inspirasi dari Epoch Capabilities Index, sebuah cara merangkum banyak pengujian model dalam satu skala. Satu poin pada indeks bukan satu persen keberhasilan; kenaikan 22 poin tidak berarti sebuah model otomatis 22 persen lebih pintar dalam setiap pekerjaan. Komposisi pengujian juga memengaruhi posisi model. Karena itu, menggunakan angka ini sebagai klaim bahwa satu penyedia pasti lebih unggul daripada semua pesaing akan menyesatkan.",
+    "Data aktivitas memberikan perspektif lain. Dalam empat minggu hingga 22 November, jumlah eksperimen yang tercatat per peneliti aktif mencapai rata-rata 2,83 kali patokan 2025. Sementara itu, median penggunaan harian yang dihitung memakai harga daftar API turun 44 persen antara dua periode 28 hari, sedangkan median token berbobot naik tiga persen. OpenAI menyatakan model yang lebih efisien ikut berperan, bersama perubahan pilihan model dan pengaturan agen. Catatan pentingnya: perhitungan tersebut bukan biaya internal sebenarnya, bukan pula tagihan pelanggan yang memakai API OpenAI.",
+    "Dari sudut pandang manajemen, dua ukuran tersebut sebaiknya tidak dibaca sebagai bukti langsung bahwa produktivitas naik tiga kali lipat. Eksperimen yang dicatat bisa berupa percobaan kecil, pengulangan, atau bagian dari riset yang lebih besar. Peneliti masih perlu memeriksa kualitas data dan memutuskan apakah hasil mendukung hipotesis. Sebuah tim yang menjalankan lebih banyak percobaan tetapi tidak menghasilkan pengetahuan baru belum tentu bekerja lebih efektif. Sebaliknya, satu eksperimen yang dirancang dengan baik dapat lebih berharga daripada banyak percobaan yang kurang terarah.",
+    "Bagi perusahaan perangkat lunak, pelajaran praktisnya adalah memisahkan tiga jenis ukuran. Ukur keluaran yang selesai, kualitas hasil yang diterima pengguna, dan biaya keseluruhan untuk mencapai hasil itu. Sebagai ilustrasi, dua agen bisa menyelesaikan satu tugas pemrograman dengan jumlah token berbeda. Agen yang murah masih dapat menjadi pilihan yang lebih mahal bila hasilnya berulang kali gagal pengujian atau membutuhkan waktu manusia untuk memperbaikinya. Bandingkan keduanya pada tugas dan kriteria yang sama, bukan hanya berdasarkan tarif satu juta token atau skor pada papan peringkat.",
+    "Data ini juga mengingatkan bahwa pengawasan manusia memiliki nilai yang belum tercermin penuh dalam statistik penggunaan. Laporan OpenAI menekankan bahwa angka token terutama menghitung interaksi langsung, bukan seluruh komputasi proyek riset otomatis yang berjalan dalam kelompok agen. Studi terpisah mengenai pengawasan manusia atas riset agen AI menunjukkan pentingnya menilai apakah peneliti memahami keputusan dalam proses tersebut. Dalam praktik, simpan catatan alasan keputusan penting, siapa yang menyetujuinya, serta hasil pemeriksaan, terutama ketika agen mengubah data, kode atau konfigurasi yang berdampak luas.",
+    "Sebagai contoh penerapan di tim kecil, pilih terlebih dahulu pekerjaan yang mudah diverifikasi seperti menyusun tes untuk fitur yang sudah ada atau membandingkan dua versi dokumen. Tentukan syarat kelulusan sebelum agen bekerja, lalu catat berapa banyak hasil diterima tanpa pengerjaan ulang. Jika agen boleh memilih model yang lebih kuat untuk kasus sulit, pisahkan biaya kasus itu dari tugas rutin. Jangan memberikan akses produksi atau membiarkan agen menyetujui perubahan sendiri sekadar karena pekerjaan yang lebih sederhana berhasil.",
+    "Kesimpulannya, pembaruan OpenAI menyediakan sinyal bahwa kemampuan dan pola penggunaan AI dalam riset berubah, tetapi belum membuktikan otomatisasi penuh. Bagi pembaca yang mengikuti perkembangan AI, metrik yang terbuka membantu menilai arah perubahan lebih baik daripada sekadar pengumuman model baru. Namun angka internal harus dibaca bersama metode pengujian, ruang lingkup pengukuran, dan batasnya. Neural Pulse merangkum laporan serta menjelaskan implikasinya; kami tidak menguji model internal tersebut atau mengaudit biaya perusahaan secara langsung."
+  ],
+  "subheads": [
+    "",
+    "Apa arti kenaikan skor kemampuan?",
+    "Lebih banyak eksperimen, bukan otomatis lebih produktif",
+    "",
+    "Pelajaran untuk tim pengembang",
+    "Pengawasan tetap diperlukan",
+    "",
+    "Apa yang bisa disimpulkan?"
+  ],
+  "bodyLinks": [
+    {
+      "text": "Epoch Capabilities Index",
+      "url": "https://epoch.ai/data/eci-documentation/methodology"
+    },
+    {
+      "text": "pengawasan manusia atas riset agen AI",
+      "story": "https://openai.com/index/human-oversight-of-ai-research/"
+    }
+  ],
+  "publishedAt": "2026-12-28T06:28:58+08:00"
+},
+{
+  "src": "deepmind",
+  "cat": "produk",
+  "tag": "Produk",
+  "date": "2026-12-22T01:00:00+08:00",
+  "title": "Google Analytics Integrasikan Google Trends ke Ask Advisor untuk Membaca Perubahan Minat Pasar",
+  "sum": "Google mengumumkan bahwa asisten analisis berbasis Gemini di Google Analytics kini bisa menggunakan metrik minat pencarian dari Google Trends. Integrasi ini membantu pemilik situs meneliti perubahan trafik dengan membandingkan performa mereka dan kecenderungan pencarian di pasar, dengan akses beta pada properti berbahasa Inggris.",
+  "url": "https://blog.google/products/marketingplatform/analytics/google-trends-ask-advisor/",
+  "body": [
+    "Ketika pengunjung website turun, pemilik bisnis sering langsung menyalahkan konten atau optimasi mesin pencari. Padahal penyebabnya bisa berbeda: minat masyarakat terhadap kategori bisnis tersebut ikut berkurang. Dalam pengumuman 21 Desember 2026, Google menjelaskan bahwa pengguna Ask Advisor sekarang bisa menanyakan perubahan minat pencarian melalui percakapan di Google Analytics. Asisten dapat membantu membandingkan pola trafik dengan tren pencarian kategori dan menemukan topik yang mulai banyak dicari. Fitur tersebut bukan pengganti laporan Analytics, melainkan cara tambahan untuk menyelidiki data.",
+    "Ask Advisor adalah asisten percakapan yang memanfaatkan Gemini. Dokumentasi Ask Advisor menjelaskan bahwa pengguna properti yang memenuhi syarat dapat membuka panelnya melalui ikon yang tersedia di Google Analytics atau melalui kotak pencarian. Selain mengajukan pertanyaan, pengguna dapat meminta penjelasan visualisasi dan mencari laporan yang relevan. Pada pembaruan ini, Google masih menyebut layanannya beta untuk properti yang menggunakan bahasa Inggris. Tidak semua akun otomatis memenuhi syarat. Jika ikon belum muncul, periksa ketersediaan serta pilihan bahasa tanpa menganggap ada kesalahan pada instalasi tag Analytics.",
+    "Agar tidak salah menafsirkan hasil, bedakan sumber data terlebih dahulu. Google Analytics mengukur aktivitas yang tercatat pada situs milik pengguna, sedangkan Google Trends menggambarkan minat relatif pencarian Google dalam waktu dan wilayah tertentu. Berdasarkan penjelasan resmi mengenai data Trends, indeks populer diukur pada skala nol sampai 100 yang telah dinormalisasi. Angka 100 bukan berarti ada tepat seratus pencarian. Maka, membandingkan 1.000 sesi di situs dengan angka 80 pada Trends sebagai persentase pangsa pasar tidak tepat; keduanya berbeda satuan dan tujuan.",
+    "Misalnya, sebuah bisnis penyewaan vila di Bali mengalami penurunan pengunjung organik setelah musim liburan. Pemilik dapat meminta gambaran perubahan minat pencarian vila Bali dalam 30 hari dibandingkan periode sebelumnya. Bila tren pasar dan trafik sama-sama turun, perubahan musiman patut dipertimbangkan. Jika minat pasar meningkat sementara trafik melemah, tetap ada kemungkinan perubahan peringkat, masalah pengindeksan, persaingan atau pemasangan tag yang bermasalah. Ini contoh cara menggunakan data, bukan hasil pemeriksaan bisnis sungguhan atau kesimpulan yang dapat ditentukan otomatis hanya dari dua grafik.",
+    "Untuk penyelidikan yang lebih tajam, bandingkan periode serta wilayah yang setara dan pilih topik dengan maksud pencarian yang jelas. Periksa halaman masuk yang kehilangan pengunjung, saluran akuisisi, serta apakah tujuan penting seperti formulir atau pembelian masih tercatat benar. Google Search Console dapat membantu memeriksa klik dan impresi pencarian khusus untuk website. Jika trafik turun bersamaan dengan perubahan desain atau migrasi domain, prioritaskan pemeriksaan teknis sebelum mengubah strategi konten. Data pasar merupakan petunjuk tambahan, bukan bukti bahwa salah satu kejadian menyebabkan kejadian lain.",
+    "Fitur ini juga berguna sebagai titik awal perencanaan konten. Sebuah portal teknologi dapat menanyakan tema AI yang tengah menarik perhatian, lalu mencocokkan hasilnya dengan halaman yang sudah memiliki pembaca. Redaksi dapat menggunakan informasi tersebut untuk menemukan pertanyaan yang belum terjawab. Namun tren dengan volume perhatian tinggi belum tentu menjadi topik yang berguna bagi semua pembaca. Hindari membuat banyak artikel serupa hanya untuk mengejar istilah populer; lebih baik pilih tema yang sesuai dengan audiens dan didukung sumber yang dapat diperiksa.",
+    "Perhatikan pula pengelolaan data. Menurut kebijakan penggunaan data Ask Advisor, Google menyatakan informasi Analytics yang digunakan untuk tanggapan berasal dari properti yang bersangkutan dan tidak digunakan untuk melatih model. Catatan percakapan disimpan selama 55 hari. Itu bukan alasan untuk memasukkan nama pelanggan, nomor telepon, atau informasi pribadi lain ke dalam pertanyaan. Tim bisnis sebaiknya menggunakan data agregat dan tetap memeriksa pembatasan akses di akun mereka. Google sendiri mengingatkan kemampuan asisten masih bisa terbatas dan hasilnya mungkin keliru.",
+    "Integrasi Trends dan Ask Advisor menunjukkan bagaimana asisten AI mulai menyatukan konteks pasar dengan laporan performa yang biasanya dibaca terpisah. Manfaat yang paling masuk akal adalah mempercepat proses menyusun pertanyaan dan menentukan laporan lanjutan, bukan menyerahkan keputusan akhir kepada sebuah jawaban AI. Sebelum mengalokasikan anggaran promosi, mengubah harga atau merombak strategi SEO, periksa kembali angka serta periode sumbernya. Neural Pulse belum menguji fitur ini pada properti Analytics tertentu; penjelasan didasarkan pada pengumuman dan dokumentasi Google."
+  ],
+  "subheads": [
+    "",
+    "Bagaimana cara mengakses Ask Advisor?",
+    "Google Trends bukan hitungan trafik situs",
+    "Contoh bagi bisnis di Bali",
+    "Periksa data pendukung sebelum mengambil keputusan",
+    "Peluang konten yang lebih relevan",
+    "Privasi dan batas kemampuan",
+    "Apa artinya bagi pemilik website?"
+  ],
+  "bodyLinks": [
+    {
+      "text": "Dokumentasi Ask Advisor",
+      "url": "https://support.google.com/analytics/answer/16675569?hl=en"
+    },
+    {
+      "text": "penjelasan resmi mengenai data Trends",
+      "url": "https://support.google.com/trends/answer/4365533"
+    },
+    {
+      "text": "kebijakan penggunaan data Ask Advisor",
+      "url": "https://support.google.com/analytics/answer/17233723?hl=en-LU"
+    }
+  ],
+  "publishedAt": "2026-12-28T06:28:58+08:00"
+},
   {
     "src": "anthropic",
     "cat": "produk",
