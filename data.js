@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = "2026-12-28T06:30:17+08:00";
+const LAST_UPDATED = "2026-12-29T06:34:13+08:00";
 
 const SOURCES = {
   "openai": {
@@ -253,6 +253,46 @@ const FEATURED = [
 ];
 
 const NEWS = [
+{
+  "src": "anthropic",
+  "cat": "produk",
+  "tag": "Produk",
+  "date": "2026-12-22T00:00:00+08:00",
+  "title": "Claude Projects Bisa Saling Berkirim Pesan, Apa Artinya bagi Pengguna yang Mengelola Banyak Proyek?",
+  "sum": "Anthropic mengumumkan pada 22 Desember 2026 bahwa proyek Claude dapat saling mengirim pesan dengan izin pengguna. Fitur beta bagi pelanggan Pro, Max, dan Ultra ini membantu meneruskan keputusan atau meminta informasi dari proyek lain tanpa harus menyalin seluruh riwayat percakapan secara manual.",
+  "url": "https://claude.com/changelog/projects-can-message-each-other",
+  "body": [
+    "Bagi orang yang mengelola beberapa pekerjaan sekaligus, menyampaikan perubahan dari satu proyek ke proyek lain sering menyita waktu. Anthropic mencoba mengurangi pekerjaan penghubung itu dengan fitur komunikasi antarproyek Claude. Sebagai contoh, pengguna dapat meminta proyek yang mengembangkan sebuah situs untuk menanyakan kesiapan materi promosi kepada proyek pemasaran. Pengumuman ini merupakan pembaruan cara menggunakan Claude, bukan peluncuran model bahasa baru. Perusahaan menyebut fitur tersebut masih beta sehingga cara kerja maupun ketersediaannya bisa berubah.",
+    "Dalam dokumentasi Projects di Claude Code, Anthropic menjelaskan proyek sebagai tempat untuk mengoordinasikan pekerjaan yang berlangsung dalam beberapa sesi atau thread. Satu proyek dapat memiliki tujuan, instruksi, repositori, dan berkas yang menjadi konteks bersama. Claude dapat membagi pekerjaan menjadi beberapa thread, sedangkan pengguna melihat hasil dan permintaan persetujuan dari percakapan proyek. Fitur pesan antarproyek menambahkan hubungan di luar batas satu proyek. Perubahan pada pekerjaan A kini bisa diteruskan kepada pekerjaan B tanpa pengguna harus membuka keduanya dan menulis ulang kabar yang sama. Ini berbeda dari proyek klasik yang hanya mengelompokkan percakapan dan materi referensi.",
+    "Menurut panduan resmi komunikasi antarproyek, pengguna dapat menyebut nama tujuan dalam percakapan dan menjelaskan pesan yang perlu dikirim. Saat satu proyek pertama kali akan menghubungi proyek lain, Claude meminta persetujuan dan memperlihatkan pesan tersebut. Pengguna bisa mengizinkan satu pengiriman, memberi izin berkelanjutan untuk komunikasi antara pasangan proyek itu, atau menolaknya. Balasan dari proyek tujuan muncul di percakapan asal. Izin berkelanjutan tidak harus dipertahankan selamanya: pengaturan umum proyek menyediakan pilihan untuk mematikan komunikasi sekaligus menghapus izin berkelanjutan yang terkait dengan proyek tersebut.",
+    "Bayangkan sebuah usaha jasa memiliki proyek pengembangan aplikasi, proyek kampanye, dan proyek layanan pelanggan. Setelah pengembang menyelesaikan perubahan formulir pemesanan, proyek aplikasi dapat diminta mengirim ringkasan perubahan kepada proyek kampanye. Proyek layanan pelanggan bisa menerima informasi yang telah dipastikan, seperti cara pelanggan menghubungi admin, tetapi belum tentu perlu mengetahui isi repositori. Ini adalah contoh penggunaan yang mungkin, bukan hasil percobaan Neural Pulse. Pemisahan tersebut penting karena satu bisnis dapat mempunyai beberapa tim dengan tanggung jawab berbeda. Pesan yang singkat, terstruktur, dan jelas tujuannya lebih berguna daripada berbagi seluruh dokumen internal.",
+    "Dokumentasi juga membedakan pengiriman pesan dari pemberian akses membaca proyek lain. Akses baca dapat membuka percakapan, thread, berkas, dan instruksi proyek bagi Claude dari proyek lainnya. Pengaturannya terpisah dan secara bawaan tidak aktif, menurut Anthropic. Jadi, izin untuk mengirim satu pemberitahuan jangan disamakan dengan kebutuhan memberi akses luas terhadap materi proyek. Di usaha yang menangani data pelanggan, kontrak, atau informasi keuangan, lebih baik menentukan bagian data yang memang relevan untuk penerima. Hindari memasukkan kata sandi, token API, nomor rekening, atau informasi pribadi hanya karena pesan dikirim melalui AI dalam akun sendiri.",
+    "Anthropic menyebut komunikasi antarproyek tersedia dalam beta pada paket Pro, Max, dan Ultra. Dokumentasi Claude Code juga menyatakan bahwa pada Team dan Enterprise, pemilik organisasi perlu terlebih dahulu mengaktifkan pengaturan komunikasi tersebut. Ketersediaan Projects sendiri tidak sama dengan ketersediaan setiap kemampuan tambahannya, sehingga pengguna yang tidak melihat opsi baru sebaiknya memeriksa paket dan pengaturan akunnya. Pengumuman ini tidak memberikan angka penghematan waktu atau biaya; dokumentasi proyek justru mengingatkan bahwa banyak thread dapat menghabiskan kuota paket lebih cepat daripada satu sesi.",
+    "Untuk mulai mengevaluasi fitur ini, pisahkan dua proyek yang sudah ada dengan tujuan jelas dan gunakan pekerjaan berisiko rendah, misalnya meminta ringkasan keputusan desain. Periksa apakah isi pesan benar dan apakah penerima mengerti konteksnya. Jika hasilnya harus menjadi keputusan bisnis, simpan keputusan yang sudah disetujui dalam dokumen atau repositori resmi agar tidak hanya bergantung pada ingatan agen. Pengguna juga dapat memanfaatkan izin satu kali sebelum memilih izin berkelanjutan. Cara ini membantu mengukur manfaat komunikasi tanpa langsung menjadikan semua proyek saling terbuka.",
+    "Perkembangan tersebut memperlihatkan bahwa persaingan asisten AI kini juga mencakup koordinasi pekerjaan, bukan hanya kemampuan menjawab satu pertanyaan. Riset Anthropic sebelumnya tentang peran manusia dalam mengawasi agen AI turut memberi konteks mengenai pentingnya peninjauan. Namun koordinasi otomatis tidak menjamin keputusan yang tepat, penerapan perubahan yang berhasil, atau keamanan setiap pertukaran informasi. Neural Pulse menyusun artikel ini dari pengumuman 22 Desember dan dokumentasi resmi Claude; fitur pesan antarproyek belum kami uji secara langsung."
+  ],
+  "subheads": [
+    "",
+    "Bedanya dengan proyek biasa",
+    "Bagaimana persetujuan pesan bekerja?",
+    "Contoh bagi usaha dan tim kecil",
+    "Pesan bukan izin membaca semua data",
+    "Paket dan ketersediaan",
+    "Cara menguji manfaatnya",
+    "Koordinasi tetap membutuhkan pengawasan"
+  ],
+  "bodyLinks": [
+    {
+      "text": "panduan resmi komunikasi antarproyek",
+      "url": "https://code.claude.com/docs/en/claude-projects#message-another-project"
+    },
+    {
+      "text": "Riset Anthropic sebelumnya tentang peran manusia dalam mengawasi agen AI",
+      "story": "https://www.anthropic.com/research/ai-changing-ai-research"
+    }
+  ],
+  "publishedAt": "2026-12-29T06:34:13+08:00"
+},
 {
   "src": "deepmind",
   "cat": "policy",
