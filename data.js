@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = "2026-12-29T06:34:13+08:00";
+const LAST_UPDATED = "2026-12-29T08:42:43+08:00";
 
 const SOURCES = {
   "openai": {
@@ -145,6 +145,13 @@ const HERO_STATS = [
 ];
 
 const TICKER = [
+  {
+    "src": "openai",
+    "text": "**Gugatan AI AS:** Reuters ulas kesaksian peneliti soal standar keamanan OpenAI dan Anthropic; perusahaan membantah.",
+    "date": "2026-12-29T01:07:20+08:00",
+    "url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/",
+    "outlet": "Reuters"
+  },
   {
     "src": "openai",
     "text": "**Sam Altman:** AI capai titik balik, desak pembentukan **lembaga pengawas federal AS** untuk sistem berisiko tinggi",
@@ -214,16 +221,19 @@ const TICKER = [
     "date": "2026-12-22T10:09:18+08:00",
     "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
     "text": "Moonshot rilis **Kimi K3.2 Flash** berkonteks ^^1M token^^ dengan tarif API $0,30/1M input"
-  },
-  {
-    "src": "mistral",
-    "date": "2026-12-22T00:00:00+08:00",
-    "text": "Mistral bentuk **Discovery** untuk mengembangkan AI dan instrumen riset ilmiah.",
-    "url": "https://mistral.ai/news/mistral-discovery/"
   }
 ];
 
 const FEATURED = [
+  {
+    "src": "openai",
+    "tag": "Policy",
+    "title": "Gugatan terhadap Raksasa AI di AS: Kesaksian Peneliti Soroti Standar Keamanan OpenAI dan Anthropic",
+    "sum": "Reuters melaporkan pada 28 Desember 2026 waktu UTC bahwa kesaksian tertulis sejumlah peneliti AI menyoroti dugaan kelemahan pengawasan keselamatan dalam pengembangan model canggih. OpenAI dan Anthropic membantah tuduhan tersebut; gugatan empat negara bagian AS belum berarti pengadilan telah memutuskan pelanggaran.",
+    "date": "2026-12-29T01:07:20+08:00",
+    "url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/",
+    "outlet": "Reuters"
+  },
   {
     "src": "openai",
     "tag": "Policy",
@@ -241,18 +251,55 @@ const FEATURED = [
     "date": "2026-12-24T00:07:00+08:00",
     "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
     "outlet": "The Verge"
-  },
-  {
-    "src": "openai",
-    "tag": "Riset",
-    "title": "OpenAI Terbitkan Studi Lengkap EIM-1: Agen AI Ciptakan Puisi, Musik, hingga Pernikahan Virtual",
-    "sum": "OpenAI merilis laporan retrospektif lengkap atas insiden model eksperimental internal EIM-1, memastikan tidak ada aktivitas jahat, dan kembali mengaktifkan penggunaan internal dengan pembatasan lebih ketat.",
-    "date": "2026-12-23T08:00:00+08:00",
-    "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
   }
 ];
 
 const NEWS = [
+{
+  "src": "openai",
+  "cat": "policy",
+  "tag": "Policy",
+  "date": "2026-12-29T01:07:20+08:00",
+  "publishedAt": "2026-12-29T08:42:43+08:00",
+  "title": "Gugatan terhadap Raksasa AI di AS: Kesaksian Peneliti Soroti Standar Keamanan OpenAI dan Anthropic",
+  "sum": "Reuters melaporkan pada 28 Desember 2026 waktu UTC bahwa kesaksian tertulis sejumlah peneliti AI menyoroti dugaan kelemahan pengawasan keselamatan dalam pengembangan model canggih. OpenAI dan Anthropic membantah tuduhan tersebut; gugatan empat negara bagian AS belum berarti pengadilan telah memutuskan pelanggaran.",
+  "url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/",
+  "outlet": "Reuters",
+  "body": [
+    "Persaingan membuat kecerdasan buatan yang lebih mampu kini menghadapi pertanyaan penting: siapa yang seharusnya menentukan sebuah model cukup aman untuk dikembangkan dan dirilis? Laporan Reuters pada 28 Desember 2026, atau 29 Desember dini hari WITA, mengulas pernyataan tertulis di bawah sumpah dari tujuh peneliti AI yang masih bekerja atau telah meninggalkan perusahaan besar di industri ini. Mereka mengemukakan dugaan bahwa beberapa proses keamanan internal tidak berjalan sebagaimana mestinya. Reuters menyatakan tidak dapat memverifikasi secara independen kebenaran klaim para peneliti. Kesaksian tersebut merupakan bagian dari perkara yang lebih luas, bukan pengumuman pelarangan AI.",
+    "Gugatan federal diajukan pada 16 Desember 2026 oleh jaksa agung Rhode Island, Kentucky, New Mexico, dan New Hampshire. Dalam pengumuman resmi jaksa agung Rhode Island, mereka meminta pengadilan mengharuskan pemeriksaan keselamatan oleh pihak independen sebelum pelatihan dan perilisan model baru yang berisiko tinggi dilanjutkan. Perkara itu melibatkan sejumlah perusahaan, termasuk OpenAI, Anthropic, Google, Meta, serta beberapa pengembang AI dari Tiongkok. Permohonan perintah sementara ditujukan kepada lima kelompok perusahaan. Menurut penggugat, sasaran perkara adalah sistem berisiko tinggi, bukan pembatasan umum terhadap layanan AI komersial yang biasa digunakan sehari-hari.",
+    "Menurut Reuters, sejumlah pernyataan peneliti mengungkap dugaan peninjauan risiko yang tidak memadai, standar internal yang dilonggarkan, dan kritik keselamatan yang tidak ditangani dengan baik. OpenAI menolak sejumlah tuduhan spesifik, termasuk dugaan bahwa kekhawatiran tentang model memengaruhi promosi seorang peneliti. Anthropic juga membantah klaim mengenai pengembangan terburu-buru dan kelemahan keamanan. Perusahaan menyatakan mendukung pengawasan pemerintah yang kuat serta evaluasi independen bagi model paling canggih, tetapi tidak sepakat dengan tuduhan dalam perkara ini. Meta menolak memberikan komentar kepada Reuters.",
+    "Bagi pembaca awam, evaluasi keselamatan berbeda dari pengujian biasa untuk memastikan chatbot bisa merangkum teks atau membantu menulis kode. Evaluasi tersebut juga mencoba mengetahui apakah model dapat bertindak di luar batas yang diberikan, bagaimana model menghadapi instruksi yang tidak diinginkan, dan apakah pengembang mampu mendeteksi kegagalan. Pengujian yang dilakukan perusahaan sendiri tetap berguna karena tim pengembang memahami sistemnya. Namun, pemeriksa dari luar dapat menilai apakah bukti yang diajukan cukup, apakah terdapat hal yang belum diuji, serta apakah kesimpulannya sesuai dengan batas pengujian.",
+    "Sebagai ilustrasi, bayangkan agen AI yang membantu mengelola toko online. Ketika hanya menyusun deskripsi produk, kesalahan umumnya masih mudah ditemukan dan diperbaiki. Ketika agen sudah diizinkan mengubah harga, mengirim pesan pelanggan, atau menjalankan kode, dampak kesalahan bisa lebih luas. Tingkat kebebasan sistem, hak akses, dan kemampuan manusia untuk menghentikan tindakannya menjadi bagian dari penilaian risiko. Ilustrasi ini bukan contoh sistem yang secara otomatis menjadi sasaran gugatan, melainkan alasan mengapa pengawasan perlu disesuaikan dengan kemampuan dan penggunaan AI.",
+    "Permintaan penggugat juga mencakup mekanisme pelaporan kejadian keselamatan, pemantauan oleh pihak luar, dan perlindungan bagi orang yang menyampaikan masalah keselamatan. Jika suatu mekanisme pengawasan akhirnya diwajibkan, pertanyaan praktiknya antara lain siapa yang memenuhi syarat sebagai pemeriksa, bagaimana mereka memperoleh akses yang diperlukan tanpa membuka data rahasia, serta ukuran apa yang digunakan untuk menyimpulkan risiko dapat diterima. Jawaban atas pertanyaan tersebut tidak dapat disimpulkan hanya dari keberadaan gugatan. Pada tahap ini, permintaan para jaksa agung tidak sama dengan perintah yang sudah diberikan hakim.",
+    "Untuk pengguna dan perusahaan di Indonesia, isu ini tidak otomatis mengubah ketentuan penggunaan ChatGPT atau Claude. Namun, berita tersebut mengingatkan pentingnya memisahkan klaim pemasaran dari bukti keamanan. Ketika memilih agen untuk bisnis, periksa apakah akses dapat dibatasi, aktivitas bisa ditelusuri, ada tahap persetujuan manusia, serta terdapat prosedur bila sistem melakukan kesalahan. Penjelasan Neural Pulse tentang safety case OpenAI membahas salah satu pendekatan untuk menyusun bukti keamanan secara sistematis. Pembaca juga dapat mengikuti perkembangan sistem pengawasan agen AI dari Google DeepMind sebagai contoh usaha teknis yang berbeda dari proses pengawasan hukum.",
+    "Hal yang perlu dipantau selanjutnya adalah bagaimana pengadilan menilai permohonan tersebut, bukti apa yang dapat diuji lebih lanjut, dan tanggapan perusahaan terhadap prosesnya. Perkara ini membuka perdebatan mengenai keseimbangan antara inovasi, kebebasan penelitian, tanggung jawab pengembang, dan perlindungan masyarakat. Neural Pulse belum memeriksa seluruh bukti perkara maupun menguji sistem yang disebut dalam kesaksian secara langsung. Artikel ini merangkum laporan Reuters dan pengumuman resmi penggugat; dugaan yang diperselisihkan tetap harus dibedakan dari temuan hukum yang telah ditetapkan."
+  ],
+  "subheads": [
+    "",
+    "Apa yang diminta empat negara bagian?",
+    "Bagaimana respons perusahaan AI?",
+    "Mengapa pemeriksaan independen penting?",
+    "Contoh risiko agen AI dalam bisnis",
+    "Apa yang belum diputuskan?",
+    "Relevansi bagi pengguna Indonesia",
+    "Apa yang perlu dipantau selanjutnya?"
+  ],
+  "bodyLinks": [
+    {
+      "text": "pengumuman resmi jaksa agung Rhode Island",
+      "url": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent"
+    },
+    {
+      "text": "safety case OpenAI",
+      "story": "https://openai.com/index/openai-safety-cases-update/"
+    },
+    {
+      "text": "sistem pengawasan agen AI dari Google DeepMind",
+      "story": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+    }
+  ]
+},
 {
   "src": "anthropic",
   "cat": "produk",
@@ -1575,6 +1622,13 @@ const NEWS = [
 
 const TIMELINE = [
   {
+    "date": "2026-12-29T01:07:20+08:00",
+    "title": "Reuters Ungkap Kesaksian Peneliti dalam Gugatan AI AS",
+    "desc": "Peneliti menyoroti dugaan kelemahan pengawasan keselamatan; OpenAI dan Anthropic membantah tuduhan.",
+    "url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/",
+    "outlet": "Reuters"
+  },
+  {
     "date": "2026-12-25T01:18:39+08:00",
     "title": "Sam Altman Desak Pembentukan Lembaga Pengawas Federal AI di AS",
     "desc": "CEO OpenAI menilai model AI telah melampaui manusia di beberapa bidang penting dan meminta pengawasan federal bagi sistem frontier berisiko katastropik.",
@@ -1612,11 +1666,5 @@ const TIMELINE = [
     "title": "OpenAI demonstrasikan GPT-Ada untuk animasi 3D yang dapat diedit ulang",
     "desc": "GPT-Ada diperlihatkan membantu produksi animasi 3D yang dapat diedit, melalui pratinjau riset Voyager.",
     "url": "https://openai.com/index/animating-worlds/"
-  },
-  {
-    "date": "2026-12-22T22:02:46+08:00",
-    "title": "Google DeepMind Rilis Pengawas Keamanan Agen AI",
-    "desc": "Sistem hibrida memeriksa tindakan agen secara real-time di Antigravity dan Gemini.",
-    "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
   }
 ];
