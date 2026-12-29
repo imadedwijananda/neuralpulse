@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = "2026-12-29T08:42:43+08:00";
+const LAST_UPDATED = "2026-12-30T06:32:11+08:00";
 
 const SOURCES = {
   "openai": {
@@ -255,6 +255,92 @@ const FEATURED = [
 ];
 
 const NEWS = [
+{
+  "src": "xai",
+  "cat": "produk",
+  "tag": "Grok Build",
+  "date": "2026-12-29T00:00:00+08:00",
+  "title": "Grok Build Perbarui Tampilan Subagen dan Penanganan Gangguan Kapasitas Model",
+  "sum": "Grok Build CLI 2.0.30 dan 2.0.31 membawa perubahan pengawasan subagen, sesi panjang, dan penanganan kapasitas sementara. Pembaruan aplikasi terminal ini tidak sama dengan peluncuran model Grok baru.",
+  "url": "https://grok.com/product/build/changelog",
+  "outlet": "Grok",
+  "body": [
+    "Asisten coding AI bisa berhenti di tengah tugas, kehilangan keluaran proses latar belakang, atau menampilkan persetujuan tindakan yang membingungkan. Catatan rilis Grok Build pada 28 dan 29 Desember 2026 menyoroti perbaikan pada bagian tersebut. Versi 2.0.30 memperjelas pengawasan subagen serta memperbaiki penanganan sesi panjang, sedangkan 2.0.31 berfokus pada cara giliran kerja menunggu ketika penyedia model mengalami keterbatasan kapasitas sementara. Ini merupakan pembaruan aplikasi terminal, bukan peluncuran model bahasa Grok baru. Belum ada hasil pengujian independen yang menunjukkan seberapa besar pengaruhnya terhadap seluruh jenis proyek.",
+    "Dalam panduan Grok Build CLI, perusahaan menjelaskan bahwa aplikasi terminal ini menggabungkan antarmuka Grok dengan sistem pengelolaan agen yang sebelumnya dikembangkan untuk Cursor. Sistem semacam ini biasa disebut harness: lapisan yang mengatur bagaimana model menerima konteks, membaca berkas, menjalankan alat, menyimpan sesi, dan membagi pekerjaan. Model yang mampu menulis kode belum tentu menyediakan semua mekanisme tersebut sendiri. Dua aplikasi yang menggunakan model sama dapat menghasilkan alur kerja berbeda karena pengaturan izin, integrasi alat, dan cara menangani kegagalan tidak sama. Pembaruan Grok Build menunjukkan bahwa peningkatan kualitas alat kerja juga dapat datang dari lapisan aplikasi.",
+    "Salah satu perubahan versi 2.0.30 menyangkut subagen bertingkat, yaitu agen yang menerima tugas dari agen lain dan dapat mendelegasikan bagian pekerjaan lebih lanjut. Menurut catatan resmi, subagen tersebut kini menampilkan pesan serta pemanggilan alat secara langsung dalam tampilan masing-masing. Permintaan persetujuan pun muncul pada tampilan dan judul yang sesuai. Bayangkan pengembang meminta agen utama menambahkan fitur pencarian pada katalog hotel, sementara subagen memeriksa pengujian atau membaca struktur database. Pemisahan tampilan membantu pengembang membedakan kegiatan setiap agen dan mengidentifikasi siapa yang meminta izin. Namun, kemampuan melihat aktivitas tidak otomatis menjamin perubahan kode benar atau aman. Persetujuan tetap perlu diperiksa sesuai dampaknya.",
+    "Perbaikan lain dalam rilis 28 Desember berhubungan dengan beban sesi dan operasi Git. Perusahaan menyebut daftar sesi kini membutuhkan lebih sedikit pembacaan berkas, serta penggunaan memori pada sesi panjang dengan banyak subagen berkurang setelah perintah shell subagen selesai. Tautan pull request di percakapan juga mendapat indikator warna untuk menunjukkan statusnya. Bagi tim kecil yang mengembangkan website melalui GitHub, indikator tersebut dapat membantu mengetahui apakah usulan perubahan masih terbuka, berbentuk draf, telah digabungkan, atau ditutup. Status itu sebaiknya tetap dicocokkan dengan pemeriksaan kode dan hasil pengujian. Tidak ada angka konsumsi RAM atau jaminan penghematan tertentu dalam catatan yang diringkas di sini.",
+    "Rilis 2.0.31 menambahkan penantian otomatis ketika model mengalami gangguan kapasitas sementara, dengan perlakuan menyerupai pembatasan frekuensi permintaan. Masalah kapasitas bisa muncul karena layanan sedang sibuk, sedangkan pembatasan permintaan dapat terjadi ketika terlalu banyak pemanggilan dilakukan dalam suatu rentang waktu. Menunggu memungkinkan pekerjaan melanjutkan ketika layanan tersedia kembali, alih-alih langsung berhenti. Akan tetapi, mekanisme ini bukan cara melewati batas penggunaan, memperoleh tambahan kuota, atau memastikan layanan pulih. Pengembang masih perlu memeriksa pesan kegagalan, status permintaan, dan biaya apabila tugas tidak kunjung selesai. Jangan mengulang tindakan eksternal yang konsekuensial hanya karena antarmuka tampak belum memberikan hasil.",
+    "Dari sudut pandang praktis, pembaruan ini relevan bagi pengembang independen dan tim yang mengerjakan beberapa repositori. Sebagai contoh, ketika memperbaiki halaman booking, tugas pengembangan antarmuka dapat dipisahkan dari pemeriksaan validasi tanggal. Agen utama menyatukan perubahan, sedangkan manusia menilai hasil pengujian sebelum publikasi. Pembagian pekerjaan yang baik dimulai dari batas yang jelas: agen tidak perlu diberi akses ke transaksi pelanggan atau kredensial produksi hanya untuk memeriksa tampilan. Gunakan data uji, catat perubahan, dan konfirmasi tindakan yang sulit dibatalkan. Pendekatan ini juga berlaku untuk alat coding AI lain; bukan keunggulan yang telah dibuktikan dengan membandingkan produk secara langsung.",
+    "Untuk menilai manfaat rilis tersebut, pengguna Grok Build dapat membandingkan pengalaman proyek kecil yang dapat diulang sebelum dan setelah pembaruan. Catat apakah hasil kompilasi tetap muncul, apakah permintaan persetujuan berasal dari agen yang diperkirakan, dan apakah sesi benar-benar menyelesaikan tugas ketika layanan model kembali tersedia. Perhatikan waktu tunggu total, kebutuhan intervensi manusia, dan keberhasilan tes yang sama, bukan hanya jumlah kode yang dibuat. Neural Pulse belum menguji kedua versi secara langsung. Kesimpulan yang dapat diambil dari catatan rilis adalah bahwa fokus pembaruan kali ini berada pada keterlihatan aktivitas agen dan ketahanan pekerjaan, bukan peningkatan kemampuan model baru."
+  ],
+  "subheads": [
+    "",
+    "Harness berbeda dari model AI",
+    "Aktivitas subagen lebih mudah dipantau",
+    "Perbaikan sesi panjang dan pengelolaan Git",
+    "Menunggu ketika kapasitas model terbatas",
+    "Contoh alur kerja pengembang",
+    "Cara menilai manfaat pembaruan"
+  ],
+  "bodyLinks": [
+    {
+      "text": "panduan Grok Build CLI",
+      "url": "https://docs.grok.com/build/whats-new"
+    },
+    {
+      "text": "alat coding AI lain",
+      "story": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+    }
+  ],
+  "publishedAt": "2026-12-30T06:32:11+08:00"
+},
+{
+  "src": "meta",
+  "cat": "model",
+  "tag": "Audio",
+  "date": "2026-12-26T16:12:37+08:00",
+  "title": "Meta Buka Stem Fission, Model AI untuk Memisahkan Vokal dan Instrumen dalam Rekaman",
+  "sum": "Meta merilis kode dan bobot Stem Fission berlisensi MIT. Model pemisahan sumber suara ini tersedia dalam tiga varian, dengan hasil evaluasi yang diklaim kuat oleh tim riset dan kebutuhan perangkat yang berbeda.",
+  "url": "https://github.com/facebookresearch/stem-fission",
+  "outlet": "Meta Research / GitHub",
+  "body": [
+    "Tim riset Meta membuka Stem Fission, alat AI untuk memisahkan unsur dalam rekaman musik yang sudah tercampur. Model ini berbeda dari generator musik yang membuat komposisi baru berdasarkan instruksi teks. Stem Fission menerima audio sebagai masukan dan menghasilkan kelompok suara yang bisa diperiksa secara terpisah. Kode untuk menjalankan model dan bobot yang diperlukan tersedia dengan lisensi MIT melalui repositori resmi Meta. Makalah riset diserahkan ke arXiv pada 17 Desember 2026; commit pertama repositori resmi tercatat pada 26 Desember. Para peneliti melaporkan hasil pengukuran yang kuat, tetapi Neural Pulse belum mencoba model tersebut pada rekaman sendiri. Ketersediaan model bukan alasan untuk menganggap semua rekaman musik bebas digunakan.",
+    "Dalam produksi audio, rekaman akhir biasanya merupakan gabungan suara penyanyi, drum, bas, dan instrumen lain. Sebuah stem merupakan satu kelompok suara yang dipisahkan dari campuran tersebut. Jika produser masih menyimpan proyek asli, kelompok suara dapat berasal dari rekaman atau jalur instrumen yang memang terpisah. Jika hanya tersedia rekaman akhir, model pemisahan harus memperkirakan kontribusi setiap kelompok suara. Stem Fission menawarkan hasil berupa empat kelompok utama untuk varian pemisahan musik. Hasilnya tidak identik dengan kembali membuka proyek asli, karena informasi yang telah bercampur tidak selalu dapat dipulihkan dengan sempurna. Istilah pemisahan sumber karena itu lebih tepat daripada menyebutnya sebagai cara mendapatkan berkas rekaman studio asli.",
+    "Pendekatan risetnya dijelaskan dalam makalah Stem Fission: Source Separation Using Pre-learned Embeddings. Para peneliti memanfaatkan representasi yang dipelajari dari model audio PupuM2D, yang sebelumnya dilatih menggunakan musik campuran dalam jumlah besar tanpa membutuhkan setiap jalur suara terisolasi. Representasi tersebut membantu model mengenali pola audio sebelum memperkirakan sumber yang terpisah. Alasan pendekatan ini menarik ialah karena rekaman akhir tersedia lebih luas daripada kumpulan rekaman multijalur berkualitas tinggi. Para peneliti kemudian membandingkan sejumlah pilihan rancangan model untuk mengidentifikasi faktor yang memengaruhi mutu pemisahan. Penjelasan ini merupakan ringkasan konsep dari makalah, bukan instruksi untuk melatih model atau memproses karya tertentu.",
+    "Menurut makalah tersebut, model mencapai rata-rata 14,97 desibel pada metrik cSDR untuk empat kelompok suara di tolok ukur MUSDB18-HQ. Metrik ini membandingkan kualitas estimasi sumber dengan referensi dalam data pengujian. Penulis menyebut hasilnya lebih baik daripada pembanding yang dilaporkan. Angka tersebut tidak sama dengan persentase kemiripan, dan tidak dapat diartikan bahwa setiap jenis lagu akan menghasilkan pemisahan yang bersih. Performa pada rekaman dengan genre, instrumen, kualitas mikrofon, dan efek yang berbeda masih perlu diperiksa secara tersendiri, terutama apabila hasilnya akan digunakan dalam produksi profesional.",
+    "Tiga varian dijelaskan dalam kartu model resmi di Hugging Face. Versi besar memiliki sekitar 1,034 miliar parameter, membutuhkan penyimpanan bobot 4,1 GB dan sekitar 7 GB memori grafis pada presisi yang disebutkan dokumentasi. Versi kecil memiliki 444 juta parameter, dengan kebutuhan 1,8 GB penyimpanan dan 4 GB memori grafis. Pengembang menyebut versi kecil berjalan sekitar 40 kali lebih cepat daripada versi besar, dengan kompromi mutu. Varian ketiga ditujukan untuk mengurangi efek gema ruangan dari vokal yang sebelumnya sudah terisolasi. Angka kebutuhan sumber daya tersebut adalah acuan pengembang, bukan jaminan bagi setiap konfigurasi perangkat. Memori sistem, sistem operasi, dan kompatibilitas akselerasi juga perlu dipertimbangkan.",
+    "Contoh penggunaan yang sah adalah seorang musisi independen yang memiliki hak atas rekamannya sendiri tetapi kehilangan sebagian berkas proyek, atau pengajar audio yang ingin membandingkan pencampuran menggunakan materi latihan yang dibuat dan diizinkan untuk kelas. Mereka dapat mengevaluasi apakah hasil estimasi cukup berguna untuk analisis, penyuntingan, atau restorasi. Lisensi MIT pada perangkat lunak dan bobot tidak mengubah hak cipta terhadap lagu, performa, atau rekaman masukan. Jika hak penggunaan belum jelas, peroleh izin dari pemegang hak sebelum mengolah atau mendistribusikan hasil. Pemisahan teknis tidak memberikan kepemilikan baru atas materi pihak lain. Prinsip ini juga berlaku pada alat AI audio lainnya.",
+    "Stem Fission menunjukkan perbedaan antara generasi, pemisahan, dan penyuntingan audio. Rilis ini menarik karena model dan implementasi referensinya dapat dipelajari oleh pengembang, bukan hanya diakses sebagai layanan tertutup. Untuk memilih alat produksi yang sesuai, kualitas suara, waktu pemrosesan, kebutuhan perangkat, izin pada materi, dan biaya operasional perlu dinilai bersama. Dalam penelitian berikutnya, hasil pembandingan independen dan pengujian pada kondisi rekaman yang beragam akan membantu menunjukkan apakah keunggulan yang dilaporkan bertahan di luar tolok ukur penelitian."
+  ],
+  "subheads": [
+    "",
+    "Pemisahan berbeda dari rekaman asli",
+    "Bagaimana pendekatan penelitiannya",
+    "Memahami angka hasil evaluasi",
+    "Tiga varian dan kebutuhan perangkat",
+    "Pentingnya hak atas rekaman",
+    "Implikasi untuk pengembangan AI audio"
+  ],
+  "bodyLinks": [
+    {
+      "text": "makalah Stem Fission: Source Separation Using Pre-learned Embeddings",
+      "url": "https://arxiv.org/abs/2612.27694"
+    },
+    {
+      "text": "kartu model resmi di Hugging Face",
+      "url": "https://huggingface.co/facebook/stem-fission"
+    },
+    {
+      "text": "alat AI audio lainnya",
+      "story": "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015"
+    },
+    {
+      "text": "commit pertama repositori resmi",
+      "url": "https://github.com/facebookresearch/stem-fission/commit/c8c32fd84a2dd9cab48334229c3c7e0a0881442d"
+    }
+  ],
+  "publishedAt": "2026-12-30T06:32:11+08:00"
+},
 {
   "src": "openai",
   "cat": "policy",
