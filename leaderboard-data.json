@@ -3,436 +3,436 @@
   "boards": [
     {
       "id": "text",
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
       "rows": [
         [
           1,
           "GPT-6.3 Astra (Max)",
           "openai",
-          1551.563928533007,
+          1550.8105929665317,
           "Proprietary",
-          5330
+          5463
         ],
         [
           2,
           "Gemini 4 Carbon (High)",
           "google",
-          1528.6040757822723,
+          1530.7927804498681,
           "Proprietary",
-          14039
+          15338
         ],
         [
           3,
           "Gemini 4 Argon (High)",
           "google",
-          1523.1328691707026,
+          1523.2714242982217,
           "Proprietary",
-          44244
+          44206
         ],
         [
           4,
           "Gemini 4 Neon (xHigh)",
           "google",
-          1517.8372472956826,
+          1518.5054992244995,
           "Proprietary",
-          16030
+          17384
         ],
         [
           5,
           "Muse Wonder (Max)",
           "meta",
-          1514.7963102120937,
+          1513.50271041184,
           "Proprietary",
-          26825
+          28292
         ],
         [
           6,
-          "Claude Fable 5.2 (Max)",
+          "Claude Fable 5 (High)",
           "anthropic",
-          1505.2851623440074,
+          1503.7997636721177,
           "Proprietary",
-          11116
+          44883
         ],
         [
           7,
-          "Claude Fable 5 (High)",
+          "Claude Fable 5.2 (Max)",
           "anthropic",
-          1504.0061722427815,
+          1503.7879060347484,
           "Proprietary",
-          44919
+          11701
         ],
         [
           8,
-          "Claude Opus 4.6 (High)",
+          "Claude Opus 5.5 (High)",
           "anthropic",
-          1502.8132876520197,
+          1503.0539602526533,
           "Proprietary",
-          83631
+          25712
         ],
         [
           9,
-          "Claude Opus 5.5 (High)",
+          "Claude Opus 4.6 (High)",
           "anthropic",
-          1502.7928343872024,
+          1502.873802530781,
           "Proprietary",
-          25067
+          83575
         ],
         [
           10,
-          "Claude Fable 5.1 (Max)",
+          "Claude Opus 4.7 (High)",
           "anthropic",
-          1501.3149497824359,
+          1501.2571924454985,
           "Proprietary",
-          27829
+          63665
         ]
       ]
     },
     {
       "id": "coding",
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
       "rows": [
         [
           1,
           "GPT-6.3 Astra (Max)",
           "openai",
-          1583.8239504088829,
+          1584.127475676995,
           "Proprietary",
-          810
+          830
         ],
         [
           2,
-          "Gemini 4 Argon (High)",
+          "Gemini 4 Carbon (High)",
           "google",
-          1557.817780178536,
+          1559.0949015889846,
           "Proprietary",
-          9386
+          2977
         ],
         [
           3,
-          "Gemini 4 Carbon (High)",
+          "Gemini 4 Argon (High)",
           "google",
-          1557.5897231616902,
+          1558.3713230451535,
           "Proprietary",
-          2778
+          9376
         ],
         [
           4,
           "Gemini 4 Neon (xHigh)",
           "google",
-          1552.9482725555413,
+          1552.3432538095128,
           "Proprietary",
-          3291
+          3526
         ],
         [
           5,
           "Muse Wonder (Max)",
           "meta",
-          1551.438421218403,
+          1551.5393994745323,
           "Proprietary",
-          5920
+          6177
         ],
         [
           6,
           "Claude Opus 4.7 (High)",
           "anthropic",
-          1551.1609654441536,
+          1551.0870002618317,
           "Proprietary",
-          18171
+          18168
         ],
         [
           7,
           "Claude Fable 5 (High)",
           "anthropic",
-          1551.0589094412176,
+          1550.9785206492384,
           "Proprietary",
-          11519
+          11505
         ],
         [
           8,
           "GPT-6 Astra (Max)",
           "openai",
-          1549.6225605941875,
+          1549.6424220543583,
           "Proprietary",
-          5792
+          5790
         ],
         [
           9,
           "Claude Opus 4.6 (High)",
           "anthropic",
-          1547.3918323827409,
+          1547.3269265093427,
           "Proprietary",
-          21539
+          21533
         ],
         [
           10,
           "Claude Opus 4.7",
           "anthropic",
-          1546.630158181078,
+          1546.7418053660433,
           "Proprietary",
-          18374
+          18373
         ]
       ]
     },
     {
       "id": "math",
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
       "rows": [
         [
           1,
           "GPT-6.3 Astra (Max)",
           "openai",
-          1580.832907326887,
+          1579.0056325094502,
           "Proprietary",
-          258
+          272
         ],
         [
           2,
-          "Gemini 4 Argon (High)",
-          "google",
-          1532.3354376745708,
+          "Claude Sonnet 5.6 (Medium)",
+          "anthropic",
+          1539.265642597206,
           "Proprietary",
-          2341
+          154
         ],
         [
           3,
-          "Claude Fable 5.1 (Max)",
-          "anthropic",
-          1526.6329031289113,
+          "Gemini 4 Argon (High)",
+          "google",
+          1533.2988105483796,
           "Proprietary",
-          1344
+          2341
         ],
         [
           4,
           "Gemini 4 Neon (xHigh)",
           "google",
-          1524.083800936834,
+          1528.7580848438042,
           "Proprietary",
-          654
+          691
         ],
         [
           5,
           "Gemini 4 Carbon (High)",
           "google",
-          1523.788062161276,
+          1526.5876017761666,
           "Proprietary",
-          613
+          654
         ],
         [
           6,
-          "Claude Opus 5 (High)",
+          "Claude Fable 5.1 (Max)",
           "anthropic",
-          1520.8979037098009,
+          1526.3678501845889,
           "Proprietary",
-          3464
+          1358
         ],
         [
           7,
           "Claude Fable 5 (High)",
           "anthropic",
-          1520.7159664128828,
+          1521.0417120429315,
           "Proprietary",
           2213
         ],
         [
           8,
-          "Gemini 4 Hydrogen (xHigh)",
-          "google",
-          1520.0645328439948,
+          "Claude Opus 5 (High)",
+          "anthropic",
+          1520.780020657262,
           "Proprietary",
-          714
+          3464
         ],
         [
           9,
-          "Claude Opus 4.6 (High)",
-          "anthropic",
-          1516.167236910029,
+          "Gemini 4 Hydrogen (xHigh)",
+          "google",
+          1518.7278820528577,
           "Proprietary",
-          4286
+          757
         ],
         [
           10,
-          "Claude Opus 5 (Max)",
+          "Claude Opus 4.6 (High)",
           "anthropic",
-          1513.7795432700966,
+          1516.362182984833,
           "Proprietary",
-          1681
+          4281
         ]
       ]
     },
     {
       "id": "writing",
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
       "rows": [
         [
           1,
           "GPT-6.3 Astra (Max)",
           "openai",
-          1549.1146199088748,
+          1547.3825124590257,
           "Proprietary",
-          1128
+          1157
         ],
         [
           2,
           "Gemini 4 Carbon (High)",
           "google",
-          1545.795880306156,
+          1547.3726156452062,
           "Proprietary",
-          3332
+          3719
         ],
         [
           3,
           "Gemini 4 Argon (High)",
           "google",
-          1526.2189674792166,
+          1526.0768746389485,
           "Proprietary",
-          10508
+          10488
         ],
         [
           4,
           "Claude Fable 5.2 (Max)",
           "anthropic",
-          1525.8865116347051,
+          1524.2126710025295,
           "Proprietary",
-          2539
+          2732
         ],
         [
           5,
           "Gemini 4 Neon (xHigh)",
           "google",
-          1518.8664776705468,
+          1517.6700547087107,
           "Proprietary",
-          3607
+          4009
         ],
         [
           6,
           "Claude Opus 5.5 (High)",
           "anthropic",
-          1514.8343367226544,
+          1512.5620207006646,
           "Proprietary",
-          5978
+          6182
         ],
         [
           7,
-          "Claude Sonnet 5.6 (Medium)",
+          "Claude Opus 5.6 (Medium)",
           "anthropic",
-          1508.662864391818,
+          1505.4160521905915,
           "Proprietary",
-          850
+          1254
         ],
         [
           8,
           "Gemini Helium (xHigh)",
           "google",
-          1504.0651884674699,
+          1503.9002690695206,
           "Proprietary",
-          1288
+          1274
         ],
         [
           9,
-          "Claude Opus 5.6 (Medium)",
+          "Claude Fable 5 (High)",
           "anthropic",
-          1503.483233048742,
+          1501.682257982895,
           "Proprietary",
-          793
+          9674
         ],
         [
           10,
-          "Claude Fable 5 (High)",
-          "anthropic",
-          1502.0784601058217,
+          "Gemini 4 Hydrogen (xHigh)",
+          "google",
+          1501.1841738638745,
           "Proprietary",
-          9685
+          3962
         ]
       ]
     },
     {
       "id": "vision",
-      "date": "2026-12-23",
+      "date": "2026-12-28",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/vision_style_control/latest",
       "rows": [
         [
           1,
           "GPT-6.3 Astra (Max)",
           "openai",
-          1364.0727667337676,
+          1360.9297164573502,
           "Proprietary",
-          1080
+          1118
         ],
         [
           2,
           "Claude Fable 5 (High)",
           "anthropic",
-          1309.4314103734655,
+          1309.0422143299284,
           "Proprietary",
-          15297
+          15279
         ],
         [
           3,
           "Muse Wonder (Max)",
           "meta",
-          1307.7123578353542,
+          1307.2391895083592,
           "Proprietary",
-          8464
+          9007
         ],
         [
           4,
           "Claude Fable 5.2 (Max)",
           "anthropic",
-          1298.9162968942874,
+          1303.109462321848,
           "Proprietary",
-          4532
+          4977
         ],
         [
           5,
           "Claude Opus 4.6 (High)",
           "anthropic",
-          1298.4162415685275,
+          1298.0878514592491,
           "Proprietary",
-          21898
+          21887
         ],
         [
           6,
           "Claude Opus 4.7 (High)",
           "anthropic",
-          1297.9308826590643,
+          1297.9344353374208,
           "Proprietary",
-          22352
+          22331
         ],
         [
           7,
           "Claude Opus 4.7",
           "anthropic",
-          1296.7908046618763,
+          1296.1833561633903,
           "Proprietary",
-          27253
+          27473
         ],
         [
           8,
           "Muse Spark",
           "meta",
-          1294.5449484094588,
+          1294.570996086085,
           "Proprietary",
-          5797
+          5793
         ],
         [
           9,
-          "Qwen3.8-Max",
-          "alibaba",
-          1293.6356046180283,
+          "Gemini 3.8 Flash (High)",
+          "google",
+          1293.983532181462,
           "Proprietary",
-          12235
+          16934
         ],
         [
           10,
-          "Gemini 3.7 Flash (High)",
-          "google",
-          1293.4536034314028,
+          "Qwen3.8-Max",
+          "alibaba",
+          1293.4487683947455,
           "Proprietary",
-          6655
+          12228
         ]
       ]
     },
@@ -612,88 +612,88 @@
     },
     {
       "id": "agent",
-      "date": "2026-12-23",
+      "date": "2026-12-28",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/agent_capability/latest",
       "rows": [
         [
           1,
           "Claude Fable 5.2 (Max)",
           "anthropic",
-          1449.0292528230425,
+          1440.9452045638875,
           "Proprietary",
-          15316
+          15083
         ],
         [
           2,
           "GPT-6.3 Astra (Max)",
           "openai",
-          1395.0106771395226,
+          1394.7791907496255,
           "Proprietary",
-          9099
+          9057
         ],
         [
           3,
           "Claude Opus 5.5 (Max)",
           "anthropic",
-          1387.6357154952955,
+          1383.423384813069,
           "Proprietary",
-          10107
+          9853
         ],
         [
           4,
           "Claude Opus 5.6 (High)",
           "anthropic",
-          1364.7112265840474,
+          1379.799556964535,
           "Proprietary",
-          13773
+          17495
         ],
         [
           5,
           "Claude Sonnet 5.6 (Max)",
           "anthropic",
-          1340.9146869599158,
+          1349.425059308011,
           "Proprietary",
-          12003
+          11357
         ],
         [
           6,
           "Gemini 4 Neon (xHigh)",
           "google",
-          1336.0284606273933,
+          1336.3705093729097,
           "Proprietary",
-          15676
+          15684
         ],
         [
           7,
           "Gemini 4 Carbon (High)",
           "google",
-          1314.2396880937542,
+          1313.2195799638416,
           "Proprietary",
-          61646
+          61272
         ],
         [
           8,
           "GPT-6.3 Astra (Medium)",
           "openai",
-          1310.6105733318084,
+          1308.6415453669215,
           "Proprietary",
-          5851
+          5942
         ],
         [
           9,
           "Claude Sonnet 5.5 (Max)",
           "anthropic",
-          1290.06159563123,
+          1307.981129727457,
           "Proprietary",
-          6104
+          6008
         ],
         [
           10,
-          "Claude Opus 5.5 (High)",
-          "anthropic",
-          1287.1011514080421,
+          "Gemini Helium (xHigh)",
+          "google",
+          1283.7237055757319,
           "Proprietary",
-          21175
+          8000
         ]
       ]
     }
