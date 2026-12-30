@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "attemptedAt": "2026-12-30T00:18:23.000Z",
-  "status": "unavailable",
+  "attemptedAt": "2026-12-30T22:58:43.537Z",
+  "status": "partial",
   "posts": {
     "openai": {
       "id": "2135793003688288338",
@@ -16,7 +16,7 @@
           "video": "https://video.twimg.com/amplify_video/2135792941818134528/vid/avc1/1920x1080/63LMOkNBX18BA962.mp4?tag=29"
         }
       ],
-      "checkedAt": "2026-12-25T22:58:12.680Z"
+      "checkedAt": "2026-12-30T22:58:43.537Z"
     },
     "anthropicai": {
       "id": "2135847190467641383",
@@ -25,7 +25,7 @@
       "url": "https://x.com/AnthropicAI/status/2135847190467641383",
       "avatar": "https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_normal.jpg",
       "media": [],
-      "checkedAt": "2026-12-25T22:58:12.680Z"
+      "checkedAt": "2026-12-30T22:58:43.537Z"
     },
     "googledeepmind": {
       "id": "2136144985380864079",
@@ -40,7 +40,7 @@
           "video": "https://video.twimg.com/amplify_video/2136144772284702720/vid/avc1/1280x720/bl2Jc43svNXgzpHy.mp4?tag=29"
         }
       ],
-      "checkedAt": "2026-12-25T22:58:12.680Z"
+      "checkedAt": "2026-12-30T22:58:43.537Z"
     },
     "aiatmeta": {
       "id": "2135817281938887162",
