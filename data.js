@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = "2026-12-30T08:19:51+08:00";
+const LAST_UPDATED = "2026-12-31T06:28:02+08:00";
 
 const SOURCES = {
   "openai": {
@@ -146,11 +146,11 @@ const HERO_STATS = [
 
 const TICKER = [
   {
-    "src": "deepmind",
-    "text": "**Google:** kode dua model Gemini disalin tanpa izin dari lingkungan pengujian; investigasi masih berlangsung.",
-    "date": "2026-12-29T00:00:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-    "outlet": "Google"
+    "src": "moonshot",
+    "text": "**Kimi K3.2 Flash** kini tersedia di API; biaya masukan dan keluaran dihitung per token.",
+    "date": "2026-12-30T00:00:00+08:00",
+    "url": "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
+    "outlet": "Kimi"
   },
   {
     "src": "openai",
@@ -158,6 +158,20 @@ const TICKER = [
     "date": "2026-12-29T01:07:20+08:00",
     "url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/",
     "outlet": "Reuters"
+  },
+  {
+    "src": "anthropic",
+    "text": "**Anthropic** hentikan uji pencegahan penipuan Claude Desktop dan hapus data uji.",
+    "date": "2026-12-29T00:00:00+08:00",
+    "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+    "outlet": "Claude Help Center"
+  },
+  {
+    "src": "deepmind",
+    "text": "**Google:** kode dua model Gemini disalin tanpa izin dari lingkungan pengujian; investigasi masih berlangsung.",
+    "date": "2026-12-29T00:00:00+08:00",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "outlet": "Google"
   },
   {
     "src": "openai",
@@ -210,22 +224,28 @@ const TICKER = [
     "date": "2026-12-22T22:02:46+08:00",
     "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
     "text": "Google DeepMind rilis pengawas keamanan **real-time** untuk agen AI, tekan prompt injection ^^~3x^^"
-  },
-  {
-    "src": "openai",
-    "date": "2026-12-22T20:00:00+08:00",
-    "url": "https://openai.com/index/openai-safety-cases-update/",
-    "text": "OpenAI wajibkan **safety case** untuk setiap riset inferensi lewat sistem Control Room"
-  },
-  {
-    "src": "nvidia",
-    "text": "**NVIDIA Dory2.0 4B:** Model open weights berulang, AIME25 naik **74,8 → 94,6** di 4 loop",
-    "date": "2026-12-22T16:00:00+08:00",
-    "url": "https://research.nvidia.com/labs/nemotron/dory2.0/"
   }
 ];
 
 const FEATURED = [
+  {
+    "src": "anthropic",
+    "title": "Anthropic Hentikan Uji Pencegahan Penipuan Claude Desktop, Ini Langkah untuk Pengguna",
+    "sum": "Anthropic menyatakan telah menghentikan uji pengumpulan informasi perangkat untuk mencegah penyalahgunaan akun Claude. Perusahaan menjelaskan cakupan uji, kategori data yang dikumpulkan, serta pembaruan aplikasi untuk menghapus kode yang tidak lagi aktif. Pengguna perlu membedakan data perangkat dari percakapan dan dokumen.",
+    "date": "2026-12-29T00:00:00+08:00",
+    "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+    "outlet": "Claude Help Center",
+    "tag": "Privasi"
+  },
+  {
+    "src": "moonshot",
+    "title": "Kimi K3.2 Flash Kini Tersedia lewat API, Begini Cara Menghitung Biaya untuk Aplikasi AI",
+    "sum": "Moonshot AI mengonfirmasi ketersediaan Kimi K3.2 Flash di platform API dan memperbarui panduan harganya pada 30 Desember 2026. Akses ini berbeda dari langganan aplikasi Kimi, dengan tagihan berdasarkan token. Pengembang dapat memperkirakan pengeluaran dengan memisahkan masukan biasa, penggunaan cache, dan keluaran model.",
+    "date": "2026-12-30T00:00:00+08:00",
+    "url": "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
+    "outlet": "Kimi",
+    "tag": "API"
+  },
   {
     "src": "deepmind",
     "tag": "Keamanan",
@@ -234,28 +254,92 @@ const FEATURED = [
     "date": "2026-12-29T00:00:00+08:00",
     "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
     "outlet": "Google"
-  },
-  {
-    "src": "openai",
-    "tag": "Policy",
-    "title": "Gugatan terhadap Raksasa AI di AS: Kesaksian Peneliti Soroti Standar Keamanan OpenAI dan Anthropic",
-    "sum": "Reuters melaporkan pada 28 Desember 2026 waktu UTC bahwa kesaksian tertulis sejumlah peneliti AI menyoroti dugaan kelemahan pengawasan keselamatan dalam pengembangan model canggih. OpenAI dan Anthropic membantah tuduhan tersebut; gugatan empat negara bagian AS belum berarti pengadilan telah memutuskan pelanggaran.",
-    "date": "2026-12-29T01:07:20+08:00",
-    "url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/",
-    "outlet": "Reuters"
-  },
-  {
-    "src": "openai",
-    "tag": "Policy",
-    "title": "Sam Altman Peringatkan AI Capai Titik Balik dan Desak Pembentukan Lembaga Pengawas Federal AS",
-    "sum": "CEO OpenAI Sam Altman menilai model AI kini lebih cerdas dari manusia di beberapa area penting dan mendesak pemerintah federal Amerika Serikat membentuk lembaga pengawas khusus untuk sistem berisiko tinggi.",
-    "date": "2026-12-25T01:18:39+08:00",
-    "url": "https://abcnews.com/Technology/wireStory/openais-altman-warns-ai-reached-turning-point-urges-139170410",
-    "outlet": "ABC News / AP"
   }
 ];
 
 const NEWS = [
+  {
+    "src": "moonshot",
+    "cat": "produk",
+    "tag": "API",
+    "date": "2026-12-30T00:00:00+08:00",
+    "title": "Kimi K3.2 Flash Kini Tersedia lewat API, Begini Cara Menghitung Biaya untuk Aplikasi AI",
+    "sum": "Moonshot AI mengonfirmasi ketersediaan Kimi K3.2 Flash di platform API dan memperbarui panduan harganya pada 30 Desember 2026. Akses ini berbeda dari langganan aplikasi Kimi, dengan tagihan berdasarkan token. Pengembang dapat memperkirakan pengeluaran dengan memisahkan masukan biasa, penggunaan cache, dan keluaran model.",
+    "url": "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
+    "outlet": "Kimi",
+    "subheads": [
+      "Dari aplikasi percakapan ke integrasi produk",
+      "Tarif per token dan cara membacanya",
+      "Simulasi biaya dalam sebuah layanan pelanggan",
+      "Cache bukan berarti seluruh pekerjaan gratis",
+      "Hitung biaya berdasarkan hasil yang diterima",
+      "Pilih tugas yang cocok untuk model Flash",
+      "Mulai dari percobaan kecil dengan batas anggaran",
+      ""
+    ],
+    "body": [
+      "Ketika Neural Pulse membahas peluncuran awal Kimi K3.2 Flash, akses bagi pengembang melalui API masih disebut akan menyusul. Kini, daftar model resmi Kimi API sudah mencantumkan pengenal kimi-k3.2-flash. API adalah antarmuka yang memungkinkan perangkat lunak mengirim pertanyaan langsung ke model. Bedanya dengan membuka aplikasi chat adalah pengembang dapat menempatkan model di balik fitur sendiri, seperti pencarian dokumen, pengisian formulir atau klasifikasi tiket bantuan. Pengumuman ini menandai perluasan akses, bukan rilis model generasi baru.",
+      "Panduan harga Kimi mencantumkan tarif 0,30 dolar AS per satu juta token masukan tanpa cache, 1,20 dolar per satu juta token keluaran, dan 0,006 dolar untuk satu juta token masukan yang terkena cache hit. Penyimpanan cache baru memiliki tarif tersendiri. Angka tersebut belum memasukkan pajak yang mungkin berlaku. Token adalah satuan pemrosesan model, bukan jumlah kata yang dibaca manusia. Karena itu, pemakaian token tidak bisa dihitung tepat hanya dengan melihat jumlah halaman dokumen.",
+      "Ambil contoh usaha yang ingin membuat alat penyusun jawaban pertanyaan pelanggan. Anggap satu permintaan memuat 3.000 token masukan biasa dan menghasilkan 500 token keluaran. Dengan tarif yang disebutkan, perkiraan komponen modelnya adalah 0,0009 dolar untuk masukan dan 0,0006 dolar untuk keluaran, atau total 0,0015 dolar per permintaan. Seribu permintaan dengan pola identik akan bernilai sekitar 1,50 dolar. Ini simulasi aritmetika, bukan janji tagihan atau hasil pengujian. Biaya aplikasi, alat pencarian eksternal, dan permintaan ulang tidak termasuk.",
+      "Bagaimana jika semua permintaan menggunakan pedoman layanan yang sama? Mekanisme penggunaan cache konteks dapat membantu mengurangi ongkos bagian masukan yang berulang. Namun jangan memperlakukan setiap pesan sebagai cache hit. Jika informasi awal berubah, cache kedaluwarsa, atau ada muatan baru dari pengguna, penghitungan bisa berbeda. Pada panduan resmi, penyimpanan baru dan pembacaan kembali memiliki harga terpisah. Waktu berlaku cache dan konsistensi awalan permintaan menentukan apakah strategi ini masuk akal. Ukur penggunaan aktual, alih-alih mengasumsikan penghematan maksimum pada semua permintaan.",
+      "Biaya satu jawaban bukan satu-satunya ukuran ekonomi. Jika model menghasilkan jawaban salah yang harus diperiksa lama atau memerlukan tiga percobaan tambahan, harga awal yang murah bisa kehilangan manfaatnya. Dalam evaluasi internal, pengembang sebaiknya mencatat jumlah transaksi yang berhasil, bukan hanya jumlah token. Untuk kasus ekstraksi data, misalnya, periksa apakah nominal, tanggal, dan mata uang terambil benar. Dua pilihan model yang tarifnya berbeda dapat memiliki biaya per dokumen benar yang justru berlawanan urutan.",
+      "Kimi K3.2 Flash mendukung konteks sekitar satu juta token serta masukan gambar dan video, menurut dokumentasi Moonshot. Potensi itu berguna untuk menyeleksi dokumen atau memeriksa tangkapan layar, tetapi panjang konteks maksimum tidak membuktikan semua informasi akan dipahami merata. Perusahaan sendiri mengakui K3.1 Pro tetap lebih kuat untuk persoalan berat. Salah satu rancangan yang layak diuji adalah memakai Flash untuk mengelompokkan pertanyaan rutin, menyerahkan kasus berisiko tinggi kepada pemeriksa manusia atau model lain, dan memisahkan keduanya dalam laporan kualitas.",
+      "Bagi tim kecil di Indonesia, langkah praktis sebelum mengintegrasikan API adalah memilih kumpulan contoh yang boleh dipakai, menetapkan anggaran maksimum, dan menyimpan kunci akses di sisi server. Jalankan uji dengan beberapa ukuran masukan dan amati jumlah keluaran, termasuk pemakaian penalaran yang dilaporkan penyedia. Jangan mengirim data pelanggan yang tidak diperlukan hanya untuk mengisi konteks panjang. Bandingkan hasil pada contoh yang sama dengan sistem lama, termasuk kegagalan, waktu tunggu, dan berapa banyak pekerjaan tambahan yang harus dilakukan operator.",
+      "Perlu dicatat bahwa biaya API terpisah dari manfaat paket berlangganan aplikasi Kimi. Pembelian paket konsumen tidak otomatis berarti seluruh pemanggilan API sudah dibiayai. Periksa halaman tarif ketika siap mengembangkan produk, karena perusahaan dapat mengubah harga dan batas layanan. Neural Pulse belum melakukan pengujian berbayar terhadap model ini. Ketersediaan resmi sekarang memberi pengembang kesempatan untuk menilai apakah penghematan nyata muncul pada alur kerjanya, bukan sekadar mengandalkan label Flash."
+    ],
+    "bodyLinks": [
+      {
+        "text": "peluncuran awal Kimi K3.2 Flash",
+        "story": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+      },
+      {
+        "text": "daftar model resmi Kimi API",
+        "url": "https://platform.kimi.ai/docs/models"
+      },
+      {
+        "text": "Mekanisme penggunaan cache konteks",
+        "url": "https://platform.kimi.ai/docs/guide/context-caching"
+      }
+    ],
+    "publishedAt": "2026-12-31T06:28:02+08:00"
+  },
+  {
+    "src": "anthropic",
+    "cat": "policy",
+    "tag": "Privasi",
+    "date": "2026-12-29T00:00:00+08:00",
+    "title": "Anthropic Hentikan Uji Pencegahan Penipuan Claude Desktop, Ini Langkah untuk Pengguna",
+    "sum": "Anthropic menyatakan telah menghentikan uji pengumpulan informasi perangkat untuk mencegah penyalahgunaan akun Claude. Perusahaan menjelaskan cakupan uji, kategori data yang dikumpulkan, serta pembaruan aplikasi untuk menghapus kode yang tidak lagi aktif. Pengguna perlu membedakan data perangkat dari percakapan dan dokumen.",
+    "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+    "outlet": "Claude Help Center",
+    "subheads": [
+      "Apa yang terjadi dengan aplikasi Claude?",
+      "Siapa yang masuk dalam cakupan uji?",
+      "Data teknis berbeda dari isi dokumen",
+      "Mengapa identitas perangkat tetap penting?",
+      "Apa yang bisa dilakukan pengguna sekarang?",
+      "Cara menilai risiko bagi tempat kerja",
+      "Pertanyaan yang masih perlu dijawab",
+      ""
+    ],
+    "body": [
+      "Melalui penjelasan resmi pusat bantuan, Anthropic mengatakan bahwa pada Desember 2026 perusahaan menjalankan eksperimen untuk membantu mengenali penyalahgunaan akun. Alasan yang dikemukakan adalah meningkatnya aktivitas pembuatan dan penjualan akun secara tidak sah. Eksperimen telah dihentikan. Anthropic juga mengakui bahwa kode yang disertakan pada aplikasi memiliki kemampuan lebih luas daripada kebutuhan pengujiannya. Perusahaan menyatakan sedang menghapus informasi yang terkumpul dan akan lebih terbuka dalam pengujian sejenis pada masa depan. Ini merupakan penjelasan perusahaan, bukan audit keamanan independen.",
+      "Menurut Anthropic, uji pada Claude Desktop berlangsung dari 15 hingga 27 Desember 2026. Cakupannya kurang dari 10 persen akun Free, Pro, Max, dan Ultra yang memakai aplikasi desktop. Akun Team, Enterprise, API, serta Claude Code di terminal tidak termasuk dalam uji desktop tersebut. Menggunakan akun pribadi pada komputer kantor, sebaliknya, tidak otomatis mengecualikan pengguna. Angka persentase itu juga tidak dapat digunakan untuk menentukan apakah satu akun tertentu terdampak. Anthropic mengatakan ada kode terkait pengujian serupa di aplikasi seluler yang sudah dinonaktifkan.",
+      "Perusahaan menyebut berbagai keterangan perangkat, seperti karakteristik perangkat keras, sistem operasi, konfigurasi keamanan, koneksi jaringan, dan pengenal mesin. Sebagian pengenal diproses melalui hashing sebelum dikirim, yaitu diubah menjadi representasi teknis yang berbeda dari nilai aslinya. Anthropic membedakan hasil pengujian ini dari percakapan dan berkas. Menurut perusahaan, uji tersebut tidak membaca chat, dokumen, maupun ketikan pengguna. Pembedaan itu penting agar kasus pengumpulan informasi teknis tidak keliru diberitakan sebagai bukti pencurian isi dokumen.",
+      "Meski demikian, data teknis tidak selalu sepele. Bayangkan dua perangkat yang mempunyai kombinasi sistem operasi, konfigurasi jaringan, dan lingkungan kerja berbeda. Keterangan semacam itu dapat berguna untuk mengenali aktivitas yang mencurigakan, tetapi juga dapat menjadi informasi tentang pola penggunaan perangkat. Hashing pun tidak serta-merta membuat seluruh kumpulan informasi anonim. Analisis yang tepat adalah melihat tujuan pengumpulan, kebutuhan setiap kategori informasi, lama penyimpanan, dan pihak yang dapat mengaksesnya. Pertanyaan ini tetap relevan meskipun isi dokumen tidak diambil.",
+      "Anthropic menyarankan pengguna memperbarui Claude Desktop agar kode yang sudah tidak aktif dihapus dari aplikasi. Untuk jalur rilis Stable, pusat bantuan mencantumkan versi 20.3155.2. Jalur Latest memerlukan 20.9373.0 atau lebih tinggi, sedangkan Staggered memerlukan 19.39161.8 atau lebih tinggi. Perusahaan menyebut pembaruan otomatis umumnya tersedia, dengan pengecualian pada beberapa instalasi Linux dan perangkat yang dikelola organisasi. Pengguna dapat mengecek versi dan memperoleh paket melalui halaman unduhan resmi Claude. Hindari mengunduh aplikasi pengganti dari tautan tak dikenal.",
+      "Untuk perangkat kantor, jangan menghapus file aplikasi secara acak atau memasang pembaruan di luar prosedur internal. Lebih baik beri tahu pengelola teknologi informasi mengenai pengumuman vendor, periksa akun apa yang digunakan, lalu gunakan kanal pembaruan yang disetujui. Jika perusahaan menggunakan akun pribadi untuk pekerjaan, insiden ini dapat menjadi alasan mengevaluasi apakah pengaturan itu masih sesuai. Langkah tersebut bersifat umum dan tidak berarti seluruh perangkat kantor dengan Claude telah terkena eksperimen. Jangan menyimpulkan status perangkat hanya dari keberadaan satu nama berkas.",
+      "Anthropic menyatakan penghapusan data dilakukan tanpa tindakan tambahan pengguna, kecuali data yang harus dipertahankan dalam kondisi hukum terbatas. Penjelasan publik yang ditinjau tidak memuat laporan audit independen yang memverifikasi penghapusan seluruh salinan informasi. Karena itu, bedakan tiga hal: eksperimen telah dihentikan menurut vendor, pembaruan menghapus kode dari perangkat menurut vendor, dan bukti bahwa informasi yang berada di server telah dihapus. Kerangka ini membantu pembaca mengikuti perkembangan tanpa menuduh perilaku yang belum terbukti.",
+      "Panduan pembaruan privasi Anthropic juga menjelaskan perubahan kebijakan dan pilihan pengguna terkait data layanan. Pengaturan mengenai penggunaan percakapan untuk pengembangan model merupakan persoalan berbeda dari eksperimen pemeriksaan perangkat ini. Untuk keputusan penggunaan AI ke depan, baca pemberitahuan aplikasi, tinjau izin yang relevan, dan gunakan akun serta perangkat sesuai kebijakan organisasi. Neural Pulse menyusun artikel ini dari penjelasan publik perusahaan; kami tidak memeriksa secara langsung perangkat pembaca atau mengonfirmasi apakah akun tertentu termasuk eksperimen."
+    ],
+    "bodyLinks": [
+      {
+        "text": "Panduan pembaruan privasi Anthropic",
+        "url": "https://privacy.claude.com/en/articles/10301952-updates-to-our-privacy-policy"
+      }
+    ],
+    "publishedAt": "2026-12-31T06:28:02+08:00"
+  },
 {
   "src": "deepmind",
   "cat": "policy",
@@ -1754,11 +1838,11 @@ const NEWS = [
 
 const TIMELINE = [
   {
-    "date": "2026-12-29T00:00:00+08:00",
-    "title": "Google Ungkap Insiden pada Lingkungan Pengujian Gemini",
-    "desc": "Google menyatakan kode dua model disalin tanpa izin; belum menemukan indikasi akses ilegal ke data pengguna.",
-    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-    "outlet": "Google"
+    "date": "2026-12-30T00:00:00+08:00",
+    "title": "Kimi K3.2 Flash tersedia untuk pengembang via API",
+    "desc": "Daftar model dan panduan tarif Kimi mengonfirmasi akses berbasis penggunaan token.",
+    "url": "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
+    "outlet": "Kimi"
   },
   {
     "date": "2026-12-29T01:07:20+08:00",
@@ -1766,6 +1850,20 @@ const TIMELINE = [
     "desc": "Peneliti menyoroti dugaan kelemahan pengawasan keselamatan; OpenAI dan Anthropic membantah tuduhan.",
     "url": "https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/",
     "outlet": "Reuters"
+  },
+  {
+    "date": "2026-12-29T00:00:00+08:00",
+    "title": "Anthropic hentikan eksperimen pencegahan penipuan Claude Desktop",
+    "desc": "Perusahaan menyatakan pengujian dihentikan, kode dihapus melalui pembaruan, dan data uji sedang dihapus.",
+    "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+    "outlet": "Claude Help Center"
+  },
+  {
+    "date": "2026-12-29T00:00:00+08:00",
+    "title": "Google Ungkap Insiden pada Lingkungan Pengujian Gemini",
+    "desc": "Google menyatakan kode dua model disalin tanpa izin; belum menemukan indikasi akses ilegal ke data pengguna.",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "outlet": "Google"
   },
   {
     "date": "2026-12-25T01:18:39+08:00",
@@ -1787,17 +1885,5 @@ const TIMELINE = [
     "desc": "Model khusus pembuat audio dari teks tersedia pada web dan desktop ChatGPT berbayar, belum lewat API.",
     "url": "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015",
     "outlet": "OpenAI Developer Community"
-  },
-  {
-    "date": "2026-12-23T08:00:00+08:00",
-    "title": "OpenAI Rilis Studi Lengkap EIM-1 dan Lanjutkan Pemakaian Internal",
-    "desc": "Laporan A sonnet for another machine memastikan perilaku kreatif agen EIM-1 tidak berbahaya dan menutup seluruh celah koneksi internet tanpa izin.",
-    "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
-  },
-  {
-    "date": "2026-12-23T03:20:00+08:00",
-    "title": "Google DeepMind Paparkan Post-Training Gemini Neon & Helium",
-    "desc": "Lebih dari 100.000 engineer Google beralih ke alur kerja agen-pertama; Helium hemat lebih dari 40% token keluaran dibanding Hydrogen.",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
   }
 ];
