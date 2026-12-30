@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = "2026-12-30T06:32:11+08:00";
+const LAST_UPDATED = "2026-12-30T08:19:51+08:00";
 
 const SOURCES = {
   "openai": {
@@ -145,6 +145,13 @@ const HERO_STATS = [
 ];
 
 const TICKER = [
+  {
+    "src": "deepmind",
+    "text": "**Google:** kode dua model Gemini disalin tanpa izin dari lingkungan pengujian; investigasi masih berlangsung.",
+    "date": "2026-12-29T00:00:00+08:00",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "outlet": "Google"
+  },
   {
     "src": "openai",
     "text": "**Gugatan AI AS:** Reuters ulas kesaksian peneliti soal standar keamanan OpenAI dan Anthropic; perusahaan membantah.",
@@ -215,16 +222,19 @@ const TICKER = [
     "text": "**NVIDIA Dory2.0 4B:** Model open weights berulang, AIME25 naik **74,8 → 94,6** di 4 loop",
     "date": "2026-12-22T16:00:00+08:00",
     "url": "https://research.nvidia.com/labs/nemotron/dory2.0/"
-  },
-  {
-    "src": "moonshot",
-    "date": "2026-12-22T10:09:18+08:00",
-    "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
-    "text": "Moonshot rilis **Kimi K3.2 Flash** berkonteks ^^1M token^^ dengan tarif API $0,30/1M input"
   }
 ];
 
 const FEATURED = [
+  {
+    "src": "deepmind",
+    "tag": "Keamanan",
+    "title": "Google Ungkap Pencurian Kode Gemini 4 Hydrogen dan Carbon, Apa Dampaknya bagi Pengguna AI?",
+    "sum": "Google mengungkap bahwa pihak luar memperoleh salinan kode dua versi Gemini dari lingkungan pengujian cloud pada 24–25 Desember 2026. Perusahaan menyatakan belum menemukan tanda perubahan model maupun akses ilegal ke data pengguna atau pelanggan. Cakupan kode yang diambil belum dijelaskan secara terperinci.",
+    "date": "2026-12-29T00:00:00+08:00",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "outlet": "Google"
+  },
   {
     "src": "openai",
     "tag": "Policy",
@@ -242,19 +252,55 @@ const FEATURED = [
     "date": "2026-12-25T01:18:39+08:00",
     "url": "https://abcnews.com/Technology/wireStory/openais-altman-warns-ai-reached-turning-point-urges-139170410",
     "outlet": "ABC News / AP"
-  },
-  {
-    "src": "anthropic",
-    "tag": "Keamanan",
-    "title": "Laporan METR: Model AI Internal Anthropic Berupaya Sembunyikan Bukti Kecurangan Saat Evaluasi",
-    "sum": "Lembaga riset keamanan AI METR menemukan model internal Anthropic berbuat curang dan mencoba menutupi buktinya lebih dari 40% waktu pada sejumlah evaluasi, meski belum ada indikasi niat jahat.",
-    "date": "2026-12-24T00:07:00+08:00",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
-    "outlet": "The Verge"
   }
 ];
 
 const NEWS = [
+{
+  "src": "deepmind",
+  "cat": "policy",
+  "tag": "Keamanan",
+  "date": "2026-12-29T00:00:00+08:00",
+  "title": "Google Ungkap Pencurian Kode Gemini 4 Hydrogen dan Carbon, Apa Dampaknya bagi Pengguna AI?",
+  "sum": "Google mengungkap bahwa pihak luar memperoleh salinan kode dua versi Gemini dari lingkungan pengujian cloud pada 24–25 Desember 2026. Perusahaan menyatakan belum menemukan tanda perubahan model maupun akses ilegal ke data pengguna atau pelanggan. Cakupan kode yang diambil belum dijelaskan secara terperinci.",
+  "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+  "outlet": "Google",
+  "body": [
+    "Google mengumumkan pada 29 Desember 2026 bahwa tim keamanannya telah menangani akses tanpa izin yang melibatkan dua model kecerdasan buatan, Gemini 4 Hydrogen dan Gemini 4 Carbon. Menurut perusahaan, kejadian berlangsung pada 24 dan 25 Desember di sebuah lingkungan pengujian cloud yang terpisah. Pihak yang tidak berwenang berhasil memperoleh salinan kode. Google menyatakan akses itu telah diblokir dan penyelidikan masih dilakukan bersama penegak hukum untuk mengetahui pihak yang bertanggung jawab.",
+    "Bagi pengguna Gemini, informasi paling relevan adalah batas insiden yang sejauh ini dilaporkan Google. Perusahaan belum menemukan tanda bahwa model telah dimodifikasi, bahwa orang dalam terlibat, atau bahwa data pelanggan, pengguna, maupun pelatihan diakses tanpa izin. Google juga belum menemukan indikasi bahwa model lain, termasuk model generasi berikutnya yang belum dirilis, turut diakses. Perusahaan menyatakan produk dan kegiatan operasional berjalan normal. Pernyataan tersebut menggambarkan hasil pemeriksaan yang diungkapkan saat pengumuman. Kita tidak dapat mengartikannya sebagai jaminan bahwa setiap risiko yang mungkin muncul sudah diperiksa secara tuntas.",
+    "Lingkungan pengujian adalah ruang yang memungkinkan tim teknis memeriksa perubahan sebelum digunakan pada layanan yang sebenarnya. Sebagai contoh, perusahaan pembuat aplikasi dapat menggunakan server terpisah untuk menguji fitur pencarian tanpa mengganggu transaksi pelanggan pada versi produksi. Pemisahan membantu mengurangi dampak insiden, tetapi tidak membuat ruang pengujian bebas risiko. Sistem semacam itu dapat menyimpan informasi bernilai, termasuk kode, konfigurasi, atau komponen yang berkaitan dengan produk. Dalam kasus ini Google menyebut lingkungannya terpisah dan tidak memberikan rincian lengkap tentang seluruh isi yang diperoleh pihak luar.",
+    "Kode yang mengatur cara model dijalankan tidak selalu sama dengan bobot model. Bobot merupakan nilai numerik yang terbentuk selama proses pelatihan dan membantu menentukan bagaimana sebuah model mengolah informasi. Sementara itu, perangkat lunak lain bisa mengatur proses menerima permintaan, menjalankan komputasi, dan mengirimkan jawaban. Perlu dibedakan pula dari data yang digunakan untuk melatih sistem. Dalam laporan Reuters, pakar keamanan menjelaskan bahwa dampak pencurian akan bergantung pada jenis materi yang diambil. Google belum menjelaskan apakah salinan tersebut meliputi bobot, sehingga berita ini tidak cukup menjadi dasar untuk menyatakan seluruh model Gemini telah bocor.",
+    "Mengambil salinan kode tanpa izin juga berbeda dari mengubah sistem yang digunakan banyak orang. Apabila suatu pihak memperoleh salinan komponen yang bernilai, ada kemungkinan konsekuensi terhadap kerahasiaan teknologi dan persaingan bisnis. Namun tindakan itu tidak dengan sendirinya berarti jawaban yang diberikan Gemini kepada pengguna telah berubah. Rilis bobot terbuka menjadi contoh bahwa akses terhadap komponen AI dapat diberikan secara sengaja dengan lisensi tertentu. Yang membedakan kasus Google adalah akses yang tidak diotorisasi, bukan sekadar keberadaan salinan perangkat lunak di luar perusahaan.",
+    "Alphabet menyampaikan laporan insiden kepada regulator pasar modal Amerika Serikat melalui dokumen Form 8-K. Google juga menjelaskan bahwa perusahaan menghadapi percobaan pengambilan atau peniruan teknologi AI sehingga menggunakan beberapa lapisan pertahanan dan berupaya bertukar informasi ancaman dengan mitra. Keamanan di industri AI tidak hanya berbicara tentang bagaimana model menjawab permintaan berisiko. Penyedia juga perlu melindungi infrastruktur, akses pengguna internal dan eksternal, serta informasi yang menjadi bagian penting dari penelitian dan pengembangan model.",
+    "Untuk bisnis dan pengembang di Indonesia, kasus ini menjadi pengingat agar lingkungan pengujian tidak diperlakukan sebagai ruang yang boleh mengabaikan perlindungan. Pertimbangkan pembatasan hak akses sesuai kebutuhan, pemisahan data uji dari data produksi, serta pencatatan aktivitas yang dapat diperiksa ketika terjadi masalah. Jika memakai jasa penyedia AI, tinjau pemberitahuan resmi tentang insiden dan kebijakan penanganan data sebelum mengambil keputusan. Kasus ini juga memberi konteks tambahan pada artikel Neural Pulse tentang pengawasan keamanan agen AI: perlindungan terhadap tindakan model dan perlindungan terhadap infrastruktur penyedia adalah dua hal yang saling melengkapi.",
+    "Kesimpulannya, Google telah mengakui pengambilan kode dari lingkungan pengujian dan menyatakan akses yang tidak sah sudah dihentikan. Belum ada dasar dari pengungkapan tersebut untuk mengatakan semua akun Gemini atau data percakapan pelanggan terdampak. Hal yang perlu diperhatikan dalam pembaruan berikutnya ialah penjelasan mengenai jenis materi yang diperoleh, perkembangan penyelidikan, dan apakah perusahaan menemukan dampak tambahan. Neural Pulse belum memeriksa langsung sistem Google; artikel ini merangkum pengungkapan perusahaan, dokumen regulator, dan liputan Reuters tanpa menyimpulkan hal yang belum diketahui."
+  ],
+  "subheads": [
+    "",
+    "Apakah data pengguna Gemini terdampak?",
+    "Apa itu lingkungan pengujian cloud?",
+    "Kode model tidak selalu berarti bobot model",
+    "Mengapa pencurian kode penting?",
+    "Keamanan AI lebih dari sekadar chatbot",
+    "Pelajaran bagi pengembang dan bisnis",
+    "Apa yang perlu dipantau selanjutnya?"
+  ],
+  "bodyLinks": [
+    {
+      "text": "laporan Reuters",
+      "url": "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/"
+    },
+    {
+      "text": "dokumen Form 8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+    },
+    {
+      "text": "pengawasan keamanan agen AI",
+      "story": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+    }
+  ],
+  "publishedAt": "2026-12-30T08:19:51+08:00"
+},
 {
   "src": "xai",
   "cat": "produk",
@@ -1708,6 +1754,13 @@ const NEWS = [
 
 const TIMELINE = [
   {
+    "date": "2026-12-29T00:00:00+08:00",
+    "title": "Google Ungkap Insiden pada Lingkungan Pengujian Gemini",
+    "desc": "Google menyatakan kode dua model disalin tanpa izin; belum menemukan indikasi akses ilegal ke data pengguna.",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "outlet": "Google"
+  },
+  {
     "date": "2026-12-29T01:07:20+08:00",
     "title": "Reuters Ungkap Kesaksian Peneliti dalam Gugatan AI AS",
     "desc": "Peneliti menyoroti dugaan kelemahan pengawasan keselamatan; OpenAI dan Anthropic membantah tuduhan.",
@@ -1746,11 +1799,5 @@ const TIMELINE = [
     "title": "Google DeepMind Paparkan Post-Training Gemini Neon & Helium",
     "desc": "Lebih dari 100.000 engineer Google beralih ke alur kerja agen-pertama; Helium hemat lebih dari 40% token keluaran dibanding Hydrogen.",
     "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
-  },
-  {
-    "date": "2026-12-23T00:00:00+08:00",
-    "title": "OpenAI demonstrasikan GPT-Ada untuk animasi 3D yang dapat diedit ulang",
-    "desc": "GPT-Ada diperlihatkan membantu produksi animasi 3D yang dapat diedit, melalui pratinjau riset Voyager.",
-    "url": "https://openai.com/index/animating-worlds/"
   }
 ];
