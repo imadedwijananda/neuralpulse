@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "attemptedAt": "2026-12-30T22:58:43.537Z",
+  "attemptedAt": "2026-12-31T23:04:07.868Z",
   "status": "partial",
   "posts": {
     "openai": {
@@ -16,7 +16,7 @@
           "video": "https://video.twimg.com/amplify_video/2135792941818134528/vid/avc1/1920x1080/63LMOkNBX18BA962.mp4?tag=29"
         }
       ],
-      "checkedAt": "2026-12-30T22:58:43.537Z"
+      "checkedAt": "2026-12-31T23:04:07.868Z"
     },
     "anthropicai": {
       "id": "2135847190467641383",
@@ -25,7 +25,7 @@
       "url": "https://x.com/AnthropicAI/status/2135847190467641383",
       "avatar": "https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_normal.jpg",
       "media": [],
-      "checkedAt": "2026-12-30T22:58:43.537Z"
+      "checkedAt": "2026-12-31T23:04:07.868Z"
     },
     "googledeepmind": {
       "id": "2136144985380864079",
@@ -40,7 +40,7 @@
           "video": "https://video.twimg.com/amplify_video/2136144772284702720/vid/avc1/1280x720/bl2Jc43svNXgzpHy.mp4?tag=29"
         }
       ],
-      "checkedAt": "2026-12-30T22:58:43.537Z"
+      "checkedAt": "2026-12-31T23:04:07.868Z"
     },
     "aiatmeta": {
       "id": "2135817281938887162",
@@ -49,7 +49,7 @@
       "url": "https://x.com/AIatMeta/status/2135817281938887162",
       "avatar": "https://pbs.twimg.com/profile_images/2102933421458665472/o_KTIjw3_normal.png",
       "media": [],
-      "checkedAt": "2026-12-25T22:58:12.680Z"
+      "checkedAt": "2026-12-31T23:04:07.868Z"
     },
     "mistralai": {
       "id": "2136113685974421903",
