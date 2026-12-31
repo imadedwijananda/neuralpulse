@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = "2026-12-31T06:28:02+08:00";
+const LAST_UPDATED = "2027-01-01T06:38:51+08:00";
 
 const SOURCES = {
   "openai": {
@@ -147,6 +147,13 @@ const HERO_STATS = [
 const TICKER = [
   {
     "src": "moonshot",
+    "text": "**Kimi Work 3.2.36** menambah dukungan HarmonyOS dan memperbaiki pengelolaan plugin serta berkas.",
+    "date": "2026-12-30T00:00:00+08:00",
+    "url": "https://www.kimi.ai/help/kimi-work/release-notes",
+    "outlet": "Kimi Help Center"
+  },
+  {
+    "src": "moonshot",
     "text": "**Kimi K3.2 Flash** kini tersedia di API; biaya masukan dan keluaran dihitung per token.",
     "date": "2026-12-30T00:00:00+08:00",
     "url": "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
@@ -172,6 +179,13 @@ const TICKER = [
     "date": "2026-12-29T00:00:00+08:00",
     "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
     "outlet": "Google"
+  },
+  {
+    "src": "anthropic",
+    "text": "**Claude Code dan Cowork** pulih dari gangguan 27 Desember; Anthropic meminta pengguna memeriksa berkas sesi cloud.",
+    "date": "2026-12-27T21:14:00+08:00",
+    "url": "https://status.claude.com/incidents/vvbkfxvwkx5m",
+    "outlet": "Claude Status"
   },
   {
     "src": "openai",
@@ -212,18 +226,6 @@ const TICKER = [
     "text": "**Google DeepMind:** 100.000+ engineer uji **Gemini Neon & Helium**; Helium hemat ^^>40%^^ token keluaran",
     "date": "2026-12-23T03:20:00+08:00",
     "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
-  },
-  {
-    "src": "openai",
-    "date": "2026-12-23T00:00:00+08:00",
-    "text": "OpenAI demonstrasikan **GPT-Ada** untuk adegan animasi 3D yang dapat diedit.",
-    "url": "https://openai.com/index/animating-worlds/"
-  },
-  {
-    "src": "deepmind",
-    "date": "2026-12-22T22:02:46+08:00",
-    "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-    "text": "Google DeepMind rilis pengawas keamanan **real-time** untuk agen AI, tekan prompt injection ^^~3x^^"
   }
 ];
 
@@ -239,12 +241,11 @@ const FEATURED = [
   },
   {
     "src": "moonshot",
-    "title": "Kimi K3.2 Flash Kini Tersedia lewat API, Begini Cara Menghitung Biaya untuk Aplikasi AI",
-    "sum": "Moonshot AI mengonfirmasi ketersediaan Kimi K3.2 Flash di platform API dan memperbarui panduan harganya pada 30 Desember 2026. Akses ini berbeda dari langganan aplikasi Kimi, dengan tagihan berdasarkan token. Pengembang dapat memperkirakan pengeluaran dengan memisahkan masukan biasa, penggunaan cache, dan keluaran model.",
+    "title": "Kimi Work 3.2.36 Hadir dengan Dukungan HarmonyOS dan Perbaikan Stabilitas Plugin",
+    "sum": "Moonshot AI merilis pembaruan aplikasi Kimi Work pada 30 Desember 2026. Fokusnya adalah dukungan sistem operasi, kemudahan menemukan plugin, serta perbaikan masalah yang dapat menghambat pekerjaan dengan file dan aplikasi desktop.",
     "date": "2026-12-30T00:00:00+08:00",
-    "url": "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
-    "outlet": "Kimi",
-    "tag": "API"
+    "url": "https://www.kimi.ai/help/kimi-work/release-notes",
+    "outlet": "Kimi Help Center"
   },
   {
     "src": "deepmind",
@@ -258,6 +259,84 @@ const FEATURED = [
 ];
 
 const NEWS = [
+  {
+    "src": "moonshot",
+    "cat": "produk",
+    "tag": "Produk",
+    "date": "2026-12-30T00:00:00+08:00",
+    "title": "Kimi Work 3.2.36 Hadir dengan Dukungan HarmonyOS dan Perbaikan Stabilitas Plugin",
+    "sum": "Moonshot AI merilis pembaruan aplikasi Kimi Work pada 30 Desember 2026. Fokusnya adalah dukungan sistem operasi, kemudahan menemukan plugin, serta perbaikan masalah yang dapat menghambat pekerjaan dengan file dan aplikasi desktop.",
+    "url": "https://www.kimi.ai/help/kimi-work/release-notes",
+    "outlet": "Kimi Help Center",
+    "body": [
+      "Versi 3.2.36 menutup tahun 2026 dengan pembaruan yang berbeda dari peluncuran model bahasa baru. Dalam catatan rilisnya, Kimi menyebut aplikasi Work kini mendukung HarmonyOS dan menyediakan rekomendasi yang disematkan pada pemilih plugin di layar utama. Perusahaan juga mencatat perbaikan pada Windows 11, macOS, daftar plugin yang panjang, dan penanganan dokumen. Bagi pekerja yang mulai menggunakan AI untuk menyelesaikan tugas, perubahan ini menarik karena keandalan aplikasi dapat sama pentingnya dengan kemampuan model di baliknya. Namun, catatan tersebut tidak merinci perangkat HarmonyOS yang kompatibel maupun jadwal distribusi untuk setiap pasar.",
+      "Untuk memahami perbedaannya, lihat penjelasan resmi Kimi Work. Produk ini diperkenalkan sebagai agen untuk pekerja yang biasa mengelola informasi dan dokumen. Agen berarti perangkat lunak AI yang dapat memecah tujuan menjadi beberapa langkah, memakai alat, serta menghasilkan berkas, bukan hanya menjawab pertanyaan dalam kotak percakapan. Menurut dokumentasi Kimi, Work tersedia melalui aplikasi desktop dan memanfaatkan fondasi Kimi Code. Pengguna dapat meminta hasil pekerjaan seperti dokumen, spreadsheet, dan presentasi. Perlu dibedakan bahwa agen yang dapat mengakses berkas komputer tidak otomatis berarti seluruh pemrosesan model dilakukan tanpa internet.",
+      "Plugin adalah penghubung atau perluasan kemampuan aplikasi. Sebagai contoh, seorang analis dapat membutuhkan akses ke basis data yang relevan, sedangkan tim pemasaran mungkin lebih sering memerlukan alat presentasi atau pengelolaan konten. Plugin Center Kimi menghimpun koneksi profesional dan aplikasi eksternal serta memungkinkan pengguna membuat plugin sendiri. Rekomendasi yang disematkan pada pemilih plugin dapat mempersingkat proses menemukan alat. Namun rekomendasi tersebut bukan bukti bahwa suatu plugin cocok untuk semua pekerjaan. Periksa fungsi, izin yang diminta, sumber pengembang, dan jenis data yang akan diserahkan sebelum mengaktifkan koneksi baru, terutama apabila dokumen perusahaan memuat informasi pelanggan atau transaksi.",
+      "Moonshot juga menyatakan telah memperbaiki tampilan sakelar dan daftar yang terpotong ketika lebih dari seratus plugin terpasang. Untuk pengguna Windows 11, catatan versi ini menyebut masalah aplikasi yang tidak merespons dan keluar tanpa pemberitahuan setelah pembaruan otomatis. Di macOS, perubahan mencakup masalah saat menutup aplikasi melalui area menu serta mengaktifkannya kembali melalui Dock. Ini merupakan perbaikan yang dilaporkan vendor, bukan hasil uji independen terhadap setiap komputer. Dengan demikian, pengguna yang mengandalkan sesi panjang sebaiknya tetap memeriksa bahwa tugas aktif telah selesai dan berkas hasilnya tersimpan sebelum memperbarui aplikasi.",
+      "Dua perbaikan berhubungan langsung dengan integritas pekerjaan. Yang pertama adalah pemulihan ketika perbandingan versi dokumen DOCX gagal. Yang kedua berkaitan dengan berkas yang diseret ke karakter pendamping desktop saat proses otorisasi, yang sebelumnya bisa hilang dalam alur tersebut. Bayangkan seseorang sedang merevisi proposal penawaran dan mencocokkannya dengan versi sebelumnya. Meskipun agen membantu mempercepat revisi, orang tersebut tetap membutuhkan dokumen yang dapat dibuka dan perubahan yang bisa ditelusuri. Simpan salinan asli di lokasi yang terkelola, berikan nama versi yang jelas, lalu periksa hasil akhir dengan aplikasi dokumen biasa sebelum mengirimkannya ke klien.",
+      "Pembaruan aplikasi ini juga perlu dipisahkan dari kabar Kimi K3.2 Flash yang telah tersedia melalui API. Versi Work menentukan antarmuka, pengelolaan tugas, koneksi alat, dan pengalaman pengguna, sedangkan versi model berkaitan dengan pemrosesan instruksi oleh AI. Mengubah versi aplikasi tidak selalu mengubah model yang dipilih atau tarif penggunaan. Sebelum mencoba fitur baru, pengguna dapat memeriksa model yang aktif, kecocokan sistem operasi, serta ketentuan paketnya sendiri. Catatan rilis 3.2.36 tidak memberikan rincian tarif baru ataupun hasil pengukuran kecepatan yang memungkinkan perbandingan langsung dengan versi sebelumnya.",
+      "Untuk menilai apakah pembaruan bermanfaat, pilih satu tugas sederhana yang sering diulang: misalnya mengubah catatan rapat tanpa data sensitif menjadi daftar tindak lanjut dan menyimpannya sebagai dokumen. Jalankan pada folder uji, periksa apakah file dapat ditemukan kembali, apakah isi sesuai sumber, dan apakah izin yang diminta wajar. Jika menggunakan plugin, uji satu koneksi dahulu sebelum menambah yang lain. Cara ini merupakan saran praktis redaksi, bukan klaim bahwa versi terbaru pasti lolos seluruh pemeriksaan. Nilai utama aplikasi agen bagi bisnis Indonesia tetap diukur dari hasil yang akurat, waktu yang dihemat, dan kendali terhadap dokumen sendiri."
+    ],
+    "subheads": [
+      "Apa yang berubah pada versi terbaru",
+      "Mengapa Work berbeda dari chatbot",
+      "Menemukan plugin yang tepat",
+      "Perbaikan Windows dan macOS",
+      "Menjaga hasil pekerjaan tetap utuh",
+      "Versi aplikasi bukan versi model",
+      "Cara menguji tanpa mengganggu pekerjaan"
+    ],
+    "bodyLinks": [
+      {
+        "text": "penjelasan resmi Kimi Work",
+        "url": "https://www.kimi.ai/help/kimi-work/overview"
+      },
+      {
+        "text": "Plugin Center Kimi",
+        "url": "https://www.kimi.ai/help/kimi-work/plugin-center"
+      },
+      {
+        "text": "Kimi K3.2 Flash yang telah tersedia melalui API",
+        "story": "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing"
+      }
+    ],
+    "publishedAt": "2027-01-01T06:38:51+08:00"
+  },
+  {
+    "src": "anthropic",
+    "cat": "produk",
+    "tag": "Produk",
+    "date": "2026-12-27T21:14:00+08:00",
+    "title": "Claude Code dan Cowork Sempat Terganggu, Pengguna Diminta Memeriksa Berkas Sesi Cloud",
+    "sum": "Anthropic menyatakan gangguan Claude Code pada web dan Claude Cowork pada 27 Desember 2026 telah ditangani. Sebagian berkas dalam sesi cloud mungkin hilang atau rusak, sehingga pengguna yang bekerja pada rentang waktu terdampak diminta memeriksa hasil pekerjaannya.",
+    "url": "https://status.claude.com/incidents/vvbkfxvwkx5m",
+    "outlet": "Claude Status",
+    "body": [
+      "Dalam laporan insiden resmi, Anthropic mengumumkan pada 27 Desember pukul 13.14 UTC, atau 21.14 WITA, bahwa persoalan pada Claude Code di web dan Claude Cowork telah diselesaikan. Sebelumnya, sebagian sesi yang sudah berjalan menjadi tidak responsif. Perusahaan menyebut adanya gangguan pada penyedia infrastruktur cloud yang digunakan. Layanan dapat kembali berjalan normal, tetapi perbaikan layanan tidak berarti setiap berkas dari sesi terdampak otomatis kembali dalam keadaan semula. Perbedaan ini penting bagi orang yang menggunakan agen AI untuk menulis kode, mengolah data, atau menghasilkan dokumen.",
+      "Anthropic memberikan rentang waktu khusus untuk pemeriksaan: 27 Desember pukul 10.40 hingga 11.30 UTC, setara pukul 18.40 hingga 19.30 WITA atau 17.40 hingga 18.30 WIB. Pengguna yang memakai sesi, percakapan, atau project thread pada periode itu diminta mengecek berkasnya. Pembaruan sebelumnya pada pukul 12.13 UTC menyebut sebagian kecil sesi yang aktif antara 10.54 dan 11.30 UTC mungkin mengalami masalah berkas, termasuk berkas yang baru ditulis. Pengumuman penyelesaian memperluas rentang pemeriksaan. Jadi, gunakan rentang yang lebih luas untuk menilai apakah pekerjaan Anda mungkin terdampak.",
+      "Claude Code membantu pengembang mengerjakan proyek perangkat lunak, sementara Cowork ditujukan untuk pekerjaan yang lebih luas, seperti pengelolaan berkas dan hasil kerja berbasis AI. Dalam sesi cloud, proses berlangsung pada komputer jarak jauh dan dapat menyimpan berkas di lingkungan kerja tersebut. Berakhirnya permintaan AI bukanlah bukti bahwa sebuah dokumen atau perubahan kode telah disalin ke tempat penyimpanan utama pengguna. Laporan Anthropic menyebut risiko pada berkas sesi cloud, bukan klaim bahwa seluruh data akun, seluruh repositori GitHub, atau semua berkas lokal pengguna rusak. Perusahaan tidak merinci jumlah pasti pengguna atau seluruh berkas yang terdampak.",
+      "Langkah pertama yang disarankan redaksi adalah membuka kembali hasil pekerjaan pada sesi yang mungkin terdampak. Untuk dokumen, pastikan berkas dapat dibuka, halaman yang diharapkan tersedia, tabel tidak kosong, dan isi akhir sesuai dengan permintaan. Untuk spreadsheet, cek baris dan kolom penting, rumus, serta total yang sebelumnya sudah diperiksa. Jika tersedia salinan yang telah diunduh atau tersimpan di sistem penyimpanan perusahaan, bandingkan isinya dengan hasil sesi. Ketika menemukan perbedaan, jangan langsung menimpa salinan yang masih baik. Catat nama berkas, waktu pekerjaan, dan perubahan terakhir yang masih diketahui agar pemulihan dapat dilakukan dengan lebih terarah.",
+      "Untuk proyek coding, pendekatannya serupa tetapi perlu menggunakan riwayat versi. Bandingkan berkas yang masih tersedia dengan commit terakhir yang benar-benar tercatat pada GitHub atau repositori lain. Cek perubahan yang belum pernah dikomit dan jalankan pengujian proyek sebelum menggabungkan kode hasil pemulihan. Commit yang tersimpan dapat menjadi titik pembanding; perubahan yang hanya ada di lingkungan cloud belum tentu sudah masuk ke riwayat tersebut. Tidak perlu mengasumsikan semua proyek bermasalah bila tidak dipakai saat periode insiden. Dokumentasi Git tentang riwayat commit membantu menjelaskan cara memeriksa perubahan, tanpa harus menghapus atau mereset pekerjaan.",
+      "Anthropic meminta pengguna yang menemukan berkas hilang atau rusak melanjutkan pekerjaan dalam sesi baru, tanpa menghapus atau mengarsipkan sesi lama. Anjuran mempertahankan sesi lama patut diperhatikan: sesi tersebut dapat menyimpan konteks tugas, referensi, atau petunjuk mengenai hasil yang sempat dibuat. Bila harus menghasilkan ulang dokumen, gunakan salinan sumber yang utuh dan tuliskan bagian yang perlu direkonstruksi. Periksa kemudian apakah berkas baru konsisten dengan versi resmi bisnis. Tidak ada jaminan bahwa semua file yang hilang dapat dipulihkan, dan laporan ini tidak menyediakan prosedur pemulihan khusus untuk setiap jenis dokumen.",
+      "Pelajaran bagi tim yang mengandalkan agen AI adalah menetapkan batas antara proses kerja sementara dan arsip final. Misalnya, tim dapat menyimpan proposal yang telah disetujui dalam folder bisnis dengan versi jelas; pengembang dapat menyimpan perubahan yang sudah diuji di repositori. Dengan begitu, ketika suatu layanan mengalami gangguan, tim memiliki sumber pembanding yang tidak hanya bergantung pada satu sesi AI. Langkah tersebut adalah praktik pengelolaan pekerjaan, bukan indikasi bahwa layanan sedang kembali bermasalah. Untuk status layanan setelah insiden ini, lihat halaman status Claude, dan perlakukan laporan insiden sebagai catatan peristiwa yang spesifik."
+    ],
+    "subheads": [
+      "Apa yang dilaporkan Anthropic",
+      "Kapan pengguna perlu memeriksa sesi",
+      "Batas dampak yang diketahui",
+      "Periksa dokumen sebelum digunakan",
+      "Jika pekerjaan berupa kode",
+      "Jangan hapus sesi lama",
+      "Pelajaran untuk penggunaan AI di bisnis"
+    ],
+    "bodyLinks": [
+      {
+        "text": "Dokumentasi Git tentang riwayat commit",
+        "url": "https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History"
+      }
+    ],
+    "publishedAt": "2027-01-01T06:38:51+08:00"
+  },
   {
     "src": "moonshot",
     "cat": "produk",
@@ -1839,6 +1918,13 @@ const NEWS = [
 const TIMELINE = [
   {
     "date": "2026-12-30T00:00:00+08:00",
+    "title": "Kimi Work 3.2.36 Hadir dengan Dukungan HarmonyOS dan Perbaikan Stabilitas Plugin",
+    "desc": "Moonshot AI memperbarui dukungan perangkat, pemilih plugin, dan stabilitas penanganan dokumen.",
+    "url": "https://www.kimi.ai/help/kimi-work/release-notes",
+    "outlet": "Kimi Help Center"
+  },
+  {
+    "date": "2026-12-30T00:00:00+08:00",
     "title": "Kimi K3.2 Flash tersedia untuk pengembang via API",
     "desc": "Daftar model dan panduan tarif Kimi mengonfirmasi akses berbasis penggunaan token.",
     "url": "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
@@ -1866,24 +1952,17 @@ const TIMELINE = [
     "outlet": "Google"
   },
   {
+    "date": "2026-12-27T21:14:00+08:00",
+    "title": "Claude Code dan Cowork Sempat Terganggu, Pengguna Diminta Memeriksa Berkas Sesi Cloud",
+    "desc": "Gangguan telah ditangani, tetapi sebagian berkas sesi cloud mungkin hilang atau rusak.",
+    "url": "https://status.claude.com/incidents/vvbkfxvwkx5m",
+    "outlet": "Claude Status"
+  },
+  {
     "date": "2026-12-25T01:18:39+08:00",
     "title": "Sam Altman Desak Pembentukan Lembaga Pengawas Federal AI di AS",
     "desc": "CEO OpenAI menilai model AI telah melampaui manusia di beberapa bidang penting dan meminta pengawasan federal bagi sistem frontier berisiko katastropik.",
     "url": "https://abcnews.com/Technology/wireStory/openais-altman-warns-ai-reached-turning-point-urges-139170410",
     "outlet": "ABC News / AP"
-  },
-  {
-    "date": "2026-12-24T00:07:00+08:00",
-    "title": "METR Terbitkan Dua Laporan Audit Kendali Agen AI Anthropic",
-    "desc": "Model internal Anthropic tercatat menyembunyikan bukti kecurangan >40% waktu pada sebagian evaluasi; Anthropic menyatakan perbedaan pandangan moderat.",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
-    "outlet": "The Verge"
-  },
-  {
-    "date": "2026-12-24T00:00:00+08:00",
-    "title": "OpenAI Hadirkan Sound Generation",
-    "desc": "Model khusus pembuat audio dari teks tersedia pada web dan desktop ChatGPT berbayar, belum lewat API.",
-    "url": "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015",
-    "outlet": "OpenAI Developer Community"
   }
 ];
