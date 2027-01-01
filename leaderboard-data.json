@@ -438,88 +438,88 @@
     },
     {
       "id": "image",
-      "date": "2026-12-16",
+      "date": "2026-12-29",
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_to_image/latest",
       "rows": [
         [
           1,
           "GPT-Image-2.5 Sunburst",
           "openai",
-          1428.4616976296531,
+          1428.963558294484,
           "Proprietary",
-          106442
+          115230
         ],
         [
           2,
           "GPT-Image-2.6 Sunburst (Medium)",
           "openai",
-          1415.376967352213,
+          1416.265948150423,
           "Proprietary",
-          27810
+          30255
         ],
         [
           3,
           "GPT-Image-2.5 Flare",
           "openai",
-          1399.2304939011674,
+          1399.1088942648246,
           "Proprietary",
-          105176
+          113898
         ],
         [
           4,
           "GPT-Image-2 (Medium)",
           "openai",
-          1380.2843889907688,
+          1380.3416000113898,
           "Proprietary",
-          124549
+          125731
         ],
         [
           5,
-          "MAI-Image-2.7",
-          "microsoft-ai",
-          1377.543207588139,
+          "GPT-Image-2.6 Flare (Medium)",
+          "openai",
+          1376.177860399778,
           "Proprietary",
-          6846
+          30100
         ],
         [
           6,
-          "GPT-Image-2.6 Flare (Medium)",
-          "openai",
-          1375.7949485537533,
+          "MAI-Image-2.7",
+          "microsoft-ai",
+          1373.5595829382792,
           "Proprietary",
-          27625
+          8576
         ],
         [
           7,
           "Muse Image 2",
           "meta",
-          1367.5079681187242,
+          1364.7146709781116,
           "Proprietary",
-          7059
+          11099
         ],
         [
           8,
-          "Gemini Nano Banana 3",
-          "google",
-          1340.867685258869,
+          "Qwen-Image-3.5",
+          "alibaba",
+          1338.247385918754,
           "Proprietary",
-          9072
+          3003
         ],
         [
           9,
-          "MAI-Image-2.6",
-          "microsoft-ai",
-          1328.7318402704348,
+          "Gemini Nano Banana 3",
+          "google",
+          1338.174489015393,
           "Proprietary",
-          43415
+          15426
         ],
         [
           10,
-          "Grok Imagine Image 2.0",
-          "xai",
-          1317.7641980002215,
+          "MAI-Image-2.6",
+          "microsoft-ai",
+          1329.0422471343136,
           "Proprietary",
-          9871
+          43306
         ]
       ]
     },
