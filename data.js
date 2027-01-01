@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = "2027-01-01T06:38:51+08:00";
+const LAST_UPDATED = "2027-01-01T08:39:40+08:00";
 
 const SOURCES = {
   "openai": {
@@ -145,6 +145,13 @@ const HERO_STATS = [
 ];
 
 const TICKER = [
+  {
+    "src": "xai",
+    "date": "2026-12-31T00:00:00+08:00",
+    "text": "**Grok 5 Beta** diperkenalkan untuk coding dan rekayasa; akses API masih terbatas.",
+    "url": "https://spacexsi.com/news/grok-5",
+    "outlet": "SpaceX Super Intelligence"
+  },
   {
     "src": "moonshot",
     "text": "**Kimi Work 3.2.36** menambah dukungan HarmonyOS dan memperbaiki pengelolaan plugin serta berkas.",
@@ -220,16 +227,19 @@ const TICKER = [
     "text": "**OpenAI EIM-1:** Studi lengkap pastikan nihil aktivitas jahat; penggunaan internal dilanjutkan lebih ketat",
     "date": "2026-12-23T08:00:00+08:00",
     "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
-  },
-  {
-    "src": "deepmind",
-    "text": "**Google DeepMind:** 100.000+ engineer uji **Gemini Neon & Helium**; Helium hemat ^^>40%^^ token keluaran",
-    "date": "2026-12-23T03:20:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
   }
 ];
 
 const FEATURED = [
+  {
+    "src": "xai",
+    "title": "Grok 5 Beta Resmi Diperkenalkan, Apa Kemampuan dan Syarat Aksesnya?",
+    "sum": "SpaceX Super Intelligence memperkenalkan Grok 5 pada 31 Desember 2026. Model untuk coding, rekayasa, dan pekerjaan berbasis pengetahuan ini masih dalam beta terbatas. Dokumentasi resmi merinci akses API, kapasitas konteks, dan tarif selama pengujian.",
+    "date": "2026-12-31T00:00:00+08:00",
+    "url": "https://spacexsi.com/news/grok-5",
+    "outlet": "SpaceX Super Intelligence",
+    "tag": "Beta"
+  },
   {
     "src": "anthropic",
     "title": "Anthropic Hentikan Uji Pencegahan Penipuan Claude Desktop, Ini Langkah untuk Pengguna",
@@ -246,19 +256,58 @@ const FEATURED = [
     "date": "2026-12-30T00:00:00+08:00",
     "url": "https://www.kimi.ai/help/kimi-work/release-notes",
     "outlet": "Kimi Help Center"
-  },
-  {
-    "src": "deepmind",
-    "tag": "Keamanan",
-    "title": "Google Ungkap Pencurian Kode Gemini 4 Hydrogen dan Carbon, Apa Dampaknya bagi Pengguna AI?",
-    "sum": "Google mengungkap bahwa pihak luar memperoleh salinan kode dua versi Gemini dari lingkungan pengujian cloud pada 24–25 Desember 2026. Perusahaan menyatakan belum menemukan tanda perubahan model maupun akses ilegal ke data pengguna atau pelanggan. Cakupan kode yang diambil belum dijelaskan secara terperinci.",
-    "date": "2026-12-29T00:00:00+08:00",
-    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-    "outlet": "Google"
   }
 ];
 
 const NEWS = [
+{
+  "src": "xai",
+  "cat": "model",
+  "tag": "Beta",
+  "date": "2026-12-31T00:00:00+08:00",
+  "title": "Grok 5 Beta Resmi Diperkenalkan, Apa Kemampuan dan Syarat Aksesnya?",
+  "sum": "SpaceX Super Intelligence memperkenalkan Grok 5 pada 31 Desember 2026. Model untuk coding, rekayasa, dan pekerjaan berbasis pengetahuan ini masih dalam beta terbatas. Dokumentasi resmi merinci akses API, kapasitas konteks, dan tarif selama pengujian.",
+  "url": "https://spacexsi.com/news/grok-5",
+  "outlet": "SpaceX Super Intelligence",
+  "hot": true,
+  "body": [
+    "Persaingan model AI memasuki tahun baru dengan pengumuman Grok 5. Dalam pengumuman resmi bertanggal 31 Desember 2026, SpaceX Super Intelligence memperkenalkannya sebagai model baru untuk pemrograman, rekayasa teknis, dan pekerjaan yang membutuhkan pengolahan informasi. Perusahaan membuka tahap beta, yaitu masa pengujian sebelum ketersediaan yang lebih luas. Tujuannya antara lain mendapatkan masukan dari peserta agar kekurangan produk dapat diperbaiki. Jadi, kabar ini bukan berarti semua pengguna Grok langsung mendapatkan model tersebut. Pengumuman menyediakan jalur pengajuan akses, tetapi tidak menetapkan tanggal peluncuran untuk masyarakat umum.",
+    "Pengembang menyebut Grok 5 mampu mengerjakan persoalan teknis yang rumit, seperti rancangan cip, perangkat lunak penerbangan, simulasi kendaraan, matematika, dan sains. Dalam situasi kerja yang lebih dekat dengan pembaca, model sejenis dapat membantu membaca dokumentasi program, mencari penyebab kesalahan kode, atau menyusun langkah penyelesaian suatu tugas. Grok 5 juga dirancang untuk pekerjaan agen AI: AI dapat menerima sasaran, memecahnya menjadi sejumlah langkah, dan menggunakan alat yang tersedia untuk menyelesaikan tugas. Kemampuan tersebut bergantung pula pada aplikasi, izin, alat, dan lingkungan kerja yang digunakan. Model yang kuat tidak otomatis memiliki akses ke semua berkas atau sistem pengguna.",
+    "Perusahaan memublikasikan tabel hasil pengujian untuk membandingkan Grok 5 dengan beberapa model lain. Pada TeslaBench, misalnya, Grok 5 Beta dengan pengaturan penalaran tertinggi memperoleh 85,3 persen, sedangkan Grok 4.7 memperoleh 68,9 persen. Angka tersebut berasal dari pengumuman perusahaan dan tidak boleh dianggap sebagai jaminan hasil semua proyek. Pada Artificial Analysis Intelligence Index, tabel mencatat skor Grok 5 sebesar 60, dibandingkan 34 untuk Grok 4.7. Evaluasi independen yang diberitakan The Defiant juga mencatat peningkatan itu. Namun model lain masih memperoleh skor lebih tinggi pada indeks tersebut. Hasil pengujian bergantung pada jenis soal dan pengaturan penalaran, sehingga tidak ada dasar untuk menyimpulkan Grok 5 unggul dalam segala pekerjaan.",
+    "Menurut dokumentasi resmi Grok 5 Beta, akses melalui API dibatasi kepada tim perusahaan terpilih. API adalah penghubung yang memungkinkan perangkat lunak memanggil layanan AI secara terprogram tanpa harus membuka antarmuka chatbot. Tim yang mendapat persetujuan dapat menggunakan identitas model grok-5-beta. Daftar model resmi mencantumkan kapasitas konteks 576 ribu token, satuan potongan teks yang diproses model. Kapasitas konteks yang besar dapat membantu saat membaca dokumentasi atau bagian proyek yang panjang, tetapi tidak menjamin semua informasi di dalamnya dipahami dengan sempurna. Pengembang tetap perlu memeriksa apakah informasi penting benar-benar digunakan dalam jawaban.",
+    "Selama masa beta, daftar tarif API mencantumkan harga 1 dolar AS untuk setiap satu juta token masukan dan 3 dolar AS untuk satu juta token keluaran. Harga tersebut merupakan potongan dari tarif yang dicantumkan, yaitu masing-masing 2 dolar AS dan 6 dolar AS. Contoh sederhana: jika sebuah eksperimen memakai satu juta token masukan dan satu juta token keluaran pada tarif beta tersebut, biaya dua komponen itu berjumlah 4 dolar AS. Perhitungan ini tidak memasukkan biaya alat lain atau layanan tambahan. Tarif per token bukan harga pasti satu tugas karena panjang masukan, hasil, dan penggunaan penalaran bisa berbeda. Grok 4.7 tetap menjadi pilihan untuk coding dan percakapan bagi tim yang belum memperoleh akses Grok 5.",
+    "Perkembangan ini juga melanjutkan cerita tentang ekosistem pemrograman Grok. Neural Pulse sebelumnya membahas pembaruan Grok Build untuk pengelolaan subagen dan gangguan kapasitas model. Aplikasi seperti Grok Build dan model seperti Grok 5 merupakan dua hal berbeda: aplikasi mengatur pengalaman pengguna dan pelaksanaan tugas, sedangkan model memproses instruksi. Pengumuman model baru tidak dengan sendirinya memastikan setiap akun atau paket aplikasi telah mendapatkannya. Bagi tim perangkat lunak Indonesia, lebih aman memeriksa model yang tersedia pada akun mereka daripada langsung mengubah konfigurasi sistem produksi berdasarkan nama produk terbaru.",
+    "Jika mendapat kesempatan ikut beta, mulai dari pekerjaan yang dapat diukur dan tidak melibatkan informasi rahasia. Misalnya, minta model memperbaiki kesalahan pada proyek contoh, lalu bandingkan waktu penyelesaian, hasil pengujian, jumlah koreksi manusia, dan biaya dengan model yang sudah digunakan. Jalankan perubahan di lingkungan uji sebelum menggabungkannya ke proyek utama. Untuk pekerjaan dokumen, periksa apakah kesimpulan sesuai sumber asli. Langkah ini merupakan saran redaksi, bukan hasil uji langsung Neural Pulse terhadap Grok 5. Peluncuran beta memberi gambaran arah pengembangan model, sementara manfaat nyata bagi sebuah bisnis harus dibuktikan melalui pengujian pada pekerjaan yang relevan."
+  ],
+  "subheads": [
+    "Grok 5 masih dalam tahap beta",
+    "Fokus pada coding, rekayasa, dan agen AI",
+    "Apa arti hasil benchmark Grok 5?",
+    "Siapa yang bisa mengakses API?",
+    "Berapa tarif API selama beta?",
+    "Perbedaan model Grok dan aplikasi Grok Build",
+    "Cara mengevaluasi Grok 5 untuk pekerjaan nyata"
+  ],
+  "bodyLinks": [
+    {
+      "text": "dokumentasi resmi Grok 5 Beta",
+      "url": "https://docs.grok.com/developers/grok-5-beta"
+    },
+    {
+      "text": "Daftar model resmi",
+      "url": "https://docs.grok.com/developers/models"
+    },
+    {
+      "text": "The Defiant",
+      "url": "https://thedefiant.io/frontier/ai/grok-5-scores-60-against-grok-4-7-s-34-in-independent-test"
+    },
+    {
+      "text": "pembaruan Grok Build untuk pengelolaan subagen dan gangguan kapasitas model",
+      "story": "https://grok.com/product/build/changelog"
+    }
+  ],
+  "publishedAt": "2027-01-01T08:39:40+08:00"
+},
   {
     "src": "moonshot",
     "cat": "produk",
@@ -1917,6 +1966,13 @@ const NEWS = [
 
 const TIMELINE = [
   {
+    "date": "2026-12-31T00:00:00+08:00",
+    "title": "Grok 5 diperkenalkan dalam beta terbatas",
+    "desc": "Model baru difokuskan pada coding, rekayasa, agen AI, dan pekerjaan berbasis pengetahuan.",
+    "url": "https://spacexsi.com/news/grok-5",
+    "outlet": "SpaceX Super Intelligence"
+  },
+  {
     "date": "2026-12-30T00:00:00+08:00",
     "title": "Kimi Work 3.2.36 Hadir dengan Dukungan HarmonyOS dan Perbaikan Stabilitas Plugin",
     "desc": "Moonshot AI memperbarui dukungan perangkat, pemilih plugin, dan stabilitas penanganan dokumen.",
@@ -1957,12 +2013,5 @@ const TIMELINE = [
     "desc": "Gangguan telah ditangani, tetapi sebagian berkas sesi cloud mungkin hilang atau rusak.",
     "url": "https://status.claude.com/incidents/vvbkfxvwkx5m",
     "outlet": "Claude Status"
-  },
-  {
-    "date": "2026-12-25T01:18:39+08:00",
-    "title": "Sam Altman Desak Pembentukan Lembaga Pengawas Federal AI di AS",
-    "desc": "CEO OpenAI menilai model AI telah melampaui manusia di beberapa bidang penting dan meminta pengawasan federal bagi sistem frontier berisiko katastropik.",
-    "url": "https://abcnews.com/Technology/wireStory/openais-altman-warns-ai-reached-turning-point-urges-139170410",
-    "outlet": "ABC News / AP"
   }
 ];
