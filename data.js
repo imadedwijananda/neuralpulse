@@ -79,7 +79,7 @@
      date, title, desc (1 kalimat), url (wajib), outlet (opsional)
    ============================================================ */
 
-const LAST_UPDATED = "2027-01-01T08:39:40+08:00";
+const LAST_UPDATED = "2027-01-02T06:27:55+08:00";
 
 const SOURCES = {
   "openai": {
@@ -145,6 +145,13 @@ const HERO_STATS = [
 ];
 
 const TICKER = [
+  {
+    "src": "anthropic",
+    "date": "2027-01-01T01:31:41+08:00",
+    "text": "**Claude iOS:** gangguan pembelian telah pulih; pengguna yang sudah ditagih diminta memulihkan pembelian.",
+    "url": "https://status.claude.com/incidents/69zc2j27fhhf",
+    "outlet": "Claude Status"
+  },
   {
     "src": "xai",
     "date": "2026-12-31T00:00:00+08:00",
@@ -221,12 +228,6 @@ const TICKER = [
     "text": "OpenAI hadirkan **Sound Generation** di ChatGPT dan Codex untuk proyek kreatif.",
     "url": "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015",
     "outlet": "OpenAI Developer Community"
-  },
-  {
-    "src": "openai",
-    "text": "**OpenAI EIM-1:** Studi lengkap pastikan nihil aktivitas jahat; penggunaan internal dilanjutkan lebih ketat",
-    "date": "2026-12-23T08:00:00+08:00",
-    "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
   }
 ];
 
@@ -260,6 +261,53 @@ const FEATURED = [
 ];
 
 const NEWS = [
+{
+  "src": "anthropic",
+  "cat": "produk",
+  "tag": "Produk",
+  "date": "2027-01-01T01:31:41+08:00",
+  "title": "Gangguan Pembelian Claude di iPhone Pulih, Ini Cara Memeriksa Langganan yang Belum Aktif",
+  "sum": "Anthropic menyatakan gangguan pembelian Claude melalui aplikasi iOS telah diatasi pada 1 Januari 2027. Pengguna yang sudah ditagih tetapi belum memperoleh akses paket berbayar diminta memulihkan pembelian, bukan membayar ulang.",
+  "url": "https://status.claude.com/incidents/69zc2j27fhhf",
+  "outlet": "Claude Status",
+  "body": [
+    "Pergantian tahun membawa kendala bagi sebagian pengguna Claude yang bertransaksi di aplikasi iPhone. Menurut laporan insiden Anthropic, sejumlah pembelian gagal atau terlambat pada 31 Desember 2026. Jika dikonversi ke waktu Bali, rentang dampaknya berlangsung dari pukul 23.10 WITA pada 31 Desember hingga 05.20 WITA pada 1 Januari. Perusahaan menyatakan masalah tersebut selesai pada 1 Januari pukul 11.19 WITA. Informasi ini penting bagi pengguna Indonesia yang telah mengeluarkan uang tetapi belum melihat perubahan paket pada akun Claude. Laporan tidak menyebut jumlah pelanggan terdampak secara pasti, ataupun memastikan setiap transaksi individual telah tercatat dengan benar.",
+    "Pada tahap pemantauan awal, Anthropic mengatakan sebagian transaksi baru sudah kembali berjalan, tetapi masih terdapat pelanggan yang menunggu akses setelah ditagih. Dalam pembaruan berikutnya, perusahaan melaporkan bahwa kegagalan pembelian telah berhenti, sementara sebagian kecil transaksi masih terlambat. Rangkaian pembaruan itu memperlihatkan perbedaan antara pulihnya layanan secara umum dan pemulihan hak akses seseorang. Status selesai di halaman publik tidak dapat dijadikan bukti bahwa paket berbayar pada akun tertentu telah aktif. Lingkup insiden yang dilaporkan ialah pembelian di aplikasi iOS, bukan pengumuman perubahan harga ataupun penurunan kemampuan model AI. Tidak ada dasar dari laporan tersebut untuk menyimpulkan pengguna web, Android, atau API mengalami masalah pembelian yang sama.",
+    "Jika mengalami kondisi tersebut, langkah pertama bukan membuat transaksi baru. Anthropic menyarankan pengguna membuka kembali aplikasi Claude, masuk ke pengaturan, lalu membuka Billing dan memilih Restore purchases. Pilihan itu berarti memulihkan pembelian yang sudah dilakukan agar aplikasi dapat mengenali akses yang semestinya diperoleh pengguna. Bila percobaan pertama belum berhasil, panduan dalam pembaruan insiden menyebut pengguna dapat mencoba fungsi pemulihan lagi setelah beberapa menit. Panduan Apple mengenai pembelian dalam aplikasi juga menjelaskan pentingnya menggunakan Apple Account yang sama seperti ketika bertransaksi. Pastikan pula akun Claude yang sedang dibuka adalah akun yang dimaksud saat membeli paket. Jangan membagikan kata sandi atau kode masuk kepada pihak yang mengaku dapat mengaktifkannya.",
+    "Pembaca dapat memeriksa riwayat pembelian App Store untuk membedakan transaksi yang tercatat dari proses yang belum jelas hasilnya. Cocokkan nama produk, tanggal, jumlah tagihan, dan akun Apple yang digunakan. Sebagai contoh, apabila saldo kartu terlihat berkurang tetapi aplikasi tetap menampilkan paket gratis, simpan informasi transaksi dahulu; perubahan saldo saja tidak membuktikan kesimpulan tentang status langganan. Periksa bukti pembelian dan tampilan Billing pada aplikasi setelah menjalankan pemulihan. Jika status masih berbeda, catat pesan kesalahan dan waktu percobaan. Langkah ini merupakan saran praktis redaksi untuk memudahkan penelusuran, bukan jaminan bahwa semua masalah transaksi dapat ditangani di perangkat sendiri.",
+    "Perlu diketahui bahwa jalur penagihan bergantung pada tempat pelanggan membeli paket. Dalam penjelasan penagihan paket Claude, Anthropic menerangkan bahwa transaksi melalui aplikasi iOS dikelola oleh Apple App Store, sedangkan pembelian melalui situs web mengikuti mekanisme penagihan Claude. Karena itu, sebelum meminta bantuan atau memutuskan berlangganan kembali melalui browser, periksa dahulu sumber transaksi sebelumnya. Mengganti jalur pembelian ketika status transaksi pertama belum jelas dapat membuat pencatatan pengeluaran semakin rumit. Bagi pemilik usaha yang berlangganan beberapa layanan AI sekaligus, pencatatan per akun, merek aplikasi, platform pembayaran, nilai tagihan, dan tanggal perpanjangan membantu membedakan biaya yang memang diperlukan dari transaksi yang perlu diperiksa.",
+    "Apabila langkah pemulihan tidak menyelesaikan masalah, pelanggan dapat menggunakan saluran dukungan resmi dengan menyertakan rincian yang diperlukan, seperti nama paket, waktu pembayaran, dan bukti transaksi yang relevan. Jangan menampilkan nomor kartu lengkap, kode keamanan kartu, atau kode verifikasi pada tangkapan layar. Anthropic menjelaskan dalam panduan pengembalian dana bahwa untuk langganan yang dibeli lewat App Store, peninjauan dan persetujuan pengembalian dana berada di pihak Apple. Pengembalian uang bukan otomatis diberikan untuk setiap kendala. Pengguna yang ingin menghentikan tagihan berikutnya juga perlu memeriksa pengaturan langganan, karena permintaan pengembalian dana sendiri tidak membatalkan langganan. Pilihan terbaik bergantung pada apakah pelanggan masih ingin menggunakan paket atau tidak.",
+    "Pelajaran bagi pengguna AI adalah memisahkan rencana kerja dari status pembayaran aplikasi. Jika pekerjaan penting harus selesai, cek akses yang benar-benar tersedia sebelum menjanjikan tenggat, siapkan dokumen kerja di penyimpanan yang dapat dibuka kembali, dan tentukan alternatif sementara yang tidak memicu biaya tambahan tanpa sengaja. Neural Pulse menyusun panduan ini berdasarkan laporan resmi insiden dan dokumentasi bantuan, bukan pengujian transaksi langsung. Pemulihan umum telah diumumkan Anthropic, tetapi kepastian akses berbayar tetap harus diperiksa di masing-masing akun."
+  ],
+  "subheads": [
+    "Kapan gangguan terjadi?",
+    "Layanan pulih tidak berarti setiap akun sudah aktif",
+    "Cara memulihkan pembelian tanpa membayar ulang",
+    "Periksa bukti transaksi",
+    "Pembelian App Store berbeda dari web",
+    "Jika akses belum kembali",
+    "Pelajaran untuk pengguna AI"
+  ],
+  "bodyLinks": [
+    {
+      "text": "Panduan Apple mengenai pembelian dalam aplikasi",
+      "url": "https://support.apple.com/en-us/108096"
+    },
+    {
+      "text": "riwayat pembelian App Store",
+      "url": "https://support.apple.com/en-us/118212"
+    },
+    {
+      "text": "penjelasan penagihan paket Claude",
+      "url": "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs"
+    },
+    {
+      "text": "panduan pengembalian dana",
+      "url": "https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan"
+    }
+  ],
+  "publishedAt": "2027-01-02T06:27:55+08:00"
+},
 {
   "src": "xai",
   "cat": "model",
@@ -1966,6 +2014,13 @@ const NEWS = [
 
 const TIMELINE = [
   {
+    "date": "2027-01-01T01:31:41+08:00",
+    "title": "Gangguan pembelian Claude iOS dinyatakan pulih",
+    "desc": "Pengguna yang telah ditagih tetapi belum mendapatkan akses paket diminta memulihkan pembelian.",
+    "url": "https://status.claude.com/incidents/69zc2j27fhhf",
+    "outlet": "Claude Status"
+  },
+  {
     "date": "2026-12-31T00:00:00+08:00",
     "title": "Grok 5 diperkenalkan dalam beta terbatas",
     "desc": "Model baru difokuskan pada coding, rekayasa, agen AI, dan pekerjaan berbasis pengetahuan.",
@@ -2006,12 +2061,5 @@ const TIMELINE = [
     "desc": "Google menyatakan kode dua model disalin tanpa izin; belum menemukan indikasi akses ilegal ke data pengguna.",
     "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
     "outlet": "Google"
-  },
-  {
-    "date": "2026-12-27T21:14:00+08:00",
-    "title": "Claude Code dan Cowork Sempat Terganggu, Pengguna Diminta Memeriksa Berkas Sesi Cloud",
-    "desc": "Gangguan telah ditangani, tetapi sebagian berkas sesi cloud mungkin hilang atau rusak.",
-    "url": "https://status.claude.com/incidents/vvbkfxvwkx5m",
-    "outlet": "Claude Status"
   }
 ];
